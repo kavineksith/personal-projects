@@ -1,0 +1,53 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$xvrl-prefix}accordion {
+    border: 0.0625rem solid var(--xvrl-border);
+    border-radius: var(--xvrl-radius-lg);
+    overflow: hidden;
+  }
+  .#{$xvrl-prefix}accordion details + details {
+    border-block-start: 0.0625rem solid var(--xvrl-border);
+  }
+  .#{$xvrl-prefix}accordion__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 1rem;
+    color: var(--xvrl-text);
+    font-weight: 600;
+    text-align: start;
+    background: var(--xvrl-surface-raised);
+    border: 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  .#{$xvrl-prefix}accordion__trigger::-webkit-details-marker {
+    display: none;
+  }
+  .#{$xvrl-prefix}accordion__trigger::after {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-inline-end: 0.125rem solid currentColor;
+    border-block-end: 0.125rem solid currentColor;
+    rotate: 45deg;
+    transition: rotate var(--xvrl-duration) var(--xvrl-ease);
+  }
+  @include xvrl-motion-reduce {
+    .#{$xvrl-prefix}accordion__trigger::after {
+      transition: none;
+    }
+  }
+  .#{$xvrl-prefix}accordion
+    details[open]
+    > .#{$xvrl-prefix}accordion__trigger::after {
+    rotate: 225deg;
+  }
+  .#{$xvrl-prefix}accordion__panel {
+    padding: 0 1rem 1rem;
+    color: var(--xvrl-text-muted);
+  }
+}

@@ -1,0 +1,12 @@
+// Template for optional plugin packages. Compile via the Sass load path:
+//   in-repo:      sass --load-path=scss packages/_template/scss/_index.scss
+//   standalone:  sass --load-path=node_modules/nyxvirali-design-framework/scss scss/_index.scss
+@use "abstracts" as *;
+@use "utilities/api";
+
+$my-utilities: (
+  "text-shadow": (property: text-shadow, class: text-shadow, values: (sm: "0 1px 2px rgb(0 0 0 / .1)", md: "0 2px 4px rgb(0 0 0 / .15)")),
+) !default;
+
+@layer nyxdf.utilities { @include api.generate-utilities($my-utilities); }
+@layer nyxdf.components { .my-thing { padding: 1rem; background: var(--nyxdf-surface); border-radius: var(--nyxdf-radius-sm); } }

@@ -1,0 +1,297 @@
+@use "sass:map";
+@use "sass:color";
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  // ── Field wrapper ───────────────────────────────────────────────────────
+  .nyxdf-field {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    margin-block-end: 1rem;
+    // v3.0.8: hint text uses the text-safe status steps.
+    &.has-error   > .nyxdf-form-text { color: var(--nyxdf-danger-text); }
+    &.has-warning > .nyxdf-form-text { color: var(--nyxdf-warning-text); }
+    &.has-success > .nyxdf-form-text { color: var(--nyxdf-success-text); }
+  }
+
+  .nyxdf-form-label, .nyxdf-field-label {
+    font-size: var(--nyxdf-fs-xs);
+    font-weight: 600;
+    letter-spacing: var(--nyxdf-track-mono);
+    text-transform: uppercase;
+    color: var(--nyxdf-text);
+  }
+  .nyxdf-form-label[data-required]::after, .nyxdf-field-label[data-required]::after { content: " *" / ""; color: var(--nyxdf-danger); }
+
+  // ── Text-like controls ──────────────────────────────────────────────────
+  .nyxdf-form-control, .nyxdf-form-select, .nyxdf-form-textarea, .nyxdf-form-control-color {
+    display: block;
+    width: 100%;
+    min-height: var(--nyxdf-control-height);
+    padding: .5rem 1rem;
+    border: 0.0625rem solid var(--nyxdf-border);
+    border-radius: var(--nyxdf-control-radius);
+    background: var(--nyxdf-field);
+    color: var(--nyxdf-text);
+    font-family: var(--nyxdf-font-mono);
+    font-size: var(--nyxdf-fs-ui);
+    letter-spacing: var(--nyxdf-track-mono);
+    @include transition(background-color, border-color, box-shadow);
+    @include focus-ring(var(--nyxdf-text), 0.0938rem, 0);
+
+    @include hover { background: var(--nyxdf-field-hover); border-color: var(--nyxdf-border-strong); }
+    &::placeholder { color: var(--nyxdf-text-muted); opacity: 100%; }
+    &:focus-visible { background: var(--nyxdf-field-hover); border-color: var(--nyxdf-text); box-shadow: 0 0 0 0.0938rem var(--nyxdf-text); }
+    &:disabled, &[readonly] { opacity: 50%; cursor: not-allowed; }
+  }
+
+  .nyxdf-form-textarea {
+    min-height: 7rem;
+    padding: .75rem 1rem;
+    line-height: 1.55;
+    resize: vertical;
+  }
+
+  // Auto-resize textarea (paired with JS initAutoResize)
+  .nyxdf-form-control-auto-resize {
+    resize: none;
+    overflow: hidden;
+    min-height: 3rem;
+    padding-block-start: .75rem;
+  }
+
+  .nyxdf-form-select {
+    appearance: none;
+    padding-inline-end: 2.25rem;
+    background-image: var(--nyxdf-icon-chevron);
+    background-repeat: no-repeat;
+    background-position: right .75rem center;
+    background-size: .75rem;
+    // RTL: flip chevron to the left side (logical inline-end)
+    [dir="rtl"] & { background-position: left .75rem center; }
+    &::-ms-expand { display: none; }
+  }
+
+  // ── Checkbox & radio ────────────────────────────────────────────────────
+  .nyxdf-form-check {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: .5rem;
+    font-size: var(--nyxdf-fs-sm);
+    cursor: pointer;
+  }
+  .nyxdf-form-check-input {
+    flex: 0 0 auto;
+    width: $checkbox-size; height: $checkbox-size;
+    // computed value leaked the UA default (measured: WebKit 18px vs
+    // Chromium auto — box size agreed, computed normalisation did not).
+    min-height: 0;
+    margin-block-start: .15em;
+    accent-color: var(--nyxdf-primary);
+    cursor: pointer;
+    @include focus-ring($width: 0.125rem);
+  }
+  .nyxdf-form-check-label { font-size: var(--nyxdf-fs-sm); }
+
+  // ── Switch (Nyxvirali-style: input + <i> track) ─────────────────────────────
+  .nyxdf-switch, .nyxdf-form-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: .625rem;
+    cursor: pointer;
+    font-size: var(--nyxdf-fs-sm);
+
+    input {
+      position: absolute; opacity: 0%; width: 0.0625rem; height: 0.0625rem;
+    }
+
+    i, .nyxdf-switch-track {
+      position: relative;
+      width: $switch-w; height: $switch-h;
+      background: var(--nyxdf-fill);
+      border-radius: var(--nyxdf-radius-pill);
+      @include transition(background-color);
+      &::after {
+        content: "";
+        position: absolute;
+        inset-block-start: 0.125rem; inset-inline-start: 0.125rem;
+        width: calc(#{$switch-h} - .25rem); height: calc(#{$switch-h} - .25rem);
+        background: var(--nyxdf-panel);
+        border-radius: 50%;
+        box-shadow: var(--nyxdf-shadow-xs);
+        @include transition(translate);
+      }
+    }
+
+    input:checked + i, input:checked + .nyxdf-switch-track { background: var(--nyxdf-primary); }
+    input:checked + i::after, input:checked + .nyxdf-switch-track::after { translate: calc(#{$switch-w} - #{$switch-h}) 0; }
+    input:focus-visible + i, input:focus-visible + .nyxdf-switch-track { outline: 0.125rem solid var(--nyxdf-text); outline-offset: 0.125rem; }
+    input:disabled + i, input:disabled + .nyxdf-switch-track { opacity: 50%; cursor: not-allowed; }
+  }
+
+  // ── Range ───────────────────────────────────────────────────────────────
+  .nyxdf-form-range {
+    --p: 50%;
+    width: 100%;
+    height: $switch-h;
+    appearance: none;
+    // v3.0.9: the filled side is now the primary colour and the unfilled
+    // side the fill token. The old fill-vs-field pairing was nearly
+    // indistinguishable (1.5:1 vs 1.06:1) and read as a flat grey line; the
+    // emphasis was also inverted (fill lighter than the page surface). The
+    // gradient still blends across the thumb's half-width so the fill
+    // visually meets the knob at every position.
+    background: linear-gradient(to right,
+      var(--nyxdf-primary) calc(var(--p) - .7rem),
+      var(--nyxdf-fill) calc(var(--p) + .7rem));
+    border-radius: var(--nyxdf-radius-pill);
+    @include focus-ring($width: 0.125rem);
+
+    // v3.0.9: the knob is a chip-coloured disc with an ink ring so it stays
+    // visible against BOTH sides of the track (the filled primary half and
+    // the grey unfilled half) in light and dark themes.
+    &::-webkit-slider-thumb {
+      appearance: none;
+      width: $switch-h; height: $switch-h;
+      background: var(--nyxdf-chip);
+      border: 0.125rem solid var(--nyxdf-ink);
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    &::-moz-range-thumb {
+      width: $switch-h; height: $switch-h;
+      background: var(--nyxdf-chip);
+      border: 0.125rem solid var(--nyxdf-ink);
+      border-radius: 50%;
+      cursor: pointer;
+    }
+  }
+
+  // ── Input group ─────────────────────────────────────────────────────────
+  .nyxdf-input-group {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+
+    > * { min-width: 0; }
+    > * + * { margin-inline-start: -0.0625rem; }
+    > .nyxdf-form-control, > .nyxdf-form-select, > .nyxdf-form-textarea {
+      flex: 1 1 0;
+      width: 0;
+      min-width: 0;
+    }
+    // Keep addon edges visible where adjacent controls overlap by one pixel.
+    > .nyxdf-input-group-text {
+      position: relative;
+      z-index: 1;
+      flex: 0 0 auto;
+    }
+    > :focus, > :focus-within {
+      position: relative;
+      z-index: 2;
+    }
+
+    // Addon: define BEFORE the :not() rules so they can override its rounding
+    .nyxdf-input-group-text {
+      display: inline-flex; align-items: center;
+      padding-inline: .75rem;
+      font-size: var(--nyxdf-fs-sm);
+      color: var(--nyxdf-text-muted);
+      background: var(--nyxdf-surface-sunken);
+      border: 0.0625rem solid var(--nyxdf-border);
+      // Use logical longhands so :not() rules override cleanly in LTR + RTL
+      border-start-start-radius: var(--nyxdf-control-radius);
+      border-start-end-radius: var(--nyxdf-control-radius);
+      border-end-start-radius: var(--nyxdf-control-radius);
+      border-end-end-radius: var(--nyxdf-control-radius);
+      white-space: nowrap;
+    }
+
+    // Remove inner rounding: first child keeps start, last child keeps end
+    > :not(:first-child) { border-start-start-radius: 0; border-end-start-radius: 0; }
+    > :not(:last-child)  { border-start-end-radius: 0; border-end-end-radius: 0; }
+  }
+
+  // ── Floating label ──────────────────────────────────────────────────────
+  .nyxdf-form-floating, .floating {
+    position: relative;
+    // The label is the visible prompt; suppress any duplicate placeholder text.
+    > .nyxdf-form-control::placeholder,
+    > .nyxdf-form-textarea::placeholder { color: transparent; }
+
+    > .nyxdf-form-control, > .nyxdf-form-select, > .nyxdf-form-textarea {
+      padding-block-start: 1.625rem;
+      padding-block-end: .625rem;
+      min-height: calc(var(--nyxdf-control-height) + .75rem);
+    }
+    // v3.0.9: a floating label is an inline prompt, not a caps field label —
+    // reset the .nyxdf-form-label uppercase/tracked treatment, which made the
+    // resting label read as typed placeholder text ("broken input").
+    > .nyxdf-form-label, > label {
+      position: absolute;
+      inset-block-start: 1.1rem; inset-inline-start: 1rem;
+      font-size: var(--nyxdf-fs-ui);
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: normal;
+      color: var(--nyxdf-text-muted);
+      pointer-events: none;
+      transform-origin: 0 0;
+      @include transition(translate, font-size, color);
+    }
+    &:focus-within > .nyxdf-form-label,
+    &:focus-within > label,
+    > .nyxdf-form-control:not(:placeholder-shown) + .nyxdf-form-label,
+    > .nyxdf-form-control:not(:placeholder-shown) + label,
+    > .nyxdf-form-textarea:not(:placeholder-shown) + .nyxdf-form-label,
+    > .nyxdf-form-textarea:not(:placeholder-shown) + label {
+      translate: 0 -1.05rem;
+      font-size: var(--nyxdf-fs-xs);
+      color: var(--nyxdf-primary);
+    }
+    // Selects are always "filled" (no placeholder) so the label always floats
+    > .nyxdf-form-select ~ .nyxdf-form-label,
+    > .nyxdf-form-select ~ label {
+      translate: 0 -.9rem;
+      font-size: var(--nyxdf-fs-xs);
+      color: var(--nyxdf-primary);
+    }
+  }
+
+  // ── Fieldset ────────────────────────────────────────────────────────────
+  fieldset {
+    border: 0.0625rem solid var(--nyxdf-border);
+    border-radius: var(--nyxdf-radius-md);
+    padding: 1rem;
+    margin-block-end: 1rem;
+  }
+  legend {
+    padding-inline: .375rem;
+    font-weight: 600;
+    font-size: var(--nyxdf-fs-sm);
+  }
+
+  // range track + thumb are background-only shapes: forced-colors forces
+  // every background transparent, which deletes the control (and with it
+  // the checked state — WCAG 1.4.11). Opt the shapes out of forced
+  // recolouring so the authored state colours survive; the native input
+  // inside keeps the semantics for assistive tech.
+  @media (forced-colors: active) {
+    .nyxdf-switch i, .nyxdf-switch .nyxdf-switch-track,
+    .nyxdf-switch i::after, .nyxdf-switch .nyxdf-switch-track::after,
+    .nyxdf-form-switch i, .nyxdf-form-switch .nyxdf-switch-track,
+    .nyxdf-form-switch i::after, .nyxdf-form-switch .nyxdf-switch-track::after {
+      forced-color-adjust: none;
+    }
+    // contains a -moz- pseudo — an unparseable selector invalidates the whole
+    // comma group in Chromium, which silently dropped `.nyxdf-form-range` from
+    .nyxdf-form-range { forced-color-adjust: none; }
+    .nyxdf-form-range::-webkit-slider-thumb { forced-color-adjust: none; }
+    .nyxdf-form-range::-moz-range-thumb { forced-color-adjust: none; }
+  }
+}

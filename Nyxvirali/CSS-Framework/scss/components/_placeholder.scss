@@ -1,0 +1,12 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$xvrl-prefix}placeholder-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    gap: var(--xvrl-gutter);
+  }
+  .#{$xvrl-prefix}placeholder-ratio {
+    aspect-ratio: var(--xvrl-placeholder-ratio, 16 / 9);
+  }
+}

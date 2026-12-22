@@ -1,0 +1,34 @@
+@use "../config/settings" as settings;
+
+@if settings.$enable-base-typography {
+  .xvrlui-type-display {
+    font-size: var(--xvrlui-font-size-display);
+    line-height: var(--xvrlui-line-height-display);
+    letter-spacing: var(--xvrlui-track-display);
+  }
+  .xvrlui-type-title {
+    font-size: var(--xvrlui-font-size-title);
+    line-height: var(--xvrlui-line-height-heading);
+    letter-spacing: var(--xvrlui-track-title);
+  }
+  .xvrlui-type-body {
+    font-size: var(--xvrlui-font-size-body);
+    line-height: var(--xvrlui-line-height-text);
+    letter-spacing: var(--xvrlui-track-body);
+  }
+  .xvrlui-type-ui {
+    font-size: var(--xvrlui-font-size-ui);
+    line-height: 1.35;
+  }
+  .xvrlui-type-mono {
+    font-family: var(--xvrlui-font-mono);
+    font-size: var(--xvrlui-font-size-mono);
+    letter-spacing: var(--xvrlui-track-mono);
+  }
+  .xvrlui-font-sans {
+    font-family: var(--xvrlui-font-sans);
+  }
+  .xvrlui-font-mono {
+    font-family: var(--xvrlui-font-mono);
+  }
+}

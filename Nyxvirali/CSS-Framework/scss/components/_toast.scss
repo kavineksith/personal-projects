@@ -1,0 +1,65 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$xvrl-prefix}toast-region {
+    position: fixed;
+    inset-block-start: 1rem;
+    inset-inline-end: 1rem;
+    z-index: var(--xvrl-z-toast);
+    display: grid;
+    gap: 0.5rem;
+    width: min(24rem, calc(100vw - 2rem));
+    pointer-events: none;
+  }
+  .#{$xvrl-prefix}toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    color: var(--xvrl-text);
+    background: var(--xvrl-surface-overlay);
+    border: 0.0625rem solid var(--xvrl-border);
+    border-radius: var(--xvrl-radius-lg);
+    box-shadow: var(--xvrl-shadow-lg);
+    pointer-events: auto;
+    animation: xvrl-toast-in var(--xvrl-duration) var(--xvrl-ease);
+  }
+  .#{$xvrl-prefix}toast__body {
+    flex: 1;
+    font-size: var(--xvrl-fs-sm);
+  }
+  .#{$xvrl-prefix}toast__close {
+    padding: 0.1rem 0.25rem;
+    color: var(--xvrl-text-muted);
+    background: transparent;
+    border: 0;
+  }
+  // Variants line up with the `variant` option of the `toast()` JS helper.
+  .#{$xvrl-prefix}toast--success {
+    border-inline-start: 0.1875rem solid var(--xvrl-success);
+  }
+  .#{$xvrl-prefix}toast--warning {
+    border-inline-start: 0.1875rem solid var(--xvrl-warning);
+  }
+  .#{$xvrl-prefix}toast--danger {
+    border-inline-start: 0.1875rem solid var(--xvrl-danger);
+  }
+  .#{$xvrl-prefix}toast--info {
+    border-inline-start: 0.1875rem solid var(--xvrl-info);
+  }
+  @keyframes xvrl-toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(-0.35rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @include xvrl-motion-reduce {
+    .#{$xvrl-prefix}toast {
+      animation: none;
+    }
+  }
+}

@@ -1,0 +1,63 @@
+.xvrlui-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 0.0625rem solid var(--xvrlui-color-line, #dedbe5);
+  border-radius: var(--xvrlui-radius-sm, 0.5rem);
+}
+.xvrlui-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--xvrlui-color-ink, #111);
+  font-size: 0.9375rem;
+  text-align: left;
+}
+.xvrlui-table th,
+.xvrlui-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 0.0625rem solid var(--xvrlui-color-line, #dedbe5);
+  vertical-align: middle;
+}
+.xvrlui-table thead th {
+  background: var(--xvrlui-color-panel, #f6f5f9);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.xvrlui-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.xvrlui-table--striped tbody tr:nth-child(even) {
+  background: color-mix(
+    in srgb,
+    var(--xvrlui-color-panel, #f6f5f9) 65%,
+    transparent
+  );
+}
+.xvrlui-table--hover tbody tr:hover {
+  background: var(--xvrlui-color-lilac, #e0ddeb);
+}
+.xvrlui-table--compact th,
+.xvrlui-table--compact td {
+  padding: 0.5rem 0.75rem;
+}
+.xvrlui-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--xvrlui-color-fill, #cbc6d6) transparent;
+}
+.xvrlui-scrollbar::-webkit-scrollbar {
+  width: 0.625rem;
+  height: 0.625rem;
+}
+.xvrlui-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.xvrlui-scrollbar::-webkit-scrollbar-thumb {
+  border: 0.125rem solid transparent;
+  border-radius: 62.4375rem;
+  background: var(--xvrlui-color-fill, #cbc6d6);
+  background-clip: padding-box;
+}
+.xvrlui-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--xvrlui-color-fill-hover, #c0bbcc);
+  background-clip: padding-box;
+}

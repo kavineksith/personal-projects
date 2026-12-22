@@ -1,0 +1,72 @@
+{
+  "name": "jexnevexa-motion",
+  "version": "2.0.6",
+  "description": "A wind-driven particle-weather engine for the web. Sakura petals, maple leaves, snow, fireflies — or anything you can draw as SVG. Zero dependencies, with a dev-only design editor.",
+  "keywords": [
+    "particles",
+    "sakura",
+    "petals",
+    "snow",
+    "leaves",
+    "fireflies",
+    "wind",
+    "animation",
+    "canvas",
+    "svg",
+    "scenery",
+    "seasons",
+    "editor",
+    "designer",
+    "dev-tools",
+    "zero-dependency",
+    "no-dependencies",
+    "esm",
+    "umd",
+    "typescript"
+  ],
+  "author": "Kavin Eksith",
+  "license": "MIT",
+  "homepage": "https://github.com/kavineksith/personal-projects/tree/main/Jexnevexa/Motion",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kavineksith/personal-projects.git",
+    "directory": "Jexnevexa/Motion"
+  },
+  "bugs": {
+    "url": "https://github.com/kavineksith/personal-projects/issues"
+  },
+  "main": "./dist/jexnevexa-motion.js",
+  "module": "./src/jexnevexa-motion.mjs",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/jexnevexa-motion.mjs",
+      "require": "./dist/jexnevexa-motion.js",
+      "default": "./dist/jexnevexa-motion.js"
+    },
+    "./editor": {
+      "types": "./types/editor.d.ts",
+      "import": "./src/jexnevexa-motion-editor.mjs",
+      "require": "./dist/jexnevexa-motion-editor.js",
+      "default": "./dist/jexnevexa-motion-editor.js"
+    }
+  },
+  "files": [
+    "src/",
+    "dist/",
+    "types/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/jexnevexa-motion.test.mjs",
+    "check": "node --check src/jexnevexa-motion.mjs && node --check src/jexnevexa-motion-editor.mjs && node --check dist/jexnevexa-motion.js && node --check dist/jexnevexa-motion-editor.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
+  "private": true
+}

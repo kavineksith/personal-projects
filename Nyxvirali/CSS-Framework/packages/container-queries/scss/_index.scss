@@ -1,0 +1,47 @@
+@use "nyxvirali-css-framework/scss/abstracts" as *;
+
+@layer nyxvirali.utilities {
+  .#{$xvrl-prefix}container-query {
+    container-type: inline-size;
+  }
+  @each $name, $width in $xvrl-breakpoints {
+    .#{$xvrl-prefix}container-#{$name} {
+      container-type: inline-size;
+      container-name: xvrl-#{$name};
+    }
+    @container xvrl-#{$name} (min-width: #{$width}) {
+      .\@#{$name}\:xvrl-d-none {
+        display: none !important;
+      }
+      .\@#{$name}\:xvrl-d-block {
+        display: block !important;
+      }
+      .\@#{$name}\:xvrl-d-flex {
+        display: flex !important;
+      }
+      .\@#{$name}\:xvrl-d-grid {
+        display: grid !important;
+      }
+      .\@#{$name}\:xvrl-grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+      .\@#{$name}\:xvrl-grid-cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      }
+      .\@#{$name}\:xvrl-grid-cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      }
+    }
+  }
+  @container (min-width: 30rem) {
+    .\@container\:xvrl-flex {
+      display: flex !important;
+    }
+    .\@container\:xvrl-grid {
+      display: grid !important;
+    }
+    .\@container\:xvrl-hide {
+      display: none !important;
+    }
+  }
+}

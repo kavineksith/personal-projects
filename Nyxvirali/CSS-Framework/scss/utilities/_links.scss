@@ -1,0 +1,35 @@
+@use "sass:list";
+@use "../abstracts" as *;
+@use "api";
+
+@layer nyxvirali.utilities {
+  @each $name in (primary, success, warning, danger, info) {
+    $class: "#{$xvrl-prefix}link-#{$name}";
+    @if not api.$xvrl-jit-enabled or list.index(api.$xvrl-jit-keep, $class) {
+      .#{$class} {
+        color: var(--xvrl-#{$name});
+        text-decoration-color: transparent;
+        @include xvrl-transition(color, text-decoration-color);
+        &:hover {
+          color: color-mix(in srgb, var(--xvrl-#{$name}) 82%, var(--xvrl-text));
+          text-decoration: underline;
+          text-underline-offset: 0.15em;
+        }
+      }
+    }
+  }
+  @if not
+    api.$xvrl-jit-enabled or
+    list.index(api.$xvrl-jit-keep, "#{$xvrl-prefix}stretched-link")
+  {
+    .#{$xvrl-prefix}stretched-link {
+      position: static;
+    }
+    .#{$xvrl-prefix}stretched-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+  }
+}

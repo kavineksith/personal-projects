@@ -1,0 +1,48 @@
+// src/sass/_a11y.scss
+// Accessibility layers: sr-only, the v1.x theme attribute styles (reduced
+// motion / large text / display appearance), and global reduced-motion.
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+// accessibility settings (INT-02) — same attributes as v1.x themes.css
+[data-reduce-motion="true"] * {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}
+
+[data-large-text="true"] {
+  --calc-display-size: 44px;
+  font-size: 1.05rem;
+}
+
+[data-display-appearance="classic-lcd"] .calc-result-line {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-display-appearance="minimal"] .calc-result-line {
+  font-weight: 500;
+}
+
+// OS-level preference is honored globally (WCAG 2.1 2.3.3 / EN 301 549):
+// every transition/animation becomes effectively instant.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

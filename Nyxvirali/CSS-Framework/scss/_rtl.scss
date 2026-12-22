@@ -1,0 +1,62 @@
+@use "abstracts" as *;
+
+// Optional RTL directional adjustments. The core bundle already uses logical
+// properties; include this add-on after nyxvirali.css to flip directional
+// affordances such as chevrons, carousel controls, and off-canvas motion.
+@layer nyxvirali.utilities {
+  // Chevron geometry: the accordion/tree markers are built from border-inline-end
+  // + border-block-end. In RTL the shape itself mirrors (inline-end becomes the
+  // LEFT border), so the un-rotated corner bisector flips from southeast to
+  // southwest and every rotation must be re-anchored:
+  //   accordion closed -> DOWN like LTR  (45deg LTR / -45deg RTL)
+  //   accordion open   -> UP like LTR    (225deg LTR / 135deg RTL)
+  //   tree closed      -> reading-forward (RIGHT in LTR / LEFT in RTL: -45deg / 45deg)
+  //   tree open        -> DOWN like LTR  (45deg LTR / -45deg RTL)
+  [dir="rtl"] .#{$xvrl-prefix}accordion__trigger::after {
+    rotate: -45deg;
+  }
+  [dir="rtl"]
+    .#{$xvrl-prefix}accordion
+    details[open]
+    > .#{$xvrl-prefix}accordion__trigger::after {
+    rotate: 135deg;
+  }
+  [dir="rtl"] .#{$xvrl-prefix}carousel__control {
+    scale: -1 1;
+  }
+  // `:not([open])` keeps these closed-state transforms from out-ranking the
+  // core `.xvrl-offcanvas[open]` rule (equal specificity + later source order
+  // would otherwise pin an open panel off-screen in RTL).
+  [dir="rtl"] .#{$xvrl-prefix}offcanvas:not([open]) {
+    transform: translateX(105%);
+  }
+  [dir="rtl"] .#{$xvrl-prefix}offcanvas--end:not([open]) {
+    transform: translateX(-105%);
+  }
+  // Data-entry values for these types are always read LTR, even in RTL scripts.
+  [dir="rtl"]
+    :is(
+      input[type="email"],
+      input[type="url"],
+      input[type="tel"],
+      input[type="number"],
+      input[type="date"],
+      input[type="datetime-local"],
+      input[type="month"],
+      input[type="time"]
+    ) {
+    direction: ltr;
+  }
+  [dir="rtl"] .#{$xvrl-prefix}select:not([multiple]):not([size]) {
+    background-position: left 0.75rem center;
+  }
+  [dir="rtl"]
+    .#{$xvrl-prefix}tree__node[aria-expanded]:not(
+      [aria-expanded="true"]
+    )::before {
+    rotate: 45deg;
+  }
+  [dir="rtl"] .#{$xvrl-prefix}tree__node[aria-expanded="true"]::before {
+    rotate: -45deg;
+  }
+}

@@ -1,0 +1,81 @@
+@use "sass:map";
+@use "custom" as *;
+@use "variables" as v;
+
+@mixin xvrl-media($breakpoint) {
+  @if not map.has-key($xvrl-breakpoints, $breakpoint) {
+    @error "Unknown breakpoint `#{$breakpoint}`.";
+  }
+  @media (min-width: map.get($xvrl-breakpoints, $breakpoint)) {
+    @content;
+  }
+}
+
+@mixin xvrl-media-down($breakpoint) {
+  @if not map.has-key($xvrl-breakpoints, $breakpoint) {
+    @error "Unknown breakpoint `#{$breakpoint}`.";
+  }
+  $width: map.get($xvrl-breakpoints, $breakpoint);
+  // Subtract a tiny em sliver (scales with the user's root font) so the
+  // `max-width` boundary never overlaps the matching `min-width` query.
+  @media (max-width: $width - 0.01em) {
+    @content;
+  }
+}
+
+@mixin xvrl-visually-hidden {
+  position: absolute !important;
+  width: 0.0625rem !important;
+  height: 0.0625rem !important;
+  padding: 0 !important;
+  margin: -0.0625rem !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+@mixin xvrl-focus-ring($offset: 0.125rem) {
+  &:focus-visible {
+    outline: 0.125rem solid var(--xvrl-focus);
+    outline-offset: $offset;
+  }
+  @media (forced-colors: active) {
+    &:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}
+
+@mixin xvrl-motion-reduce {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+@mixin xvrl-motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+@mixin xvrl-transition($properties...) {
+  transition-property: $properties;
+  transition-duration: var(--xvrl-duration);
+  transition-timing-function: var(--xvrl-ease);
+  @include xvrl-motion-reduce {
+    transition-duration: 0ms;
+  }
+}
+
+@mixin xvrl-surface($radius: "lg", $shadow: "sm") {
+  background: var(--xvrl-surface-raised);
+  border: 0.0625rem solid var(--xvrl-border);
+  border-radius: var(--xvrl-radius-#{$radius});
+  box-shadow: var(--xvrl-shadow-#{$shadow});
+}
+
+@mixin xvrl-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

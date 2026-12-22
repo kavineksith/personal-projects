@@ -1,0 +1,81 @@
+{
+  "name": "nyxvirali-design-framework",
+  "version": "1.0.8",
+  "description": "A modular Sass-first UI framework with accessible components, utilities, themes and optional JavaScript interactions.",
+  "license": "MIT",
+  "sass": "scss/nyxvirali-design.scss",
+  "style": "dist/nyxvirali-design.css",
+  "main": "js/nyxvirali-design.js",
+  "module": "js/nyxvirali-design.js",
+  "type": "module",
+  "exports": {
+    ".": {
+      "sass": "./scss/nyxvirali-design.scss",
+      "style": "./dist/nyxvirali-design.css",
+      "default": "./js/nyxvirali-design.js"
+    },
+    "./scss": {
+      "sass": "./scss/nyxvirali-design.scss"
+    },
+    "./scss/*": {
+      "sass": "./scss/*"
+    },
+    "./css": "./dist/nyxvirali-design.css",
+    "./css/*": "./dist/*",
+    "./jit": "./dist/nyxvirali-design.jit.css",
+    "./js": "./js/nyxvirali-design.js"
+  },
+  "files": [
+    "scss",
+    "dist",
+    "js",
+    "packages",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build:css": "sass scss/nyxvirali-design.scss dist/nyxvirali-design.css --style=expanded --no-source-map",
+    "build:min": "sass scss/nyxvirali-design.scss dist/nyxvirali-design.min.css --style=compressed --no-source-map",
+    "build:js": "terser js/nyxvirali-design.js --compress --mangle --module --output js/nyxvirali-design.min.js",
+    "build": "npm run build:css && npm run build:min && npm run build:js",
+    "jit": "node scripts/jit-scan.mjs .",
+    "build:jit": "npm run jit && sass scss/nyxvirali-design.jit.scss .nyxvirali-design.jit.css.$$.tmp --style=compressed --no-source-map --no-error-css && mv .nyxvirali-design.jit.css.$$.tmp dist/nyxvirali-design.jit.css || (rm -f .nyxvirali-design.jit.css.$$.tmp; exit 1)",
+    "build:plugins": "sass --load-path=scss --no-source-map packages/typography/scss/_index.scss /dev/null && sass --load-path=scss --no-source-map packages/forms/scss/_index.scss /dev/null && sass --load-path=scss --no-source-map packages/container-queries/scss/_index.scss /dev/null && sass --load-path=scss --no-source-map packages/_template/scss/_index.scss /dev/null",
+    "watch": "sass --watch scss/nyxvirali-design.scss dist/nyxvirali-design.css --style=expanded",
+    "lint": "stylelint 'scss/**/*.scss' 'packages/*/scss/**/*.scss' 'demo/**/*.scss' '*.scss' && node scripts/check-scss-inventory.mjs",
+    "test": "node scripts/run-tests.mjs",
+    "serve": "python3 -m http.server 8080"
+  },
+  "peerDependencies": {
+    "sass": ">=1.79.0"
+  },
+  "peerDependenciesMeta": {
+    "sass": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "sass": "^1.80.0",
+    "terser": "^5.30.0",
+    "stylelint": "^16.0.0",
+    "stylelint-config-standard-scss": "^13.0.0"
+  },
+  "browserslist": [
+    "> 0.5%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kavineksith/personal-projects.git",
+    "directory": "Nyxvirali/Design-Framework"
+  },
+  "homepage": "https://github.com/kavineksith/personal-projects/tree/main/Nyxvirali/Design-Framework",
+  "bugs": {
+    "url": "https://github.com/kavineksith/personal-projects/issues"
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+coverage/
+*.log
+.DartSass/
+.eslintcache
+.cache/
+# build:jit per-run temp files (an interrupted build may leave one behind;
+# they live at the repo root, outside the packed files whitelist — never commit)
+.nyxvirali-design.jit.css.*.tmp
+# editor
+.idea/
+.vscode/
+*.swp

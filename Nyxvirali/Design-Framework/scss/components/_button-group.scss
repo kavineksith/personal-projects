@@ -1,0 +1,118 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  .nyxdf-btn-group {
+    display: inline-flex;
+    vertical-align: middle;
+    isolation: isolate;
+    // measured 437px wide on a 375px viewport — the page grew a horizontal
+    // scrollbar. Connected groups wrap under pressure; joined edges stay
+    // joined within each row.
+    flex-wrap: wrap;
+
+    > .nyxdf-btn {
+      position: relative;
+      border-radius: 0;
+      margin-inline-start: -0.0625rem;
+      &:first-child { border-start-start-radius: var(--nyxdf-btn-radius); border-end-start-radius: var(--nyxdf-btn-radius); margin-inline-start: 0; }
+      &:last-child  { border-start-end-radius: var(--nyxdf-btn-radius); border-end-end-radius: var(--nyxdf-btn-radius); }
+      &:focus-visible { z-index: 1; }
+    }
+
+    &--vertical {
+      flex-direction: column;
+      > .nyxdf-btn {
+        width: 100%; margin-inline-start: 0; margin-block-start: -0.0625rem;
+        &:first-child { border-radius: var(--nyxdf-btn-radius) var(--nyxdf-btn-radius) 0 0; margin-block-start: 0; }
+        &:last-child  { border-radius: 0 0 var(--nyxdf-btn-radius) var(--nyxdf-btn-radius); }
+      }
+    }
+
+    &--sm > .nyxdf-btn { min-height: var(--nyxdf-control-height-sm); }
+    &--lg > .nyxdf-btn { min-height: var(--nyxdf-control-height-lg); }
+
+    // Segmented control variant (Nyxvirali-exclusive: animated pill track)
+    &.nyxdf-btn-segmented {
+      // v3.0.8: inline sizing — the full-width grid stretched the track far
+      // past its buttons. Use .w-full to deliberately fill a container.
+      display: inline-grid;
+      width: fit-content;
+      grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
+      gap: var(--gap, .25rem);
+      padding: .25rem;
+      border-radius: var(--nyxdf-radius-pill);
+      background: var(--nyxdf-field);
+      isolation: isolate;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block-start: .25rem; inset-block-end: .25rem; inset-inline-start: .25rem;
+        inline-size: calc((100% - .5rem - (var(--n, 2) - 1) * var(--gap, .25rem)) / var(--n, 2));
+        border-radius: var(--nyxdf-radius-pill);
+        background: var(--nyxdf-chip);
+        transform: translateX(calc(var(--index, 0) * (100% + var(--gap, .25rem))));
+        // RTL: indicator slides left-to-right instead of right-to-left
+        [dir="rtl"] & { transform: translateX(calc(var(--index, 0) * (100% + var(--gap, .25rem)) * -1)); }
+        transition: transform 0.45s var(--nyxdf-ease);
+        z-index: -1;
+      }
+
+      > .nyxdf-btn {
+        position: relative;
+        min-height: calc(var(--nyxdf-btn-height) - .5rem);
+        border: 0;
+        border-radius: var(--nyxdf-radius-pill);
+        background: transparent;
+        color: var(--nyxdf-text-muted);
+        cursor: pointer;
+        margin: 0; padding: 0 1rem;
+        @include transition(color);
+        &.active, &[aria-checked="true"] { color: var(--nyxdf-text); }
+      }
+    }
+  }
+
+  // Standalone segmented control (works without .nyxdf-btn-group wrapper)
+  .nyxdf-btn-segmented, .segmented {
+    // v3.0.8: inline sizing (was full-width grid — see .nyxdf-btn-group variant).
+    display: inline-grid;
+    width: fit-content;
+    grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
+    gap: var(--gap, .25rem);
+    padding: .25rem;
+    border-radius: var(--nyxdf-radius-pill);
+    background: var(--nyxdf-field);
+    isolation: isolate;
+    position: relative;
+
+    &.nyxdf-btn-block, &.segmented-block { width: 100%; display: grid; }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block-start: .25rem; inset-block-end: .25rem; inset-inline-start: .25rem;
+      inline-size: calc((100% - .5rem - (var(--n, 2) - 1) * var(--gap, .25rem)) / var(--n, 2));
+      border-radius: var(--nyxdf-radius-pill);
+      background: var(--nyxdf-chip);
+      transform: translateX(calc(var(--index, 0) * (100% + var(--gap, .25rem))));
+      [dir="rtl"] & { transform: translateX(calc(var(--index, 0) * (100% + var(--gap, .25rem)) * -1)); }
+      transition: transform 0.45s var(--nyxdf-ease);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    > .nyxdf-btn, > button {
+      position: relative;
+      min-height: calc(var(--nyxdf-btn-height) - .5rem);
+      border-radius: var(--nyxdf-radius-pill);
+      background: transparent;
+      border: 0;
+      margin: 0; padding: 0 1rem;
+      color: var(--nyxdf-text-muted);
+      cursor: pointer;
+      @include focus-ring($width: 0.0625rem);
+      &.active, &[aria-checked="true"], &[aria-selected="true"] { color: var(--nyxdf-text); }
+    }
+  }
+}

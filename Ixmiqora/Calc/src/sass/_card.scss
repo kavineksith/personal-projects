@@ -1,0 +1,105 @@
+// src/sass/_card.scss
+// The calculator card + mode tabs (v1.2.0 responsive container widths).
+
+.calc-card {
+  width: 100%;
+  margin-inline: auto;
+  border-radius: 1.5rem; // rounded-3xl
+  border: 1px solid var(--calc-border);
+  padding: 1rem;
+  box-shadow: var(--shadow-xl);
+  background: var(--calc-surface);
+  color: var(--calc-text);
+  font-family: var(--calc-font);
+  // Theme transparency knob (Modern Glass / Liquid Glass / Transparent),
+  // composed with the user's global UI opacity setting (Settings -> Display).
+  opacity: calc(var(--calc-transparency) * var(--ui-opacity, 1));
+  backdrop-filter: blur(var(--calc-blur));
+
+  @media (min-width: 40rem) {
+    padding: 1.25rem;
+  }
+
+  // Mode-aware max width (the v1.2.0 MODE_CONTAINER map):
+  &.calc-mode-standard {
+    max-width: 28rem;
+    @media (min-width: 64rem) {
+      max-width: 32rem;
+    }
+  }
+  &.calc-mode-scientific {
+    max-width: 28rem;
+    @media (min-width: 40rem) {
+      max-width: 42rem;
+    }
+    @media (min-width: 80rem) {
+      max-width: 48rem;
+    }
+  }
+  &.calc-mode-advanced {
+    max-width: 28rem;
+    @media (min-width: 40rem) {
+      max-width: 36rem;
+    }
+    @media (min-width: 64rem) {
+      max-width: 42rem;
+    }
+  }
+}
+
+.calc-tabs {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+  border-radius: var(--radius-lg);
+  padding: 0.25rem;
+  background: var(--calc-bg);
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-height: max(2.75rem, 2.5rem);
+    padding-block: 0.5rem;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--calc-text);
+    transition: background-color var(--speed-fast) ease-out,
+      color var(--speed-fast) ease-out;
+    touch-action: manipulation;
+
+    .bi {
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    span {
+      display: none;
+      @media (min-width: 40rem) {
+        display: inline;
+      }
+    }
+
+    &:hover:not(.is-active) {
+      background: var(--calc-btn);
+    }
+
+    &.is-active {
+      background: var(--calc-accent);
+      color: var(--calc-accent-fg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--calc-accent);
+      outline-offset: 1px;
+    }
+  }
+}
+
+.calc-body {
+  margin-top: 1rem;
+}

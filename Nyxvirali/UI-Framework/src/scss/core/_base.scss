@@ -1,0 +1,48 @@
+@use "../config/settings" as settings;
+
+@if settings.$enable-reset or settings.$enable-base-typography {
+  // Never override the user agent default. 100% = the user's chosen font-size.
+  // All rem/em sizing in NYXUI flows from this root, so the framework never
+  // breaks when an end user raises their browser's default font-size.
+  :root,
+  :where(html) {
+    font-size: 100%;
+    color-scheme: light;
+  }
+  :where(body) {
+    color: var(--xvrlui-color-ink, #111);
+    background: var(--xvrlui-color-bone, #f2eee8);
+    font-family: var(--xvrlui-font-sans, ui-sans-serif, system-ui, sans-serif);
+    font-size: var(--xvrlui-font-size-body, 1rem);
+    line-height: var(--xvrlui-line-height-text, 1.5);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  :where(a) {
+    color: inherit;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+  :where(button, input, select, textarea) {
+    font: inherit;
+  }
+  :where(button) {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :where(:focus-visible) {
+    outline: 0.125rem solid var(--xvrlui-color-focus, currentColor);
+    outline-offset: 0.2rem;
+  }
+  :where([hidden]) {
+    display: none !important;
+  }
+}
+
+// Forced-colors / Windows High Contrast mode: preserve visible focus outlines and
+// keep borders crisp so controls remain operable when the user overrides colors.
+@media (forced-colors: active) {
+  :where(:focus-visible) {
+    outline: 0.125rem solid CanvasText;
+    outline-offset: 0.15rem;
+  }
+}

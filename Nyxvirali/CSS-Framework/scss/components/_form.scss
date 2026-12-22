@@ -1,0 +1,137 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$xvrl-prefix}label {
+    display: block;
+    margin-block-end: 0.375rem;
+    font-size: var(--xvrl-fs-sm);
+    font-weight: 600;
+    color: var(--xvrl-text);
+  }
+  .#{$xvrl-prefix}input,
+  .#{$xvrl-prefix}select,
+  .#{$xvrl-prefix}textarea {
+    display: block;
+    width: 100%;
+    min-height: var(--xvrl-control-height);
+    padding: 0.5rem 0.75rem;
+    color: var(--xvrl-text);
+    background: var(--xvrl-surface);
+    border: 0.0625rem solid var(--xvrl-control-border);
+    border-radius: var(--xvrl-control-radius);
+    font-size: var(--xvrl-fs-sm);
+    line-height: 1.5;
+    @include xvrl-transition(border-color, box-shadow, background-color);
+    &:hover:not(:disabled) {
+      border-color: var(--xvrl-text-subtle);
+    }
+    &:focus {
+      outline: 0;
+      border-color: var(--xvrl-primary);
+      box-shadow: 0 0 0 0.1875rem
+        color-mix(in srgb, var(--xvrl-primary) 22%, transparent);
+    }
+    &:disabled {
+      background: var(--xvrl-surface-sunken);
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    &::placeholder {
+      color: var(--xvrl-text-subtle);
+      opacity: 1;
+    }
+  }
+  .#{$xvrl-prefix}textarea {
+    min-height: 7rem;
+    resize: vertical;
+  }
+  // Single-value select: replace the native widget with a styled chevron so
+  // the control matches other inputs. Multi-selects keep their native chrome.
+  .#{$xvrl-prefix}select:not([multiple]):not([size]) {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-inline-end: 2.5rem;
+    background-image: var(--xvrl-select-icon);
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem 1rem;
+  }
+  .#{$xvrl-prefix}select[multiple] {
+    padding-inline-end: 0.75rem;
+  }
+  // Selects are covered by the base-layer touch rule, but the shared control
+  // `min-height` above (later cascade layer) would keep it at 40px on phones.
+  @media (pointer: coarse) {
+    .#{$xvrl-prefix}select:not([multiple]):not([size]) {
+      min-height: #{$xvrl-touch-target};
+    }
+  }
+  .#{$xvrl-prefix}check,
+  .#{$xvrl-prefix}radio {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--xvrl-primary);
+    vertical-align: middle;
+  }
+  .#{$xvrl-prefix}form-group {
+    display: grid;
+    gap: 0.375rem;
+    // Grid gap already spaces children; zero the standalone margins of labels
+    // and feedback/hint text so spacing is not double-counted (gap + margin).
+    > :is(
+      .#{$xvrl-prefix}label,
+      .#{$xvrl-prefix}hint,
+      .#{$xvrl-prefix}form-text,
+      .#{$xvrl-prefix}invalid-feedback,
+      .#{$xvrl-prefix}valid-feedback
+    ) {
+      margin-block: 0;
+    }
+  }
+  .#{$xvrl-prefix}hint,
+  .#{$xvrl-prefix}form-text {
+    color: var(--xvrl-text-subtle);
+    font-size: var(--xvrl-fs-xs);
+  }
+  .#{$xvrl-prefix}input-group {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    // Collapse the 1px seam between adjacent bordered children (addon/input/
+    // button) so the group reads as one control instead of stacked borders.
+    > :not(:first-child) {
+      margin-inline-start: -0.0625rem;
+    }
+    // A focused child paints its full border above the neighbors' overlap.
+    > :is(:focus, :focus-within) {
+      z-index: 1;
+    }
+  }
+  .#{$xvrl-prefix}input-group
+    > :is(
+      .#{$xvrl-prefix}input,
+      .#{$xvrl-prefix}select,
+      .#{$xvrl-prefix}textarea,
+      .#{$xvrl-prefix}btn
+    ) {
+    border-radius: 0;
+  }
+  .#{$xvrl-prefix}input-group > :first-child {
+    margin-inline-start: 0;
+    border-start-start-radius: var(--xvrl-control-radius);
+    border-end-start-radius: var(--xvrl-control-radius);
+  }
+  .#{$xvrl-prefix}input-group > :last-child {
+    border-start-end-radius: var(--xvrl-control-radius);
+    border-end-end-radius: var(--xvrl-control-radius);
+  }
+  .#{$xvrl-prefix}input-group__addon {
+    display: inline-flex;
+    align-items: center;
+    padding-inline: 0.75rem;
+    color: var(--xvrl-text-muted);
+    background: var(--xvrl-surface-sunken);
+    border: 0.0625rem solid var(--xvrl-border-strong);
+    font-size: var(--xvrl-fs-sm);
+  }
+}

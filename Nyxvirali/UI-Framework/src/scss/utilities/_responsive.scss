@@ -1,0 +1,92 @@
+// Responsive utility variants use the stable, unescaped form: xvrlui-md-flex.
+// This avoids requiring escaped colons in HTML class attributes.
+@use "../config/settings" as settings;
+@use "index" as utilities;
+
+@each $breakpoint, $min-width in settings.$breakpoints {
+  @media (min-width: #{$min-width}) {
+    @each $name, $value in utilities.$display-values {
+      .xvrlui-#{$breakpoint}-d-#{$name} {
+        display: $value !important;
+      }
+    }
+    @each $name, $value in utilities.$flex-direction-values {
+      .xvrlui-#{$breakpoint}-flex-#{$name} {
+        flex-direction: $value !important;
+      }
+    }
+    @each $name, $value in utilities.$flex-wrap-values {
+      .xvrlui-#{$breakpoint}-flex-#{$name} {
+        flex-wrap: $value !important;
+      }
+    }
+    @each $name, $value in utilities.$justify-values {
+      .xvrlui-#{$breakpoint}-justify-#{$name} {
+        justify-content: $value !important;
+      }
+    }
+    @each $name, $value in utilities.$align-values {
+      .xvrlui-#{$breakpoint}-items-#{$name} {
+        align-items: $value !important;
+      }
+      .xvrlui-#{$breakpoint}-self-#{$name} {
+        align-self: $value !important;
+      }
+    }
+    @for $i from 1 through 12 {
+      .xvrlui-#{$breakpoint}-grid-cols-#{$i} {
+        grid-template-columns: repeat(#{$i}, minmax(0, 1fr)) !important;
+      }
+    }
+    @each $space-name, $space-value in settings.$spacing {
+      .xvrlui-#{$breakpoint}-gap-#{$space-name} {
+        gap: var(--xvrlui-space-#{$space-name}, #{$space-value}) !important;
+      }
+      .xvrlui-#{$breakpoint}-mx-#{$space-name} {
+        margin-inline: var(
+          --xvrlui-space-#{$space-name},
+          #{$space-value}
+        ) !important;
+      }
+      .xvrlui-#{$breakpoint}-my-#{$space-name} {
+        margin-block: var(
+          --xvrlui-space-#{$space-name},
+          #{$space-value}
+        ) !important;
+      }
+      .xvrlui-#{$breakpoint}-p-#{$space-name} {
+        padding: var(--xvrlui-space-#{$space-name}, #{$space-value}) !important;
+      }
+      .xvrlui-#{$breakpoint}-px-#{$space-name} {
+        padding-inline: var(
+          --xvrlui-space-#{$space-name},
+          #{$space-value}
+        ) !important;
+      }
+      .xvrlui-#{$breakpoint}-py-#{$space-name} {
+        padding-block: var(
+          --xvrlui-space-#{$space-name},
+          #{$space-value}
+        ) !important;
+      }
+    }
+    .xvrlui-#{$breakpoint}-w-full {
+      width: 100% !important;
+    }
+    .xvrlui-#{$breakpoint}-w-auto {
+      width: auto !important;
+    }
+    .xvrlui-#{$breakpoint}-h-auto {
+      height: auto !important;
+    }
+    .xvrlui-#{$breakpoint}-position-relative {
+      position: relative !important;
+    }
+    .xvrlui-#{$breakpoint}-position-absolute {
+      position: absolute !important;
+    }
+    .xvrlui-#{$breakpoint}-overflow-hidden {
+      overflow: hidden !important;
+    }
+  }
+}

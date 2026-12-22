@@ -1,0 +1,65 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  .nyxdf-accordion {
+    border: 0.0625rem solid var(--nyxdf-border);
+    border-radius: var(--nyxdf-radius-lg);
+    overflow: hidden;
+    background: var(--nyxdf-surface-raised);
+
+    .nyxdf-accordion-item + .nyxdf-accordion-item { border-block-start: 0.0625rem solid var(--nyxdf-border); }
+
+    .nyxdf-accordion-header { margin: 0; }
+
+    .nyxdf-accordion-button, summary.nyxdf-accordion-button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: 100%;
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      font-size: var(--nyxdf-fs-sm);
+      text-align: start;
+      cursor: pointer;
+      list-style: none;
+      color: var(--nyxdf-text);
+      background: var(--nyxdf-surface-raised);
+      border: 0;
+      @include focus-ring($offset: -0.0625rem);
+      &::-webkit-details-marker { display: none; }
+
+      &::after {
+        content: "";
+        flex: 0 0 auto;
+        width: .55rem; height: .55rem;
+        border-inline-end: 0.125rem solid currentcolor;
+        border-block-end: 0.125rem solid currentcolor;
+        rotate: 45deg;
+        @include transition(rotate);
+      }
+      @include hover { background: var(--nyxdf-surface-sunken); }
+    }
+
+    .nyxdf-accordion-item[open] > .nyxdf-accordion-button::after,
+    details[open] > .nyxdf-accordion-button::after { rotate: -135deg; }
+
+    .nyxdf-accordion-collapse { overflow: hidden; }
+    .nyxdf-accordion-body {
+      padding: 1rem 1.25rem;
+      font-size: var(--nyxdf-fs-sm);
+      color: var(--nyxdf-text-muted);
+      animation: nyxdf-accordion-in var(--nyxdf-duration) var(--nyxdf-ease);
+    }
+  }
+
+  // Collapse (for JS-driven accordion without <details>)
+  .collapse {
+    display: none;
+    &.show { display: block; animation: nyxdf-accordion-in var(--nyxdf-duration) var(--nyxdf-ease); }
+  }
+
+  @include motion-reduce { .nyxdf-accordion .nyxdf-accordion-body, .collapse.show, .nyxdf-autocomplete-menu.show, .nyxdf-tab-pane.active { animation: none; } }
+}
+
+@keyframes nyxdf-accordion-in { from { opacity: 0%; translate: 0 -.25rem; } to { opacity: 100%; translate: 0 0; } }

@@ -1,0 +1,5 @@
+// Optional RTL directional adjustments. The core bundle already uses logical
+// properties; include this add-on after nyxvirali.css to flip directional affordances
+// such as chevrons, carousel controls, and off-canvas motion.
+@use "layers";
+@use "rtl";

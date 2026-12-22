@@ -1,0 +1,245 @@
+@use "sass:map";
+@use "variables" as v;
+
+$xvrl-utilities-extended: (
+  "text-decoration": (
+    property: text-decoration-line,
+    class: decoration,
+    values: (
+      underline,
+      overline,
+      line-through,
+      none,
+    ),
+  ),
+  "text-wrap": (
+    property: text-wrap,
+    class: text-wrap,
+    values: (
+      wrap,
+      nowrap,
+      balance,
+      pretty,
+    ),
+  ),
+  "white-space": (
+    property: white-space,
+    class: whitespace,
+    values: (
+      normal,
+      nowrap,
+      pre,
+      pre-line,
+      pre-wrap,
+      break-spaces,
+    ),
+  ),
+  "word-break": (
+    property: overflow-wrap,
+    class: break,
+    values: (
+      normal: normal,
+      words: break-word,
+      all: anywhere,
+    ),
+  ),
+  "letter-spacing": (
+    property: letter-spacing,
+    class: tracking,
+    values: v.$xvrl-letter-spacing,
+  ),
+  "vertical-align": (
+    property: vertical-align,
+    class: align,
+    values: (
+      baseline,
+      top,
+      middle,
+      bottom,
+      text-top,
+      text-bottom,
+    ),
+  ),
+  "list-style-type": (
+    property: list-style-type,
+    class: list-style,
+    values: (
+      none,
+      disc,
+      decimal,
+      square,
+      lower-alpha,
+    ),
+  ),
+  "float": (
+    property: float,
+    class: float,
+    values: (
+      start: inline-start,
+      end: inline-end,
+      none: none,
+    ),
+  ),
+  "clear": (
+    property: clear,
+    class: clear,
+    values: (
+      start: inline-start,
+      end: inline-end,
+      both: both,
+      none: none,
+    ),
+  ),
+  "flex-basis": (
+    property: flex-basis,
+    class: basis,
+    values: (
+      auto: auto,
+      0: 0,
+      full: 100%,
+      half: 50%,
+      third: 33.3333%,
+      quarter: 25%,
+      two-thirds: 66.6667%,
+      three-quarters: 75%,
+    ),
+  ),
+  "order": (
+    property: order,
+    class: order,
+    responsive: true,
+    values: (
+      first: -1,
+      0: 0,
+      1: 1,
+      2: 2,
+      3: 3,
+      4: 4,
+      5: 5,
+      // 9999 is a deliberate always-last sentinel for flex/grid `order`
+      // (the same convention Bootstrap uses) — it is an order value, not part
+      // of the --xvrl-z-* stacking ladder.
+      last: 9999,
+    ),
+  ),
+  "justify-self": (
+    property: justify-self,
+    class: justify-self,
+    values: (
+      auto,
+      start,
+      end,
+      center,
+      stretch,
+    ),
+  ),
+  "grid-auto-flow": (
+    property: grid-auto-flow,
+    class: grid-flow,
+    values: (
+      row,
+      column,
+      dense,
+      row-dense,
+      column-dense,
+    ),
+  ),
+  "grid-column": (
+    property: grid-column,
+    class: col-span,
+    values: (
+      auto: auto,
+      full: "1 / -1",
+      1: "span 1 / span 1",
+      2: "span 2 / span 2",
+      3: "span 3 / span 3",
+      4: "span 4 / span 4",
+      5: "span 5 / span 5",
+      6: "span 6 / span 6",
+      7: "span 7 / span 7",
+      8: "span 8 / span 8",
+      9: "span 9 / span 9",
+      10: "span 10 / span 10",
+      11: "span 11 / span 11",
+      12: "span 12 / span 12",
+    ),
+  ),
+  "grid-template-columns": (
+    property: grid-template-columns,
+    class: grid-cols,
+    values: (
+      1: "repeat(1, minmax(0, 1fr))",
+      2: "repeat(2, minmax(0, 1fr))",
+      3: "repeat(3, minmax(0, 1fr))",
+      4: "repeat(4, minmax(0, 1fr))",
+      5: "repeat(5, minmax(0, 1fr))",
+      6: "repeat(6, minmax(0, 1fr))",
+      7: "repeat(7, minmax(0, 1fr))",
+      8: "repeat(8, minmax(0, 1fr))",
+      9: "repeat(9, minmax(0, 1fr))",
+      10: "repeat(10, minmax(0, 1fr))",
+      11: "repeat(11, minmax(0, 1fr))",
+      12: "repeat(12, minmax(0, 1fr))",
+    ),
+  ),
+  "place-items": (
+    property: place-items,
+    class: place-items,
+    values: (
+      start: start,
+      center: center,
+      end: end,
+      stretch: stretch,
+    ),
+  ),
+  "place-content": (
+    property: place-content,
+    class: place-content,
+    values: (
+      start: start,
+      center: center,
+      end: end,
+      between: space-between,
+      around: space-around,
+      evenly: space-evenly,
+    ),
+  ),
+  "text-overflow": (
+    property: text-overflow,
+    class: text-overflow,
+    values: (
+      clip,
+      ellipsis,
+    ),
+  ),
+  "outline-style": (
+    property: outline-style,
+    class: outline,
+    values: (
+      none,
+      solid,
+      dashed,
+      dotted,
+    ),
+  ),
+  "outline-width": (
+    property: outline-width,
+    class: outline-width,
+    values: (
+      0: 0,
+      1: 0.0625rem,
+      2: 0.125rem,
+      4: 0.25rem,
+    ),
+  ),
+  "resize": (
+    property: resize,
+    class: resize,
+    values: (
+      none,
+      vertical,
+      horizontal,
+      both,
+    ),
+  ),
+) !default;

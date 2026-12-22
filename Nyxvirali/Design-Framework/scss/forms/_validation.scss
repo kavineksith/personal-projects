@@ -1,0 +1,77 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  .nyxdf-form-control, .nyxdf-form-select, .nyxdf-form-textarea {
+    // v3.0.9: single :user-invalid block — the border/icon/padding and the
+    // text-colour override (readable ink, not the raw danger red) used to
+    // live in two separate rules that fought each other.
+    &:user-invalid {
+      border-color: var(--nyxdf-danger);
+      color: var(--nyxdf-text);
+      background-image: var(--nyxdf-icon-invalid);
+      background-repeat: no-repeat;
+      background-position: right .75rem center;
+      background-size: 1.125rem;
+      padding-inline-end: 2.25rem;
+    }
+    // Select keeps its dropdown arrow alongside the error icon (error left, arrow right)
+    &.nyxdf-form-select:user-invalid {
+      background-image: var(--nyxdf-icon-invalid), var(--nyxdf-icon-chevron);
+      background-position: left .75rem center, right .75rem center;
+      background-size: 1.125rem, 0.75rem;
+      padding-inline-start: 2.25rem;
+    }
+    &:user-valid { border-color: var(--nyxdf-success); }
+    &.is-invalid { border-color: var(--nyxdf-danger) !important; }
+    &.is-valid   { border-color: var(--nyxdf-success) !important; }
+    &.is-warning { border-color: var(--nyxdf-warning) !important; }
+  }
+
+  .was-validated {
+    .nyxdf-form-control:invalid, .nyxdf-form-select:invalid, .nyxdf-form-textarea:invalid { border-color: var(--nyxdf-danger); }
+    .nyxdf-form-control:valid,   .nyxdf-form-select:valid,   .nyxdf-form-textarea:valid   { border-color: var(--nyxdf-success); }
+  }
+
+  .invalid-feedback, .valid-feedback, .warning-feedback {
+    display: none;
+    font-size: var(--nyxdf-fs-xs);
+    margin-block-start: .25rem;
+  }
+  // v3.0.8: feedback text uses the text-safe status steps (AA on both
+  // light surfaces and dark surfaces).
+  .invalid-feedback  { color: var(--nyxdf-danger-text); }
+  .valid-feedback    { color: var(--nyxdf-success-text); }
+  .warning-feedback  { color: var(--nyxdf-warning-text); }
+
+  .is-invalid ~ .invalid-feedback,
+  .was-validated .nyxdf-form-control:invalid ~ .invalid-feedback,
+  .was-validated .nyxdf-form-select:invalid ~ .invalid-feedback,
+  .was-validated .nyxdf-form-textarea:invalid ~ .invalid-feedback { display: block; }
+
+  .is-valid ~ .valid-feedback,
+  .was-validated .nyxdf-form-control:valid ~ .valid-feedback,
+  .was-validated .nyxdf-form-select:valid ~ .valid-feedback,
+  .was-validated .nyxdf-form-textarea:valid ~ .valid-feedback { display: block; }
+
+  .is-warning ~ .warning-feedback { display: block; }
+
+  .nyxdf-form-text, .nyxdf-form-hint {
+    font-size: var(--nyxdf-fs-xs);
+    color: var(--nyxdf-text-muted);
+    margin-block-start: .25rem;
+  }
+
+  // Disabled form controls
+  .nyxdf-form-check-input:disabled {
+    opacity: 50%;
+    cursor: not-allowed;
+  }
+  .nyxdf-form-check:has(.nyxdf-form-check-input:disabled) {
+    cursor: not-allowed;
+    color: var(--nyxdf-text-muted);
+  }
+  .nyxdf-form-range:disabled {
+    opacity: 50%;
+    cursor: not-allowed;
+  }
+}

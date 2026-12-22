@@ -1,0 +1,43 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  .nyxdf-card {
+    @include surface(lg, sm);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    // v3.0.8: emit BOTH nested (`.nyxdf-card .nyxdf-card-body`) and combined
+    // (`.nyxdf-card.nyxdf-card-body`) forms — the descendant-only selectors silently
+    // dropped padding when both classes sat on the same element.
+    &__header, & .nyxdf-card-header, &.nyxdf-card-header {
+      padding: 1.125rem 1.25rem;
+      border-block-end: 0.0625rem solid var(--nyxdf-border);
+      background: var(--nyxdf-surface-sunken);
+      font-weight: 600;
+      font-size: var(--nyxdf-fs-sm);
+    }
+
+    &__body, & .nyxdf-card-body, &.nyxdf-card-body { padding: 1.25rem; flex: 1 1 auto; }
+
+    &__footer, & .nyxdf-card-footer, &.nyxdf-card-footer {
+      padding: 1rem 1.25rem;
+      border-block-start: 0.0625rem solid var(--nyxdf-border);
+      background: var(--nyxdf-surface-sunken);
+    }
+
+    &__img, & .nyxdf-card-img-top, &.nyxdf-card-img-top {
+      width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+    }
+    & .nyxdf-card-img-bottom, &.nyxdf-card-img-bottom { width: 100%; object-fit: cover; }
+
+    &.nyxdf-card--hoverable, &.nyxdf-card-hoverable {
+      @include transition(box-shadow, translate);
+      @include hover { box-shadow: var(--nyxdf-shadow-lg); translate: 0 -0.125rem; }
+      @include motion-reduce { @include hover { translate: 0; } }
+    }
+
+    &.nyxdf-card-flush { border: 0; box-shadow: none; background: none; }
+    &.nyxdf-card-glass { @include glass-panel; }
+  }
+}

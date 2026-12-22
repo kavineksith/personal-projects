@@ -1,0 +1,89 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  .nyxdf-carousel {
+    position: relative;
+
+    // made Gecko drop EVERY programmatic scroll on an off-screen track
+    // (even `behavior: 'auto'` calls — the CSS property taints them), so
+    // the autoplay carousel froze below the fold in Firefox while Chromium
+    // scrolled on. The smoothness now lives in JS: every framework scroll
+    // passes an explicit, motion- and visibility-aware behavior instead.
+    .nyxdf-carousel-inner {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      &::-webkit-scrollbar { display: none; }
+    }
+
+    // v3.0.8: the default carousel is single-slide. The old md/lg
+    // breakpoints shrank items to 50%/33% — a 3-slide track then had no
+    // overflow, and next/prev/dots/autoplay silently did nothing on desktop.
+    // Multi-card tracks are an explicit opt-in via .nyxdf-carousel--multi.
+    .nyxdf-carousel-item {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    &.nyxdf-carousel--multi .nyxdf-carousel-item {
+      @include respond-to(md) { flex-basis: calc(50% - .5rem); }
+      @include respond-to(lg) { flex-basis: calc(33.333% - .666rem); }
+    }
+
+    .nyxdf-carousel-control {
+      position: absolute;
+      inset-block-start: 50%;
+      translate: 0 -50%;
+      z-index: 2;
+      width: 2.5rem; height: 2.5rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--nyxdf-panel) 85%, transparent);
+      border: 0.0625rem solid var(--nyxdf-border);
+      box-shadow: var(--nyxdf-shadow-md);
+      color: var(--nyxdf-text);
+      @include focus-ring();
+      @include hover { background: var(--nyxdf-surface-sunken); }
+
+      &.nyxdf-carousel-control-prev { inset-inline-start: .5rem; }
+      &.nyxdf-carousel-control-next { inset-inline-end: .5rem; }
+      &[disabled] { opacity: 0%; pointer-events: none; }
+    }
+
+    .nyxdf-carousel-indicators {
+      display: flex;
+      justify-content: center;
+      gap: .5rem;
+      padding: 1rem 0 0;
+      button {
+        width: .5rem; height: .5rem;
+        border-radius: 50%;
+        background: var(--nyxdf-border-strong);
+        border: 0;
+        cursor: pointer;
+        @include transition(background-color, width);
+        @include focus-ring($width: 0.125rem);
+        &.active {
+          width: 1.5rem;
+          border-radius: var(--nyxdf-radius-pill);
+          background: var(--nyxdf-ink);
+        }
+      }
+    }
+  }
+
+  // disc; forced-colors strips the background and the generic button
+  // border net in _a11y.scss loses to this file's own higher-specificity
+  // rule. Match the real selector `.nyxdf-carousel .nyxdf-carousel-indicators button`
+  // (0,2,1) — an equal-or-lower-specificity override would lose the tie.
+  // The active dot still widens (width is never forced away), so the
+  // state stays distinguishable without colour.
+  @media (forced-colors: active) {
+    .nyxdf-carousel .nyxdf-carousel-indicators button { border: 0.0625rem solid ButtonText; }
+  }
+}

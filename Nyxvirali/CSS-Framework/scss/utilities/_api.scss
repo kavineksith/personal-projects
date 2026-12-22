@@ -1,0 +1,679 @@
+@use "sass:map";
+@use "sass:meta";
+@use "sass:list";
+@use "sass:string";
+@use "../abstracts" as *;
+
+$xvrl-jit-enabled: false !default;
+$xvrl-jit-keep: () !default;
+
+$xvrl-utilities: (
+  "display": (
+    property: display,
+    class: d,
+    responsive: true,
+    values: (
+      none,
+      inline,
+      block,
+      inline-block,
+      flex,
+      inline-flex,
+      grid,
+      inline-grid,
+      contents,
+    ),
+  ),
+  "visibility": (
+    property: visibility,
+    class: visibility,
+    values: (
+      visible: visible,
+      hidden: hidden,
+      collapse: collapse,
+    ),
+  ),
+  "position": (
+    property: position,
+    class: pos,
+    responsive: true,
+    values: (
+      static,
+      relative,
+      absolute,
+      fixed,
+      sticky,
+    ),
+  ),
+  "overflow": (
+    property: overflow,
+    class: overflow,
+    values: (
+      auto,
+      hidden,
+      clip,
+      visible,
+      scroll,
+    ),
+  ),
+  "overflow-x": (
+    property: overflow-x,
+    class: overflow-x,
+    values: (
+      auto,
+      hidden,
+      clip,
+      visible,
+      scroll,
+    ),
+  ),
+  "overflow-y": (
+    property: overflow-y,
+    class: overflow-y,
+    values: (
+      auto,
+      hidden,
+      clip,
+      visible,
+      scroll,
+    ),
+  ),
+  "flex-direction": (
+    property: flex-direction,
+    class: flex,
+    responsive: true,
+    values: (
+      row,
+      row-reverse,
+      column,
+      column-reverse,
+    ),
+  ),
+  "flex-wrap": (
+    property: flex-wrap,
+    class: flex-wrap,
+    responsive: true,
+    values: (
+      wrap,
+      nowrap,
+      wrap-reverse,
+    ),
+  ),
+  "flex-grow": (
+    property: flex-grow,
+    class: grow,
+    values: (
+      0: 0,
+      1: 1,
+    ),
+  ),
+  "flex-shrink": (
+    property: flex-shrink,
+    class: shrink,
+    values: (
+      0: 0,
+      1: 1,
+    ),
+  ),
+  "align-items": (
+    property: align-items,
+    class: items,
+    responsive: true,
+    values: (
+      start: flex-start,
+      end: flex-end,
+      center: center,
+      baseline: baseline,
+      stretch: stretch,
+    ),
+  ),
+  "justify-content": (
+    property: justify-content,
+    class: justify,
+    responsive: true,
+    values: (
+      start: flex-start,
+      end: flex-end,
+      center: center,
+      between: space-between,
+      around: space-around,
+      evenly: space-evenly,
+    ),
+  ),
+  "align-self": (
+    property: align-self,
+    class: self,
+    responsive: true,
+    values: (
+      auto: auto,
+      start: flex-start,
+      end: flex-end,
+      center: center,
+      stretch: stretch,
+    ),
+  ),
+  "gap": (
+    property: gap,
+    class: gap,
+    values: $xvrl-spacers,
+  ),
+  "row-gap": (
+    property: row-gap,
+    class: row-gap,
+    values: $xvrl-spacers,
+  ),
+  "column-gap": (
+    property: column-gap,
+    class: col-gap,
+    values: $xvrl-spacers,
+  ),
+  "text-align": (
+    property: text-align,
+    class: text,
+    responsive: true,
+    values: (
+      start,
+      center,
+      end,
+      justify,
+    ),
+  ),
+  "text-transform": (
+    property: text-transform,
+    class: transform,
+    values: (
+      uppercase,
+      lowercase,
+      capitalize,
+      none,
+    ),
+  ),
+  "font-weight": (
+    property: font-weight,
+    class: fw,
+    values: $xvrl-font-weight,
+  ),
+  "font-size": (
+    property: font-size,
+    class: fs,
+    values: (
+      xs: var(--xvrl-fs-xs),
+      sm: var(--xvrl-fs-sm),
+      base: var(--xvrl-fs-base),
+      lg: var(--xvrl-fs-lg),
+      xl: var(--xvrl-fs-xl),
+      "2xl": var(--xvrl-fs-2xl),
+      "3xl": var(--xvrl-fs-3xl),
+      "4xl": var(--xvrl-fs-4xl),
+      "5xl": var(--xvrl-fs-5xl),
+      "6xl": var(--xvrl-fs-6xl),
+      "7xl": var(--xvrl-fs-7xl),
+    ),
+  ),
+  "font-family": (
+    property: font-family,
+    class: font,
+    values: (
+      sans: var(--xvrl-font-sans),
+      mono: var(--xvrl-font-mono),
+    ),
+  ),
+  "line-height": (
+    property: line-height,
+    class: leading,
+    values: $xvrl-line-height,
+  ),
+  "color": (
+    property: color,
+    class: text,
+    values: (
+      default: var(--xvrl-text),
+      muted: var(--xvrl-text-muted),
+      subtle: var(--xvrl-text-subtle),
+      primary: var(--xvrl-primary),
+      success: var(--xvrl-success),
+      warning: var(--xvrl-warning),
+      danger: var(--xvrl-danger),
+      info: var(--xvrl-info),
+      inverted: var(--xvrl-text-inverted),
+    ),
+  ),
+  "background-color": (
+    property: background-color,
+    class: bg,
+    values: (
+      surface: var(--xvrl-surface),
+      sunken: var(--xvrl-surface-sunken),
+      raised: var(--xvrl-surface-raised),
+      primary: var(--xvrl-primary),
+      success: var(--xvrl-success),
+      warning: var(--xvrl-warning),
+      danger: var(--xvrl-danger),
+      info: var(--xvrl-info),
+      transparent: transparent,
+      current: currentColor,
+    ),
+  ),
+  "border-color": (
+    property: border-color,
+    class: border-color,
+    values: (
+      default: var(--xvrl-border),
+      strong: var(--xvrl-border-strong),
+      primary: var(--xvrl-primary),
+      danger: var(--xvrl-danger),
+    ),
+  ),
+  "border-width": (
+    property: border-width,
+    class: border,
+    values: (
+      0: 0,
+      1: 0.0625rem,
+      2: 0.125rem,
+      4: 0.25rem,
+    ),
+  ),
+  "border-style": (
+    property: border-style,
+    class: border-style,
+    values: (
+      solid,
+      dashed,
+      dotted,
+      none,
+    ),
+  ),
+  "border-radius": (
+    property: border-radius,
+    class: rounded,
+    values: (
+      none: 0,
+      sm: var(--xvrl-radius-sm),
+      md: var(--xvrl-radius-md),
+      lg: var(--xvrl-radius-lg),
+      xl: var(--xvrl-radius-xl),
+      "2xl": var(--xvrl-radius-2xl),
+      full: var(--xvrl-radius-full),
+    ),
+  ),
+  "shadow": (
+    property: box-shadow,
+    class: shadow,
+    values: (
+      none: none,
+      sm: var(--xvrl-shadow-sm),
+      md: var(--xvrl-shadow-md),
+      lg: var(--xvrl-shadow-lg),
+      xl: var(--xvrl-shadow-xl),
+    ),
+  ),
+  "opacity": (
+    property: opacity,
+    class: opacity,
+    values: (
+      0: 0,
+      25: 0.25,
+      50: 0.5,
+      75: 0.75,
+      100: 1,
+    ),
+  ),
+  "z-index": (
+    property: z-index,
+    class: z,
+    values: (
+      auto: auto,
+      dropdown: 1000,
+      sticky: 1010,
+      fixed: 1020,
+      backdrop: 1040,
+      modal: 1050,
+      popover: 1060,
+      tooltip: 1070,
+      toast: 1080,
+    ),
+  ),
+  "cursor": (
+    property: cursor,
+    class: cursor,
+    values: (
+      pointer,
+      default,
+      not-allowed,
+      text,
+      grab,
+      grabbing,
+      wait,
+      help,
+      zoom-in,
+      zoom-out,
+    ),
+  ),
+  "pointer-events": (
+    property: pointer-events,
+    class: pe,
+    values: (
+      none,
+      auto,
+    ),
+  ),
+  "user-select": (
+    property: user-select,
+    class: select,
+    values: (
+      none,
+      text,
+      all,
+      auto,
+    ),
+  ),
+  "width": (
+    property: width,
+    class: w,
+    values: (
+      auto: auto,
+      full: 100%,
+      screen: 100vw,
+      min: min-content,
+      max: max-content,
+      fit: fit-content,
+      half: 50%,
+    ),
+  ),
+  "height": (
+    property: height,
+    class: h,
+    values: (
+      auto: auto,
+      full: 100%,
+      screen: 100vh,
+      dvh: 100dvh,
+      min: min-content,
+      max: max-content,
+      fit: fit-content,
+    ),
+  ),
+  "max-width": (
+    property: max-width,
+    class: mw,
+    values: (
+      none: none,
+      full: 100%,
+      prose: 68ch,
+      screen-sm: 33.75rem,
+      screen-md: 45rem,
+      screen-lg: 60rem,
+      screen-xl: 71.25rem,
+    ),
+  ),
+  "min-width": (
+    property: min-width,
+    class: min-w,
+    values: (
+      0: 0,
+      full: 100%,
+      min: min-content,
+      max: max-content,
+      fit: fit-content,
+    ),
+  ),
+  "min-height": (
+    property: min-height,
+    class: min-h,
+    values: (
+      0: 0,
+      full: 100%,
+      screen: 100vh,
+      dvh: 100dvh,
+    ),
+  ),
+  "aspect-ratio": (
+    property: aspect-ratio,
+    class: aspect,
+    values: (
+      auto: auto,
+      square: 1,
+      video: "16 / 9",
+      wide: "21 / 9",
+    ),
+  ),
+  "object-fit": (
+    property: object-fit,
+    class: object,
+    values: (
+      contain,
+      cover,
+      fill,
+      none,
+      scale-down,
+    ),
+  ),
+  "object-position": (
+    property: object-position,
+    class: object-pos,
+    values: (
+      center: center,
+      top: top,
+      bottom: bottom,
+      left: left,
+      right: right,
+    ),
+  ),
+) !default;
+
+@mixin xvrl-emit-class($class, $property, $value) {
+  @if not $xvrl-jit-enabled or list.index($xvrl-jit-keep, $class) {
+    .#{$class} {
+      #{$property}: #{$value}#{xvrl-imp()};
+    }
+  }
+}
+
+@mixin xvrl-emit-value($selector, $property, $value) {
+  $class: string.slice("#{$selector}", 2);
+  @include xvrl-emit-class($class, $property, $value);
+}
+
+@mixin xvrl-emit-utility($namespace, $class, $property, $values) {
+  @if meta.type-of($values) == "map" {
+    @each $key, $value in $values {
+      @include xvrl-emit-value(
+        ".#{$namespace}#{$class}-#{$key}",
+        $property,
+        $value
+      );
+    }
+  } @else {
+    @each $value in $values {
+      @include xvrl-emit-value(
+        ".#{$namespace}#{$class}-#{$value}",
+        $property,
+        $value
+      );
+    }
+  }
+}
+
+// Resolve the class fragment for a utility spec without the deprecated if() function.
+@function xvrl-utility-class($spec, $fallback) {
+  @if map.has-key($spec, class) {
+    @return map.get($spec, class);
+  }
+  @return $fallback;
+}
+
+@mixin xvrl-generate-utilities($utilities: $xvrl-utilities) {
+  // Base (unresponsive) emission.
+  @each $name, $spec in $utilities {
+    @include xvrl-emit-utility(
+      $xvrl-prefix,
+      xvrl-utility-class($spec, $name),
+      map.get($spec, property),
+      map.get($spec, values)
+    );
+  }
+  // Responsive emission, grouped into one media block per breakpoint so the
+  // compiled CSS stays compact and cascade order matches the base utilities.
+  @each $breakpoint, $width in $xvrl-breakpoints {
+    @media (min-width: $width) {
+      @each $name, $spec in $utilities {
+        @if map.get($spec, responsive) {
+          @include xvrl-emit-utility(
+            "#{$xvrl-prefix}#{$breakpoint}-",
+            xvrl-utility-class($spec, $name),
+            map.get($spec, property),
+            map.get($spec, values)
+          );
+        }
+      }
+    }
+  }
+}
+
+// Emit every spacing class for one scale step. Shared by the base pass and
+// each responsive pass so both stay in sync. `$namespace` is the selector
+// prefix ("xvrl-" for base, "xvrl-md-" and friends inside media queries).
+@mixin xvrl-emit-spacing-step($namespace, $step, $value) {
+  $sides: (
+    "t": block-start,
+    "b": block-end,
+    "s": inline-start,
+    "e": inline-end,
+  );
+  @each $property, $abbr in (margin: m, padding: p) {
+    $inline-property: padding-inline;
+    $block-property: padding-block;
+    @if $property == margin {
+      $inline-property: margin-inline;
+      $block-property: margin-block;
+    }
+    @include xvrl-emit-class(
+      "#{$namespace}#{$abbr}-#{$step}",
+      $property,
+      $value
+    );
+    @include xvrl-emit-class(
+      "#{$namespace}#{$abbr}x-#{$step}",
+      $inline-property,
+      $value
+    );
+    @include xvrl-emit-class(
+      "#{$namespace}#{$abbr}y-#{$step}",
+      $block-property,
+      $value
+    );
+    @each $side, $logical in $sides {
+      @include xvrl-emit-class(
+        "#{$namespace}#{$abbr}#{$side}-#{$step}",
+        #{$property}-#{$logical},
+        $value
+      );
+    }
+    @if $property == margin and $value != 0 {
+      @include xvrl-emit-class(
+        "#{$namespace}#{$abbr}-n#{$step}",
+        margin,
+        -$value
+      );
+      @include xvrl-emit-class(
+        "#{$namespace}#{$abbr}x-n#{$step}",
+        margin-inline,
+        -$value
+      );
+      @include xvrl-emit-class(
+        "#{$namespace}#{$abbr}y-n#{$step}",
+        margin-block,
+        -$value
+      );
+      @each $side, $logical in $sides {
+        @include xvrl-emit-class(
+          "#{$namespace}#{$abbr}#{$side}-n#{$step}",
+          margin-#{$logical},
+          -$value
+        );
+      }
+    }
+  }
+}
+
+@mixin xvrl-emit-spacing-autos($namespace) {
+  @include xvrl-emit-class("#{$namespace}m-auto", margin, auto);
+  @include xvrl-emit-class("#{$namespace}mx-auto", margin-inline, auto);
+  @include xvrl-emit-class("#{$namespace}my-auto", margin-block, auto);
+  @each $side,
+    $logical
+      in ("t": block-start, "b": block-end, "s": inline-start, "e": inline-end)
+  {
+    @include xvrl-emit-class(
+      "#{$namespace}m#{$side}-auto",
+      margin-#{$logical},
+      auto
+    );
+  }
+}
+
+@mixin xvrl-generate-spacing($spacers: $xvrl-spacers) {
+  @each $step, $value in $spacers {
+    @include xvrl-emit-spacing-step($xvrl-prefix, $step, $value);
+  }
+  @include xvrl-emit-spacing-autos($xvrl-prefix);
+  @each $breakpoint, $width in $xvrl-breakpoints {
+    @media (min-width: $width) {
+      @each $step, $value in $spacers {
+        @include xvrl-emit-spacing-step(
+          "#{$xvrl-prefix}#{$breakpoint}-",
+          $step,
+          $value
+        );
+      }
+      @include xvrl-emit-spacing-autos("#{$xvrl-prefix}#{$breakpoint}-");
+    }
+  }
+}
+
+// Convenience aliases. These are emitted BEFORE the generated utilities so a
+// more specific utility (e.g. `.xvrl-border-2`) always overrides the shorthand
+// alias (e.g. `.xvrl-border`) regardless of source order in the compiled layer.
+// Duplicates of generated classes (`.xvrl-w-full`, `.xvrl-h-full`, `.xvrl-border-0`)
+// are intentionally omitted — the utility system already provides them.
+@mixin xvrl-generate-helpers {
+  @if not
+    $xvrl-jit-enabled or
+    list.index($xvrl-jit-keep, "#{$xvrl-prefix}clearfix")
+  {
+    .#{$xvrl-prefix}clearfix::after {
+      display: table;
+      clear: both;
+      content: "";
+    }
+  }
+  @include xvrl-emit-class(
+    "#{$xvrl-prefix}border",
+    border,
+    0.0625rem solid var(--xvrl-border)
+  );
+  @include xvrl-emit-class(
+    "#{$xvrl-prefix}rounded",
+    border-radius,
+    var(--xvrl-radius-md)
+  );
+  @if not
+    $xvrl-jit-enabled or
+    list.index($xvrl-jit-keep, "#{$xvrl-prefix}visually-hidden")
+  {
+    .#{$xvrl-prefix}visually-hidden {
+      @include xvrl-visually-hidden;
+    }
+  }
+  // One-stop single-line ellipsis. Complements the granular
+  // `.xvrl-text-overflow-ellipsis` utility (which only sets text-overflow).
+  @if not
+    $xvrl-jit-enabled or
+    list.index($xvrl-jit-keep, "#{$xvrl-prefix}truncate")
+  {
+    .#{$xvrl-prefix}truncate {
+      @include xvrl-truncate;
+    }
+  }
+}

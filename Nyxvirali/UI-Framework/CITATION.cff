@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use Nyxvirali UI Framework in your work, please cite it as below."
+title: "Nyxvirali UI Framework"
+type: software
+authors:
+  - family-names: "Eksith"
+    given-names: "Kavin"
+repository-code: "https://github.com/kavineksith/personal-projects/tree/main/Nyxvirali/UI-Framework"
+version: "1.0.8"
+date-released: "2026-12-21"
+license: MIT
+keywords:
+  - css-framework
+  - sass
+  - accessibility
+  - design-system
+  - frontend

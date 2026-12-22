@@ -1,0 +1,45 @@
+@forward "buttons";
+@forward "button-group";
+@forward "forms";
+@forward "badges-alerts";
+@forward "close";
+@forward "spinners";
+@forward "cards";
+@forward "tables";
+@forward "list-group";
+@forward "accordion";
+@forward "navigation";
+@forward "dropdowns";
+@forward "menu";
+@forward "steps";
+@forward "modals";
+@forward "toasts";
+@forward "tooltips";
+@forward "carousel";
+@forward "offcanvas";
+@forward "popover";
+@forward "progress";
+@forward "placeholders";
+@forward "images";
+@forward "avatars";
+@forward "rating";
+@forward "dropzone";
+@forward "advanced-forms";
+@forward "animations";
+@forward "extras";
+
+// ── Component-owned list rhythm ────────────────────────────────────────────
+// The base typography layer gives prose lists a rhythm:
+//   `li + li { margin-block-start: .25em }`  (base/_typography.scss)
+// Component-driven lists inherit that margin unless they opt out, and
+// steps 2..n carried a 3.5px top margin, so the first marker sat 4px above
+// the rest of the track; breadcrumb/pagination items 2..n sagged 3.5px in
+// their flex rows; list-group separators gained a floating gap. Every
+// list-driven component owns its internal rhythm (gap, padding, borders)
+// — the prose margin is reset here, once, for all of them.
+@layer nyxdf.components {
+  .nyxdf-breadcrumb, .nyxdf-navbar-nav, .nyxdf-nav, .nyxdf-pagination, .nyxdf-list-group, .nyxdf-menu,
+  .nyxdf-steps, .stepper, .nyxdf-dropdown-menu, .nyxdf-tree, .nyxdf-combobox-list {
+    li + li { margin-block-start: 0; }
+  }
+}

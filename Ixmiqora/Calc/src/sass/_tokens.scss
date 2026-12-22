@@ -1,0 +1,105 @@
+// src/sass/_tokens.scss
+// Design tokens — CSS custom properties.
+//
+// Two layers, exactly like v1.x:
+//   1. Page-chrome tokens (the light UI around the calculator: header,
+//      dialogs, settings). Values are the zinc-based shadcn "New York" palette
+//      v1.x shipped (oklch() in Tailwind 4 — same values, hex notation here).
+//   2. Calculator theme tokens (--calc-*) — the runtime-applied theme
+//      variables. This block is only the FALLBACK before the first theme is
+//      applied (the identical contract to v1.x themes.css).
+
+:root {
+  // ---- page chrome ------------------------------------------------------
+  --background: #ffffff;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --primary: #27272a;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #27272a;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #f4f4f5;
+  --accent-foreground: #27272a;
+  // Hover/focus fill for chrome controls (navbar buttons, dropdown & select
+  // menu items, dialog/sheet actions, toast close). --accent (#f4f4f5) is
+  // nearly invisible on the #ffffff chrome/popover background, so hovers
+  // read as "only the dark text changes". --hover is a clearly visible
+  // neutral tint derived from the foreground so it stays correct on any
+  // chrome background (mirrors the dedicated --calc-btn-hover fix).
+  --hover: color-mix(in srgb, var(--foreground) 12%, var(--background));
+  --hover-foreground: var(--foreground);
+  --destructive: #dc2626;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #a1a1aa;
+  --radius: 0.625rem;
+
+  // shadcn utility aliases used by components below
+  --radius-sm: calc(var(--radius) - 0.25rem);
+  --radius-md: calc(var(--radius) - 0.125rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.25rem);
+
+  // ---- calculator theme (Light fallback — applied at runtime by themes.ts) --
+  --calc-bg: #f8fafc;
+  --calc-surface: #ffffff;
+  --calc-btn: #ffffff;
+  --calc-btn-hover: #f1f5f9;
+  --calc-btn-operator: #10b981;
+  --calc-btn-operator-fg: #ffffff;
+  --calc-btn-function: #e2e8f0;
+  --calc-btn-memory: #b45309;
+  --calc-btn-memory-fg: #ffffff;
+  --calc-btn-destructive: #dc2626;
+  --calc-btn-destructive-fg: #ffffff;
+  --calc-display-bg: #0f172a;
+  --calc-display-fg: #e2e8f0;
+  --calc-text: #0f172a;
+  --calc-accent: #10b981;
+  --calc-accent-fg: #ffffff;
+  --calc-border: #e2e8f0;
+  --calc-radius: 1rem;
+  --calc-blur: 0px;
+  --calc-transparency: 1;
+  // User opacity setting (Settings -> Display -> UI opacity, 0.2–1).
+  // Multiplies the theme's transparency on the calculator surface.
+  --ui-opacity: 1;
+  --calc-font: system-ui, sans-serif;
+  --calc-display-font: ui-monospace, monospace;
+  --calc-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  // ---- semantic helpers --------------------------------------------------
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+  // z-index registry (single source of truth)
+  --z-header: 30;
+  --z-dropdown: 60;
+  --z-overlay: 70;
+  // v2.2.0 fix: the consent banner sits BETWEEN the modal overlay and the
+  // dialog layer. It used to be 95 (above dialogs AND toasts' registry
+  // position), which covered the settings dialog's Save/Cancel footer on
+  // first run — a modal dialog must always paint above a passive banner.
+  --z-banner: 75;
+  --z-dialog: 80;
+  --z-toast: 90;
+  --z-tooltip: 100;
+
+  // motion (mirrors the 75ms interaction timing of v1.x buttons/tabs)
+  --speed-fast: 75ms;
+  --speed-base: 150ms;
+  --speed-slow: 300ms;
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+}

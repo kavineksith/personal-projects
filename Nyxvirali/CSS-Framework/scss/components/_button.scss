@@ -1,0 +1,141 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$xvrl-prefix}btn {
+    // Local height token: size modifiers retarget it so derived dimensions
+    // (icon squares) always track the chosen control size.
+    --_btn-h: var(--xvrl-control-height);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: var(--_btn-h);
+    padding: 0.5rem 1rem;
+    color: var(--xvrl-primary-contrast);
+    background: var(--xvrl-primary);
+    border: 0.0625rem solid var(--xvrl-primary);
+    border-radius: var(--xvrl-control-radius);
+    font-size: var(--xvrl-fs-sm);
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    @include xvrl-transition(
+      background-color,
+      border-color,
+      color,
+      box-shadow,
+      transform
+    );
+    @include xvrl-focus-ring();
+    &:hover {
+      background: var(--xvrl-primary-hover);
+      border-color: var(--xvrl-primary-hover);
+    }
+    &:active {
+      transform: translateY(0.0625rem);
+    }
+    &:disabled,
+    &[aria-disabled="true"] {
+      opacity: 0.55;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    &--secondary {
+      color: var(--xvrl-text);
+      background: var(--xvrl-surface-raised);
+      border-color: var(--xvrl-border-strong);
+      &:hover {
+        background: var(--xvrl-surface-sunken);
+        border-color: var(--xvrl-text-subtle);
+      }
+    }
+    &--success {
+      color: var(--xvrl-text-inverted);
+      background: var(--xvrl-success);
+      border-color: var(--xvrl-success);
+      &:hover {
+        background: color-mix(
+          in srgb,
+          var(--xvrl-success) 85%,
+          var(--xvrl-text)
+        );
+        border-color: color-mix(
+          in srgb,
+          var(--xvrl-success) 85%,
+          var(--xvrl-text)
+        );
+      }
+    }
+    &--danger {
+      color: var(--xvrl-text-inverted);
+      background: var(--xvrl-danger);
+      border-color: var(--xvrl-danger);
+      &:hover {
+        background: color-mix(
+          in srgb,
+          var(--xvrl-danger) 85%,
+          var(--xvrl-text)
+        );
+        border-color: color-mix(
+          in srgb,
+          var(--xvrl-danger) 85%,
+          var(--xvrl-text)
+        );
+      }
+    }
+    &--ghost {
+      color: var(--xvrl-primary);
+      background: transparent;
+      border-color: transparent;
+      &:hover {
+        background: var(--xvrl-primary-subtle);
+      }
+    }
+    &--outline {
+      color: var(--xvrl-primary);
+      background: transparent;
+      border-color: var(--xvrl-primary);
+      &:hover {
+        color: var(--xvrl-primary-contrast);
+        background: var(--xvrl-primary);
+      }
+    }
+    &--sm {
+      --_btn-h: 2rem;
+      padding: 0.375rem 0.625rem;
+      font-size: var(--xvrl-fs-xs);
+    }
+    &--lg {
+      --_btn-h: 3rem;
+      padding: 0.75rem 1.5rem;
+      font-size: var(--xvrl-fs-base);
+    }
+    &--block {
+      display: flex;
+      width: 100%;
+    }
+    // Square icon button: tracks the active control height so `--sm`/`--lg`
+    // combinations stay perfectly square at every size.
+    &--icon {
+      padding-inline: 0;
+      inline-size: var(--_btn-h);
+      min-inline-size: var(--_btn-h);
+    }
+  }
+  // The base-layer touch rule uses `:where()` (zero specificity) and lives in
+  // an earlier cascade layer, so this component's own `min-height` always
+  // wins — height-pinned controls must re-assert the touch target themselves.
+  @media (pointer: coarse) {
+    .#{$xvrl-prefix}btn {
+      min-height: #{$xvrl-touch-target};
+      min-width: #{$xvrl-touch-target};
+    }
+    // Icon variants pin min-inline-size themselves; re-assert here (later in
+    // source order, same specificity) so icon buttons stay SQUARE at 44px.
+    .#{$xvrl-prefix}btn--icon {
+      min-inline-size: #{$xvrl-touch-target};
+    }
+  }
+}

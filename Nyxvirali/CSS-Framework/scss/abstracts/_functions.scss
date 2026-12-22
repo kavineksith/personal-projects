@@ -1,0 +1,65 @@
+@use "sass:map";
+@use "sass:math";
+@use "sass:meta";
+@use "sass:list";
+@use "custom" as *;
+@use "variables" as v;
+
+@function xvrl-get($map, $keys...) {
+  @each $key in $keys {
+    @if meta.type-of($map) != "map" or not map.has-key($map, $key) {
+      @error "xvrl-get: key `#{$key}` not found.";
+    }
+    $map: map.get($map, $key);
+  }
+  @return $map;
+}
+
+@function xvrl-rem($value, $base: 1rem) {
+  @if math.is-unitless($value) {
+    @return math.div($value * 0.0625rem, $base) * 1rem;
+  }
+  @return math.div($value, $base) * 1rem;
+}
+
+@function xvrl-fluid($min, $max, $min-vw: 20rem, $max-vw: 80rem) {
+  @if $max < $min {
+    @error "xvrl-fluid: max must be greater than or equal to min.";
+  }
+  $mn: math.div($min, 0.0625rem);
+  $mx: math.div($max, 0.0625rem);
+  $lv: math.div($min-vw, 0.0625rem);
+  $hv: math.div($max-vw, 0.0625rem);
+  $slope: math.div($mx - $mn, $hv - $lv);
+  $intercept: $mn - ($slope * $lv);
+  @return clamp(
+    #{$min},
+    calc(#{$slope * 100}vw + #{$intercept * 1px}),
+    #{$max}
+  );
+}
+
+@function xvrl-space($key) {
+  @if not map.has-key(v.$xvrl-spacers, $key) {
+    @error "Unknown Nyxvirali spacing step: #{$key}.";
+  }
+  @return map.get(v.$xvrl-spacers, $key);
+}
+
+@function xvrl-fs($key) {
+  @if not map.has-key($xvrl-font-sizes, $key) {
+    @error "Unknown Nyxvirali font size: #{$key}.";
+  }
+  // The font-size map stores ready-made `clamp(min, preferred, max)` values,
+  // so the token is emitted verbatim — no pair unpacking or interpolation
+  // here. `$xvrl-enable-fluid` is honoured by the map author: set it false and
+  // override `$xvrl-font-sizes` with fixed sizes if you want non-fluid output.
+  @return map.get($xvrl-font-sizes, $key);
+}
+
+@function xvrl-imp() {
+  @if v.$xvrl-utility-important {
+    @return " !important";
+  }
+  @return "";
+}

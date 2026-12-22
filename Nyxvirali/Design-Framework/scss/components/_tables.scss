@@ -1,0 +1,79 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  .nyxdf-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 0.0625rem solid var(--nyxdf-border);
+    border-radius: var(--nyxdf-radius-lg);
+  }
+
+  .nyxdf-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--nyxdf-fs-sm);
+
+    caption {
+      caption-side: top;
+      padding: .75rem 1rem;
+      text-align: start;
+      color: var(--nyxdf-text-muted);
+      font-size: var(--nyxdf-fs-xs);
+    }
+
+    th, td {
+      padding: .75rem 1rem;
+      text-align: start;
+      border-block-end: 0.0625rem solid var(--nyxdf-border);
+      // 550px wide and dragged the table past its container. `anywhere`
+      // lowers a cell's min-content so squeezed tables fold gracefully;
+      // genuinely wide tables still scroll inside .nyxdf-table-wrap.
+      overflow-wrap: anywhere;
+    }
+
+    th {
+      font-family: var(--nyxdf-font-mono);
+      font-weight: 600;
+      background: var(--nyxdf-surface-sunken);
+      color: var(--nyxdf-text-muted);
+      font-size: var(--nyxdf-fs-xs);
+      text-transform: uppercase;
+      letter-spacing: var(--nyxdf-track-mono);
+      position: sticky; inset-block-start: 0;
+    }
+
+    tbody tr:last-child td { border-block-end: 0; }
+    tbody tr:hover { background: var(--nyxdf-surface-sunken); }
+
+    &.nyxdf-table-striped tbody tr:nth-child(odd) { background: var(--nyxdf-surface-sunken); }
+    &.nyxdf-table-compact th, &.nyxdf-table-compact td { padding: .375rem .625rem; }
+    &.nyxdf-table-borderless th, &.nyxdf-table-borderless td { border: 0; }
+
+    // Sortable header
+    th[aria-sort] { cursor: pointer; }
+    th[aria-sort="ascending"]::after  { content: " ▲"; content: " ▲" / ""; font-size: .7em; }
+    th[aria-sort="descending"]::after { content: " ▼"; content: " ▼" / ""; font-size: .7em; }
+
+    // Card-style table (Nyxvirali-exclusive)
+    &.nyxdf-table-card tbody tr {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+      gap: .5rem;
+      padding: 1rem;
+      border-block-end: 0.0625rem solid var(--nyxdf-border);
+    }
+
+    @include respond-down(md) {
+      &.nyxdf-table-responsive {
+        thead { @include sr-only; }
+        tr { display: block; border-block-end: 0.0625rem solid var(--nyxdf-border); padding: .75rem; }
+        td { display: flex; justify-content: space-between; gap: 1rem; border: 0; padding: .25rem 0; }
+        td::before {
+          content: attr(data-label);
+          font-weight: 600;
+          color: var(--nyxdf-text-muted);
+        }
+      }
+    }
+  }
+}

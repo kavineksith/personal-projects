@@ -1,0 +1,582 @@
+// src/sass/_components.scss
+// Reusable components: calculator keys, shadcn-equivalent buttons, switch,
+// slider, select, accordion, tabs, dropdown menu.
+
+// ---------------------------------------------------------------------------
+// Calculator keys (raised physical buttons — v1.x CalculatorButton)
+// ---------------------------------------------------------------------------
+
+.calc-key {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 500;
+  min-height: max(2.75rem, 44px); // WCAG 2.5.5 touch target, always
+  border-radius: var(--calc-radius);
+  user-select: none;
+  touch-action: manipulation; // removes the 300ms double-tap-zoom delay
+  transition:
+    background-color var(--speed-fast) ease-out,
+    border-color var(--speed-fast) ease-out,
+    color var(--speed-fast) ease-out,
+    opacity var(--speed-fast) ease-out,
+    box-shadow var(--speed-fast) ease-out;
+  box-shadow: var(--shadow-sm);
+  font-family: var(--calc-font);
+  font-size: 0.9375rem;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+  }
+
+  &:active {
+    opacity: 0.9;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--calc-accent);
+    outline-offset: 1px;
+  }
+
+  // Variants (v1.x VARIANT_STYLES map, same tokens):
+  &.variant-number {
+    color: var(--calc-text);
+    background: var(--calc-btn);
+
+    &:hover {
+      background: var(--calc-btn-hover);
+    }
+  }
+  &.variant-operator {
+    color: var(--calc-btn-operator-fg);
+    background: var(--calc-btn-operator);
+    font-weight: 600;
+
+    &:hover {
+      // Slightly darken the operator fill for a clear hover affordance,
+      // without losing contrast against its foreground.
+      background: color-mix(in srgb, var(--calc-btn-operator) 88%, #000);
+    }
+  }
+  &.variant-function {
+    color: var(--calc-text);
+    background: var(--calc-btn-function);
+
+    &:hover {
+      background: var(--calc-btn-hover);
+    }
+  }
+  &.variant-memory {
+    color: var(--calc-btn-memory-fg);
+    background: var(--calc-btn-memory);
+
+    &:hover {
+      background: color-mix(in srgb, var(--calc-btn-memory) 88%, #000);
+    }
+  }
+  &.variant-destructive {
+    color: var(--calc-btn-destructive-fg);
+    background: var(--calc-btn-destructive);
+
+    &:hover {
+      background: color-mix(in srgb, var(--calc-btn-destructive) 88%, #000);
+    }
+  }
+}
+
+// DEG/RAD toggle on the scientific row.
+.calc-angle-toggle {
+  border: 1px solid var(--calc-border);
+  border-radius: var(--calc-radius);
+  padding: 0.5rem 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--calc-text);
+  background: transparent;
+  min-height: max(2.75rem, 44px);
+
+  &:hover {
+    background: var(--calc-btn-hover);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// shadcn-equivalent buttons (page chrome: settings, history, panels)
+// ---------------------------------------------------------------------------
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  height: 2.25rem; // h-9
+  padding: 0.5rem 1rem;
+  flex-shrink: 0;
+  transition: background-color var(--speed-fast) ease-out,
+    color var(--speed-fast) ease-out, opacity var(--speed-fast) ease-out,
+    box-shadow var(--speed-fast) ease-out;
+
+  &[disabled] {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  .bi {
+    font-size: 1rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  // shadcn Button parity: a variant-less <Button> renders the DEFAULT
+  // (primary) variant in v1 — e.g. the Advanced-panel action buttons,
+  // consent "Accept all", "Export history (JSON)". A bare .btn therefore
+  // MUST be a solid primary button, not bare text (v2.1.0 regression:
+  // 15+ Advanced-panel buttons rendered with no background at all).
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: var(--shadow-xs);
+
+  &:hover {
+    background: color-mix(in srgb, var(--primary) 90%, transparent);
+  }
+
+  &--default {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: var(--shadow-xs);
+
+    &:hover {
+      background: color-mix(in srgb, var(--primary) 90%, transparent);
+    }
+  }
+
+  &--destructive {
+    background: var(--destructive);
+    color: #ffffff;
+    box-shadow: var(--shadow-xs);
+
+    &:hover {
+      background: color-mix(in srgb, var(--destructive) 90%, transparent);
+    }
+  }
+
+  &--outline {
+    border: 1px solid var(--border);
+    background: var(--background);
+    // The .btn base sets color: var(--primary-foreground) (#fafafa, near
+    // white) to pair with its dark primary fill. An outline button has a
+    // WHITE background, so it MUST override color to the dark foreground —
+    // otherwise the label/icon renders white-on-white and is invisible
+    // until hover (the navbar Theme/History/Settings buttons).
+    color: var(--foreground);
+    box-shadow: var(--shadow-xs);
+
+    &:hover {
+      background: var(--hover);
+      color: var(--hover-foreground);
+    }
+  }
+
+  &--ghost {
+    // The .btn base now carries the default (primary) fill — ghost must
+    // reset it to stay transparent until hover.
+    background: transparent;
+    color: inherit;
+    box-shadow: none;
+
+    &:hover {
+      background: var(--hover);
+      color: var(--hover-foreground);
+    }
+  }
+
+  // Keyboard focus ring for every button variant (navbar icon buttons,
+  // dialog footer actions, etc.). Previously only calc keys had one, so
+  // tabbing through the chrome showed no focus affordance.
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  &--sm {
+    height: 2rem; // h-8
+    border-radius: var(--radius-md);
+    gap: 0.375rem;
+    padding: 0.5rem 0.75rem;
+
+    .bi {
+      font-size: 0.9375rem;
+    }
+  }
+
+  &--icon {
+    width: 2.25rem;
+    padding: 0;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Switch (shadcn capsule)
+// ---------------------------------------------------------------------------
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  width: 2.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  cursor: pointer;
+
+  &__input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  &__track {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: var(--input);
+    transition: background-color var(--speed-base) ease-out;
+
+    // the knob
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0.125rem;
+      top: 50%;
+      translate: 0 -50%;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+      transition: translate var(--speed-base) var(--ease-out);
+    }
+  }
+
+  &__input:checked + .switch__track {
+    background: var(--primary);
+
+    &::after {
+      translate: 1rem -50%;
+    }
+  }
+
+  &__input:disabled + .switch__track {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &__input:focus-visible + .switch__track {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Slider (native range, shadcn-styled)
+// ---------------------------------------------------------------------------
+
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 1.25rem;
+  background: transparent;
+  cursor: pointer;
+
+  &::-webkit-slider-runnable-track {
+    height: 0.375rem;
+    border-radius: 9999px;
+    background: var(--border);
+  }
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: -0.375rem;
+    border-radius: 9999px;
+    border: 2px solid var(--primary);
+    background: var(--background);
+    box-shadow: var(--shadow-sm);
+  }
+
+  &::-moz-range-track {
+    height: 0.375rem;
+    border-radius: 9999px;
+    background: var(--border);
+  }
+
+  &::-moz-range-thumb {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 9999px;
+    border: 2px solid var(--primary);
+    background: var(--background);
+    box-shadow: var(--shadow-sm);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 9999px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Select (custom accessible listbox — the shadcn/Radix Select equivalent)
+// ---------------------------------------------------------------------------
+
+.select {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+
+  &__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    height: 2.25rem;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--input);
+    border-radius: var(--radius-md);
+    background: var(--background);
+    font-size: 0.875rem;
+    color: var(--foreground);
+    transition: border-color var(--speed-fast);
+
+    &:hover:not([disabled]) {
+      background: var(--hover);
+    }
+
+    &:focus-visible,
+    &[aria-expanded="true"] {
+      outline: none;
+      border-color: var(--ring);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 25%, transparent);
+    }
+
+    .bi-chevron-down {
+      font-size: 1rem;
+      flex-shrink: 0;
+      transition: transform var(--speed-base) var(--ease-out);
+    }
+
+    &.is-open .bi-chevron-down {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.select-menu {
+  position: absolute;
+  z-index: var(--z-dropdown);
+  top: calc(100% + 0.25rem);
+  left: 0;
+  min-width: 100%;
+  max-height: 16rem;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: var(--shadow-md);
+  padding: 0.25rem;
+  animation: select-pop 120ms var(--ease-out);
+
+  &--up {
+    top: auto;
+    bottom: calc(100% + 0.25rem);
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.375rem 0.5rem;
+    border-radius: calc(var(--radius-md) - 0.25rem);
+    font-size: 0.875rem;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover,
+    &.is-highlighted {
+      background: var(--hover);
+    }
+
+    &.is-selected {
+      font-weight: 500;
+    }
+
+    &__check {
+      margin-left: auto;
+      font-size: 0.875rem;
+      visibility: hidden;
+    }
+
+    &.is-selected .select-menu__option__check {
+      visibility: visible;
+    }
+
+    &[aria-disabled="true"] {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+  }
+}
+
+@keyframes select-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Accordion (Advanced mode sections + About lists)
+// ---------------------------------------------------------------------------
+
+.accordion {
+  width: 100%;
+
+  &__item {
+    border-bottom: 1px solid var(--calc-border, var(--border));
+  }
+
+  &__item:last-child {
+    border-bottom: none;
+  }
+
+  &__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.75rem 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: left;
+    color: inherit;
+
+    .bi-chevron-down {
+      font-size: 1rem;
+      flex-shrink: 0;
+      transition: transform var(--speed-base) var(--ease-out);
+    }
+
+    &[aria-expanded="true"] .bi-chevron-down {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__content {
+    display: none;
+    padding-bottom: 0.75rem;
+
+    > * + * {
+      margin-top: 0.75rem;
+    }
+  }
+
+  &__item.is-open &__content {
+    display: block;
+    animation: accordion-open 150ms var(--ease-out);
+  }
+}
+
+@keyframes accordion-open {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Tabs (Themes category: Switch / Editor / Import)
+// ---------------------------------------------------------------------------
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &__list {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--muted);
+    padding: 0.25rem;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  &__trigger {
+    padding: 0.375rem 0.75rem;
+    border-radius: calc(var(--radius-md) - 0.25rem);
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+
+    &:hover:not(.is-active) {
+      color: var(--foreground);
+      background: var(--hover);
+    }
+
+    &.is-active {
+      background: var(--background);
+      color: var(--foreground);
+      box-shadow: var(--shadow-xs);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+  }
+
+  &__panel {
+    display: none;
+
+    &.is-active {
+      display: block;
+    }
+  }
+}

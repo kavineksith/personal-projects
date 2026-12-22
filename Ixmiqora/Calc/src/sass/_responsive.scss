@@ -1,0 +1,96 @@
+// src/sass/_responsive.scss
+// The v1.2.0 short-landscape compaction pass — ported 1:1. When the viewport
+// is SHORT (landscape phones, roughly ≤620px tall), the whole calculator
+// compresses to fit without scrolling: page chrome shrinks, keys drop to
+// 40px, and the standard/scientific keypads reflow into more columns.
+
+@media (orientation: landscape) and (max-height: 620px) {
+  // --- page chrome: give the keypad the viewport ---
+  .calc-page-main {
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+  }
+
+  .calc-page-header__inner {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .calc-page-footer {
+    display: none;
+  }
+
+  // --- card + display ---
+  .calc-card {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .calc-tabs,
+  .calc-body {
+    margin-top: 0.5rem;
+  }
+
+  .calc-display {
+    padding: 0.5rem 0.875rem;
+  }
+
+  .calc-status-row {
+    font-size: 0.6rem;
+    margin-bottom: 0;
+  }
+
+  .calc-main-line {
+    font-size: 1.35rem !important;
+    line-height: 1.7rem;
+  }
+
+  .calc-secondary-line {
+    height: 1rem;
+    font-size: 0.65rem;
+  }
+
+  // --- keys ---
+  .calc-card button {
+    min-height: 40px;
+  }
+
+  .calc-tabs button {
+    min-height: 2rem;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .calc-card .calc-keypad,
+  .calc-card .calc-keypad-sci-row,
+  .calc-card .calc-keypad-sci-panels {
+    gap: 0.3rem;
+  }
+
+  // Standard keypad reflows 4 → 8 columns (8 rows become 4); the wide "="
+  // spans half a row and drops its tall fixed height (h-14 → 44px).
+  .calc-keypad-standard {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  // v2.2.0 fix: match _card.scss's .calc-card.calc-mode-standard specificity
+  // (0,2,0) — the plain .calc-mode-standard selector (0,1,0) could never win,
+  // so the short-landscape card widening (28rem → 40rem) was dead code.
+  .calc-card.calc-mode-standard {
+    max-width: 40rem;
+  }
+
+  .calc-keypad-standard .calc-eq {
+    height: 44px;
+    min-height: 44px;
+    font-size: 1.125rem;
+  }
+
+  // Scientific function panel reflows 5 → 6 columns (30 keys: 6 rows → 5).
+  .calc-keypad-functions {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+// Wide-screen polish: on ≥lg the advanced accordion already runs 2 columns
+// via _advanced.scss; nothing else needed beyond the card width map.

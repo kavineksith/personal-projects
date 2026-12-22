@@ -1,0 +1,11 @@
+# development files not needed by consumers
+.github/
+.editorconfig
+.gitignore
+.nvmrc
+tests/
+scripts/
+docs/
+demo/
+*.html
+*.log

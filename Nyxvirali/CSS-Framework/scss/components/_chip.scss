@@ -1,0 +1,73 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$xvrl-prefix}chip {
+    --_bg: var(--xvrl-surface-sunken);
+    --_fg: var(--xvrl-text);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding-block: 0.25rem;
+    padding-inline: 0.75rem 0.5rem;
+    color: var(--_fg);
+    background: var(--_bg);
+    border: 0.0625rem solid var(--xvrl-border);
+    border-radius: var(--xvrl-radius-full);
+    font-size: var(--xvrl-fs-xs);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  // The × glyph stays 1.25rem, but a transparent ::before extends the tap
+  // target (30px, 44px on touch) so chips never inflate on mobile while the
+  // control still meets touch-target guidance.
+  .#{$xvrl-prefix}chip__remove {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    color: currentColor;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    opacity: 0.7;
+    cursor: pointer;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -0.5rem;
+    }
+    @media (pointer: coarse) {
+      &::before {
+        inset: -0.75rem;
+      }
+    }
+    &:hover {
+      opacity: 1;
+      background: color-mix(in srgb, currentColor 12%, transparent);
+    }
+    @include xvrl-focus-ring(0.0625rem);
+  }
+  .#{$xvrl-prefix}chip--primary {
+    --_bg: var(--xvrl-primary-subtle);
+    --_fg: var(--xvrl-primary);
+    border-color: transparent;
+  }
+  .#{$xvrl-prefix}chip--success {
+    --_bg: var(--xvrl-success-subtle);
+    --_fg: var(--xvrl-success);
+    border-color: transparent;
+  }
+  .#{$xvrl-prefix}chip--danger {
+    --_bg: var(--xvrl-danger-subtle);
+    --_fg: var(--xvrl-danger);
+    border-color: transparent;
+  }
+  .#{$xvrl-prefix}chip--outline {
+    --_bg: transparent;
+    border-color: var(--xvrl-border-strong);
+  }
+}

@@ -1,0 +1,13 @@
+@forward "custom";
+// Compile-time configuration. Override with @use ... with (...) before @use 'nyxui'.
+// The design-token maps ($themes, $font-sizes, $spacing, $radii, $shadows, …)
+// are defined in `_custom.scss` and re-exported here as `settings.*` via the
+// `@forward` above, so `settings.$font-sizes`, `settings.$spacing`,
+// `settings.$themes`, etc. all resolve without this file redeclaring them.
+$enable-reset: true !default;
+$enable-base-typography: true !default;
+$enable-theme-tokens: true !default;
+$enable-reduced-motion: true !default;
+$default-theme: 'visual-qr' !default;
+// Themes that should advertise `color-scheme: dark` to the browser (form controls, scrollbars).
+$dark-themes: ('dark') !default;

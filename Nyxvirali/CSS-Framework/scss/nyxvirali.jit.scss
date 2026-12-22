@@ -1,0 +1,15 @@
+// On-demand utility entry. Components and base styles remain available;
+// utility classes are limited to tokens collected by scripts/jit-scan.mjs.
+//
+// ORDERING CONSTRAINT: `@use "jit-keep"` and the parameterized
+// `@use "utilities/api" with (…)` MUST stay ABOVE the trailing
+// `@use "nyxvirali"`. `nyxvirali` itself `@use`s `utilities/api` — with its
+// DEFAULTS first — and Sass modules initialize only once, so if
+// `@use "nyxvirali"` came first the parameterized configuration below would
+// be silently ignored and the full (non-JIT) utility set would be emitted.
+@use "jit-keep" as keep;
+@use "utilities/api" with (
+  $xvrl-jit-enabled: true,
+  $xvrl-jit-keep: keep.$xvrl-jit-keep
+);
+@use "nyxvirali";

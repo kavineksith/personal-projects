@@ -1,0 +1,47 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$xvrl-prefix}pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .#{$xvrl-prefix}pagination__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    padding-inline: 0.625rem;
+    color: var(--xvrl-text);
+    background: var(--xvrl-surface);
+    border: 0.0625rem solid var(--xvrl-border);
+    border-radius: var(--xvrl-radius-md);
+    font-size: var(--xvrl-fs-sm);
+    text-decoration: none;
+    @include xvrl-focus-ring();
+    &:hover {
+      background: var(--xvrl-surface-sunken);
+    }
+  }
+  .#{$xvrl-prefix}pagination__link[aria-current="page"] {
+    color: var(--xvrl-primary-contrast);
+    background: var(--xvrl-primary);
+    border-color: var(--xvrl-primary);
+  }
+  .#{$xvrl-prefix}pagination__link[aria-disabled="true"] {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  // Height-pinned links must re-assert the touch target on phones (see the
+  // button partial for the cascade rationale).
+  @media (pointer: coarse) {
+    .#{$xvrl-prefix}pagination__link {
+      min-width: #{$xvrl-touch-target};
+      min-height: #{$xvrl-touch-target};
+    }
+  }
+}

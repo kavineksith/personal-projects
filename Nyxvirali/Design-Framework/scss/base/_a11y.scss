@@ -1,0 +1,115 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.base {
+  .sr-only, .visually-hidden { @include sr-only; }
+  .skip-link { @include skip-link; }
+
+  // ── Focus management: NEVER remove outlines globally ─────────────────
+  // (Nyxvirali v2 had `:focus { outline: none }` — an accessibility bug.
+  //  v3 restyles focus instead of removing it.)
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 0.125rem solid var(--nyxdf-text);
+    outline-offset: 0.125rem;
+  }
+
+  // Target Size (WCAG 2.5.8) is pointer-INDEPENDENT.
+  // `@media (pointer: coarse)` only, leaving 16–23px targets on desktop/fine
+  // pointers (measured: .nyxdf-btn-link 21px, .nyxdf-chip-x 16px, tag input 23px).
+  // The 24px WCAG minimum is now universal; the generous 44px comfort band
+  // stays coarse-pointer-only. Checkboxes/radios are excluded from the broad
+  // rule (forcing 44px width on them is wrong — they pair with their label).
+  :where(button, [role="button"], summary, select, a[href][class]) {
+    min-height: 1.5rem;
+    min-width: 1.5rem;
+  }
+  :where(.nyxdf-form-check) {
+    min-height: 1.5rem;
+    align-items: center;
+  }
+  // Compact interactive elements keep their visual size but expand their
+  // hit area with an invisible ::after — on every pointer type.
+  .nyxdf-carousel .nyxdf-carousel-indicators button,
+  .nyxdf-tag-input .nyxdf-tag button,
+  .nyxdf-chip .nyxdf-chip-x,
+  .nyxdf-chip .nyxdf-chip-remove {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+  }
+  .nyxdf-carousel .nyxdf-carousel-indicators button::after,
+  .nyxdf-tag-input .nyxdf-tag button::after,
+  .nyxdf-chip .nyxdf-chip-x::after,
+  .nyxdf-chip .nyxdf-chip-remove::after {
+    content: "";
+    position: absolute;
+    inset: -0.75rem -0.5rem;
+  }
+  @media (pointer: coarse) {
+    :where(button, [role="button"], summary, select, a[href][class]) {
+      min-height: #{$touch-target};
+      min-width:  #{$touch-target};
+    }
+    :where(.nyxdf-form-check) {
+      min-height: #{$touch-target};
+    }
+  }
+
+  // Respect forced-colors (Windows High Contrast).
+  @media (forced-colors: active) {
+    :where(button, input, select, textarea, [role="button"]) {
+      border: 0.0625rem solid ButtonText;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    :root { --nyxdf-border: var(--nyxdf-border-strong); --nyxdf-text-subtle: var(--nyxdf-text-muted); }
+  }
+
+  // Print
+  @if $enable-print {
+    @media print {
+      // have no place on paper. nav/dialog were already hidden; dropdown
+      // menus, offcanvas drawers, skip links and CSS tooltips join them
+      // (a tooltip ::after would otherwise print its text into the page).
+      .no-print, nav, dialog, .nyxdf-dropdown-menu, .nyxdf-offcanvas, .skip-link { display: none !important; }
+      [data-tooltip]::after { content: none !important; }
+      // Paper is always light. Without this, a dark-theme OS prints the
+      // dark-theme ink tokens (light text on dark surfaces) onto white
+      // paper — measured before the fix: main ink #f2eee8 on white =
+      // 1.16:1 (invisible), muted #a39db0 = 2.62:1. Force the
+      // light-theme tokens for the whole print surface. The selector
+      // list ties the specificity of the dark-mode rules in _root.scss,
+      // and this file comes later in the base layer, so the override
+      // wins inside @media print.
+      :root:not([data-theme="light"]), [data-theme="light"], [data-theme="dark"] {
+        @each $name, $value in $tokens-light { --nyxdf-#{$name}: #{$value}; }
+        color-scheme: light;
+      }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; }
+      body { background: #fff; color: #000; }
+      *, *::before, *::after {
+        background: transparent !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+      }
+      // The global transparency rule above would erase a progress bar
+      // completely (it is pure background) — keep the fill so a printed
+      // report still shows the bar. (0,1,0) beats (0,0,0) even under
+      // !important.
+      .nyxdf-progress-bar { background: var(--nyxdf-primary) !important; }
+    }
+  }
+
+  // Reduced motion
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  // Touch device helper
+  .is-touch { cursor: pointer; }
+}

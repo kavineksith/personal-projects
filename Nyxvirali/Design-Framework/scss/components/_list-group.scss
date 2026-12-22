@@ -1,0 +1,38 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  .nyxdf-list-group {
+    display: flex;
+    flex-direction: column;
+    padding: 0; margin: 0;
+    list-style: none;
+    border: 0.0625rem solid var(--nyxdf-border);
+    border-radius: var(--nyxdf-radius-lg);
+    overflow: hidden;
+
+    .nyxdf-list-group-item {
+      padding: 1rem 1.25rem;
+      font-size: var(--nyxdf-fs-sm);
+      background: var(--nyxdf-surface-raised);
+      // item whose min-content is the whole token — it clipped 333px of
+      // content on a 375px viewport with no ellipsis. Inherited `anywhere`
+      // (reset break-word covers plain items) lets the anonymous box shrink.
+      overflow-wrap: anywhere;
+      & + .nyxdf-list-group-item { border-block-start: 0.0625rem solid var(--nyxdf-border); }
+
+      &.nyxdf-list-group-item-action { cursor: pointer; @include transition(background-color);
+        @include hover { background: var(--nyxdf-surface-sunken); } }
+      &.active { background: var(--nyxdf-ink); color: var(--nyxdf-on-primary); font-weight: 600; }
+      &.disabled, &[aria-disabled="true"] { opacity: 50%; pointer-events: none; }
+    }
+
+    &.nyxdf-list-group-flush { border: 0; border-radius: 0;
+      .nyxdf-list-group-item { border: 0; border-block-end: 0.0625rem solid var(--nyxdf-border); }
+      .nyxdf-list-group-item:last-child { border-block-end: 0; }
+    }
+    &.nyxdf-list-group-horizontal {
+      flex-direction: row;
+      .nyxdf-list-group-item + .nyxdf-list-group-item { border-block-start: 0; border-inline-start: 0.0625rem solid var(--nyxdf-border); }
+    }
+  }
+}

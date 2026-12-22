@@ -1,0 +1,13 @@
+# Tests + build tooling are not needed by consumers
+*.test.mjs
+build.mjs
+scripts/
+tests/
+
+# GitHub + editor metadata
+.github/
+.editorconfig
+.nvmrc
+.gitignore
+
+SECURITY.md

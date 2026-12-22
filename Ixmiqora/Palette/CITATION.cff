@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use Ixmiqora Palette in your work, please cite it as below."
+title: "Ixmiqora Palette"
+type: software
+authors:
+  - family-names: "Eksith"
+    given-names: "Kavin"
+repository-code: "https://github.com/kavineksith/personal-projects/tree/main/Ixmiqora/Palette"
+version: "1.0.3"
+date-released: "2026-12-21"
+license: MIT
+keywords:
+  - color-palette
+  - design-system
+  - pwa
+  - offline-first
+  - accessibility
+  - color-theory

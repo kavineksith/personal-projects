@@ -1,0 +1,261 @@
+@use "sass:map";
+@use "sass:color";
+@use "custom" as *;
+
+// ── Namespace ────────────────────────────────────────────────────────────
+// $prefix is declared in _custom.scss (raw name) and brought into scope here
+// by `@use "custom" as *;`. Utilities interpolate `#{$prefix}`; component SCSS
+// is authored with the literal `nyxdf-` prefix. See _custom.scss for the rationale.
+
+// ── Feature flags (Klyra architecture) ────────────────────────────────────
+$enable-fluid: true  !default;
+$enable-dark-mode: true  !default;
+$enable-reduced-motion: true  !default;
+$enable-animations: true  !default;
+$enable-validation: true  !default;
+$enable-responsive-utils: true  !default;
+$enable-hover-utils: true  !default;
+$enable-print: true  !default;
+$enable-rtl: false !default;
+$utility-important: false !default;
+
+// ── Nyxvirali core palette ───────────────────────────────────────────────────
+// The raw-name palette ($bone, $ink, $panel, $muted, $nyxdf-tint, $line,
+// $line-strong, $card, $field, $field-hover, $fill, $fill-hover, $chip,
+// $transparent, $good, $warn, $danger, $info, $good-text, $warn-text,
+// $danger-text, $info-text) is declared in _custom.scss and brought into
+// scope here by `@use "custom" as *;`. Edit those raw names directly in
+// _custom.scss — they are NOT redeclared here (Sass `@use` forbids a
+// redeclare across two modules).
+
+// Brand aliases — derived from the raw palette above (resolved from custom).
+$primary: $ink   !default;
+$secondary: $muted !default;
+$success: $good  !default;
+$warning: $warn  !default;
+$error: $danger !default;
+$on-primary: $panel !default;
+
+// ── Semantic token maps (light-dark bridge) ──────────────────────────────
+$tokens-light: (
+  "ink":         $ink,
+  "ink-hover":   $ink-hover,
+  "bone":        $bone,
+  "muted":       $muted,
+  "tint":       $nyxdf-tint,
+  "panel":       $panel,
+  "line":        $line,
+  "card":        $card,
+  "field":       $field,
+  "field-hover": $field-hover,
+  "fill":        $fill,
+  "fill-hover":  $fill-hover,
+  "chip":        $chip,
+  "good":        $good,
+  "warn":        $warn,
+  "danger":      $danger,
+  "info":        $info,
+  "light":       $chip,
+  "dark":        $ink,
+  "primary":     $primary,
+  "secondary":   $secondary,
+  "success":     $good,
+  "warning":     $warn,
+  "error":       $danger,
+  "on-primary":  $on-primary,
+  "on-success":  #111,
+  "on-warning":  #111,
+  "on-danger":   #fff,
+  "on-info":     #fff,
+  "success-text": $good-text,
+  "warning-text": $warn-text,
+  "danger-text":  $danger-text,
+  "info-text":    $info-text,
+  "surface":     $nyxdf-tint,
+  "surface-raised": $panel,
+  "surface-sunken": $card,
+  "surface-overlay": $chip,
+  "border":      $line,
+  "border-strong": $line-strong,
+  "text":        $ink,
+  "text-muted":  $muted,
+  "text-subtle": #625e6f,
+  "text-inverted": $bone,
+  "shadow-color": rgb(17 17 17 / 0.10),
+) !default;
+
+// v3.0.9: dark boundary ramp measured against every dark surface.
+//   border:   #5f5870 — field 1.9:1, raised 2.5:1 (the old #3a3546 was
+//             1.08:1 on the field fill — input edges were literally
+//             invisible; lifted into the GitHub/Radix industrial band).
+//   border-strong: #6e6683 — 3.1:1 on raised, WCAG 1.4.11-compliant for
+//             control boundaries (dropzone, steps, rating ring).
+//   muted/subtle lifted so placeholder + helper text pass AA on the field
+//   fill (4.9:1 / 4.6:1 — were 4.4:1 / 3.8:1).
+$tokens-dark: (
+  "ink":         #f2eee8,
+  "ink-hover":   #fff,
+  "bone":        #111,
+  "muted":       #a39db0,
+  "tint":       #17151c,
+  "panel":       #1e1b26,
+  "line":        #5f5870,
+  "card":        #262230,
+  "field":       #34303f,
+  "field-hover": #3c3749,
+  "fill":        #524a63,
+  "fill-hover":  #5e5570,
+  "chip":        #211d2b,
+  "good":        #4ade80,
+  "warn":        #fbbf24,
+  "danger":      #f87171,
+  "info":        #93c5fd,
+  "light":       #211d2b,
+  "dark":        #f2eee8,
+  "primary":     #f2eee8,
+  "secondary":   #a39db0,
+  "success":     #4ade80,
+  "warning":     #fbbf24,
+  "error":       #f87171,
+  "on-primary":  #111,
+  "on-success":  #111,
+  "on-warning":  #111,
+  "on-danger":   #111,
+  "on-info":     #111,
+  "success-text": #4ade80,
+  "warning-text": #fbbf24,
+  "danger-text":  #f87171,
+  "info-text":    #93c5fd,
+  "surface":     #17151c,
+  "surface-raised": #1e1b26,
+  "surface-sunken": #262230,
+  "surface-overlay": #211d2b,
+  "border":      #5f5870,
+  "border-strong": #6e6683,
+  "text":        #f2eee8,
+  "text-muted":  #a39db0,
+  "text-subtle": #9d97ad,
+  "text-inverted": #111,
+  "shadow-color": rgb(0 0 0 / 0.55),
+) !default;
+
+// ── Theme colour map (for variant generation) ────────────────────────────
+$theme-colors: (
+  "primary": $primary, "secondary": $secondary, "success": $success,
+  "warning": $warning, "danger": $danger, "info": $info,
+  "muted": $muted, "light": $chip, "dark": $ink
+) !default;
+
+// ── Breakpoints ──────────────────────────────────────────────────────────
+// Declared in _custom.scss (raw name $breakpoints) — em-based, mobile-first.
+// v1.0.2: breakpoints are in `em` (relative to the user's root font size), not
+// `px`. A user on a 24px root font hits the mobile layout at the same window
+// pixel-width as a 16px user. 1em = 16px at the default 16px root.
+
+// ── Spacing scale (Tailwind-compatible) ──────────────────────────────────
+// $spacer is declared in _custom.scss (raw name); the $spacers map below
+// derives every step from it (1 = $spacer, 2 = $spacer * 2, … up to 96).
+$spacers: (
+  0: 0,          px: 0.0625rem,      0_5: $spacer * 0.5,
+  1: $spacer,    1_5: $spacer * 1.5,
+  2: $spacer * 2, 2_5: $spacer * 2.5,
+  3: $spacer * 3, 3_5: $spacer * 3.5,
+  4: $spacer * 4, 5: $spacer * 5,
+  6: $spacer * 6, 7: $spacer * 7,
+  8: $spacer * 8, 9: $spacer * 9,
+  10: $spacer * 10, 11: $spacer * 11,
+  12: $spacer * 12, 14: $spacer * 14,
+  16: $spacer * 16, 20: $spacer * 20,
+  24: $spacer * 24, 28: $spacer * 28,
+  32: $spacer * 32, 36: $spacer * 36,
+  40: $spacer * 40, 44: $spacer * 44,
+  48: $spacer * 48, 52: $spacer * 52,
+  56: $spacer * 56, 60: $spacer * 60,
+  64: $spacer * 64, 72: $spacer * 72,
+  80: $spacer * 80, 96: $spacer * 96
+) !default;
+
+// ── Typography ───────────────────────────────────────────────────────────
+// $font-sans / $font-mono / $font-sizes / $track-* / $lh-* are declared in
+// _custom.scss (raw names) and brought into scope by `@use "custom" as *;`.
+
+// ── Fluid font-size scale ────────────────────────────────────────────────
+// v1.0.2: every entry in $font-sizes is a `clamp(min, preferred, max)` call.
+// `preferred` uses `vw` so text scales smoothly between the min and max
+// viewport widths. The min/max are in `rem` so they grow proportionally when
+// the user raises their browser's default font size — the framework never
+// overrides the user's root font-size preference (see scss/base/_root.scss).
+
+// Legacy aliases — keep so existing component SCSS that does
+// `font-size: $fs-md;` or `button-size(…, $fs-2xs)` still resolves to the
+// fluid clamp() value. Each alias is a direct reference into `$font-sizes`.
+$fs-2xs: map.get($font-sizes, "2xs") !default;
+$fs-xs: map.get($font-sizes, "xs") !default;
+$fs-sm: map.get($font-sizes, "sm") !default;
+$fs-ui: map.get($font-sizes, "ui") !default;
+$fs-md: map.get($font-sizes, "md") !default;
+$fs-base: map.get($font-sizes, "base") !default;
+$fs-body: map.get($font-sizes, "body") !default;
+$fs-lg: map.get($font-sizes, "lg") !default;
+$fs-xl: map.get($font-sizes, "xl") !default;
+$fs-title: map.get($font-sizes, "title") !default;
+$fs-2xl: map.get($font-sizes, "2xl") !default;
+$fs-3xl: map.get($font-sizes, "3xl") !default;
+$fs-4xl: map.get($font-sizes, "4xl") !default;
+$fs-display: map.get($font-sizes, "display") !default;
+$fs-mono: map.get($font-sizes, "xs") !default;
+
+// Deprecated: the old px `(min, max)` pair map. Kept as an alias of the new
+// clamp map so any consumer still reading `$font-sizes-fluid` (and the `fs()`
+// helper) gets fluid values. Will be removed in a future major.
+$font-sizes-fluid: $font-sizes !default;
+
+// ── Radii / elevation / motion ───────────────────────────────────────────
+// $radius / $shadow-* / $ease / $ease-in-out / $spring / $duration /
+// $duration-fast / $transition are declared in _custom.scss (raw names) and
+// brought into scope by `@use "custom" as *;`.
+// v1.0.2: radius tokens are in `rem` so container corners scale with the
+// user's root font size. `pill` and `circle` are sentinels and stay as-is.
+// Border widths and shadow offsets stay pixel-crisp (see SPEC §1.6).
+
+// ── Z-index scale ────────────────────────────────────────────────────────
+$z-index: (
+  auto: auto, 0: 0, 10: 10, 20: 20, 30: 30, 40: 40, 50: 50,
+  dropdown: 1000, sticky: 1020, fixed: 1030, offcanvas: 1040,
+  modal-backdrop: 1050, modal: 1060, popover: 1070,
+  tooltip: 1080, toast: 1090
+) !default;
+
+// ── Grid / container ─────────────────────────────────────────────────────
+// $gutter / $gutter-sm / $container-padding / $container-maxs are declared in
+// _custom.scss (raw names). v1.0.2: gutters are in `rem` so grid spacing
+// scales with the user's root font size. Container max-widths are layout caps
+// (SPEC §1.5).
+$grid-columns: 12 !default;
+
+// ── Component sizing ─────────────────────────────────────────────────────
+$btn-height: 2.5rem !default;
+$btn-height-sm: 2rem !default;
+$btn-height-lg: 3rem !default;
+$btn-height-xs: 1.625rem !default;
+$control-height: 2.5rem !default;
+$control-height-sm: 2rem !default;
+$control-height-lg: 3rem !default;
+$switch-w: 2.5rem !default;
+$switch-h: 1.5rem !default;
+$checkbox-size: 1.125rem !default;
+$touch-target: 2.75rem !default;
+
+// ── Opacities / aspect ratios / border widths ────────────────────────────
+$opacities: (0: 0, 5: 0.05, 10: 0.1, 15: 0.15, 20: 0.2, 25: 0.25,
+             30: 0.3, 35: 0.35, 40: 0.4, 45: 0.45, 50: 0.5,
+             55: 0.55, 60: 0.6, 65: 0.65, 70: 0.7, 75: 0.75,
+             80: 0.8, 85: 0.85, 90: 0.9, 95: 0.95, 100: 1) !default;
+
+$aspect-ratios: (
+  "auto": auto, "square": 1, "video": 1.778,
+  "1x1": 1, "4x3": 1.333, "3x2": 1.5, "16x9": 1.778,
+  "21x9": 2.333, "2x3": 0.666, "3x4": 0.75, "9x16": 0.5625
+) !default;
+
+$border-widths: (0: 0, 1: 0.0625rem, 2: 0.125rem, 3: 0.1875rem, 4: 0.25rem, 5: 0.3125rem, 8: 0.5rem) !default;

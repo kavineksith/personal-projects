@@ -1,0 +1,42 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  // ── Rating (star input) ────────────────────────────────────────────────
+  .nyxdf-rating {
+    --nyxdf-stars: 5;
+    position: relative;
+    display: inline-flex;
+    flex-direction: row-reverse;
+    gap: 0.125rem;
+    font-size: 1.25rem;
+    // v3.0.9: empty stars use text-subtle — the old border-strong step was
+    // 1.9:1 against the surface and failed WCAG 1.4.11 (3:1) for meaningful
+    // graphics. text-subtle passes in both themes (4.7:1 light / 6:1 dark)
+    // and stays clearly distinct from the amber filled state by hue.
+    color: var(--nyxdf-text-subtle);
+
+    input { position: absolute; opacity: 0%; width: 0; height: 0; }
+
+    label {
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+      &::before { content: "★" / ""; display: block; @include transition(color); }
+    }
+
+    // Hover: highlight this and all stars after (which are before in DOM due to row-reverse)
+    // v3.0.8: filled stars use the text-safe amber step — the raw warning
+    // solid was 2.2:1 against the surface (WCAG 1.4.11 needs 3:1).
+    label:hover, label:hover ~ label {
+      color: var(--nyxdf-warning-text);
+    }
+
+    // Checked state: the checked input's own label + all subsequent labels light up
+    input:checked ~ label { color: var(--nyxdf-warning-text); }
+
+    input:focus-visible + label { outline: 0.125rem solid var(--nyxdf-text); outline-offset: 0.125rem; }
+
+    &.nyxdf-rating--lg { font-size: 2rem; }
+    &.nyxdf-rating--sm { font-size: 1rem; }
+  }
+}

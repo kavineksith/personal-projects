@@ -1,0 +1,70 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  // ── Menu (vertical nav, sidebar style) ─────────────────────────────────
+  .nyxdf-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: .5rem;
+    list-style: none;
+    margin: 0;
+    background: var(--nyxdf-surface-raised);
+    border: 0.0625rem solid var(--nyxdf-border);
+    border-radius: var(--nyxdf-radius-md);
+
+    .nyxdf-menu-item {
+      position: relative;
+    }
+    .nyxdf-menu-link {
+      display: flex; align-items: center; gap: .625rem;
+      padding: .5rem .75rem;
+      min-height: 2.25rem;
+      font-size: var(--nyxdf-fs-sm);
+      font-weight: 500;
+      color: var(--nyxdf-text-muted);
+      text-decoration: none;
+      border-radius: var(--nyxdf-radius-xs);
+      @include transition(background-color, color);
+      @include focus-ring($width: 0.0625rem);
+      @include hover { background: var(--nyxdf-surface-sunken); color: var(--nyxdf-text); }
+
+      &.active, &[aria-current="page"] {
+        background: var(--nyxdf-ink); color: var(--nyxdf-on-primary); font-weight: 600;
+      }
+      &[aria-disabled="true"] { opacity: 50%; pointer-events: none; }
+      .nyxdf-menu-icon { flex: 0 0 auto; width: 1.25rem; }
+      .nyxdf-menu-badge { margin-inline-start: auto; }
+    }
+
+    // invisible under forced-colors (backgrounds are forced transparent);
+    // a border survives every forced palette.
+    .nyxdf-menu-divider { height: 0; margin: .375rem 0; border-block-start: 0.0625rem solid var(--nyxdf-border); }
+    .nyxdf-menu-header {
+      padding: .5rem .75rem .25rem;
+      font-size: var(--nyxdf-fs-2xs);
+      text-transform: uppercase;
+      letter-spacing: var(--nyxdf-track-mono);
+      color: var(--nyxdf-text-subtle);
+    }
+
+    // Collapsible submenu
+    .nyxdf-menu-sub {
+      display: none;
+      flex-direction: column;
+      gap: 0.125rem;
+      padding-inline-start: 1.5rem;
+      padding-block-start: 0.125rem;
+      &.show { display: flex; }
+    }
+    .nyxdf-menu-toggle[aria-expanded="true"] ~ .nyxdf-menu-sub { display: flex; }
+    .nyxdf-menu-toggle::after {
+      content: ""; margin-inline-start: auto;
+      width: .4rem; height: .4rem;
+      border-inline-end: 0.0938rem solid currentcolor;
+      border-block-end: 0.0938rem solid currentcolor;
+      rotate: 45deg; @include transition(rotate);
+    }
+    .nyxdf-menu-toggle[aria-expanded="true"]::after { rotate: -135deg; }
+  }
+}

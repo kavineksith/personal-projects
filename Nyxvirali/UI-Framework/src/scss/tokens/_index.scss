@@ -1,0 +1,111 @@
+@use "sass:list";
+@use "sass:map";
+@use "../config/settings" as settings;
+@use "../config/themes" as theme-config;
+
+@if map.get(theme-config.$themes, settings.$default-theme) == null {
+  @error 'The configured NYXUI default theme does not exist in $themes.';
+}
+
+// Declares one theme's palette. Written with @if/@else (not the Sass if() function) so the
+// source compiles on every Dart Sass 1.x release without deprecation warnings.
+@mixin theme-vars($palette, $theme-name) {
+  @each $role, $value in $palette {
+    --xvrlui-color-#{$role}: #{$value};
+  }
+  @if list.index(settings.$dark-themes, $theme-name) {
+    color-scheme: dark;
+  } @else {
+    color-scheme: light;
+  }
+}
+
+@mixin emit-theme($theme-name, $selector: null) {
+  $palette: map.get(theme-config.$themes, $theme-name);
+  @if $palette == null {
+    @error 'Unknown NYXUI theme: #{$theme-name}.';
+  }
+  @if $selector == null {
+    $selector: '[data-xvrlui-theme="#{$theme-name}"]';
+  }
+  #{$selector} {
+    @include theme-vars($palette, $theme-name);
+  }
+}
+
+@if settings.$enable-theme-tokens {
+  :root {
+    @each $name, $value in settings.$spacing {
+      --xvrlui-space-#{$name}: #{$value};
+    }
+    @each $name, $value in settings.$font-sizes {
+      --xvrlui-font-size-#{$name}: #{$value};
+    }
+    @each $name, $value in settings.$radii {
+      --xvrlui-radius-#{$name}: #{$value};
+    }
+    @each $name, $value in settings.$shadows {
+      --xvrlui-shadow-#{$name}: #{$value};
+    }
+    @each $name, $value in settings.$line-heights {
+      --xvrlui-line-height-#{$name}: #{$value};
+    }
+    @each $name, $value in settings.$letter-spacings {
+      --xvrlui-track-#{$name}: #{$value};
+    }
+    @each $name, $value in settings.$durations {
+      --xvrlui-duration-#{$name}: #{$value};
+    }
+    @each $name, $value in settings.$easings {
+      --xvrlui-ease-#{$name}: #{$value};
+    }
+    // Semantic aliases consumed by the base/typography layers.
+    --xvrlui-font-size-body: var(--xvrlui-font-size-base, 1rem);
+    --xvrlui-font-size-ui: var(--xvrlui-font-size-sm, 0.875rem);
+    --xvrlui-font-size-title: var(--xvrlui-font-size-2xl, 1.5rem);
+    --xvrlui-font-size-mono: var(--xvrlui-font-size-sm, 0.875rem);
+    --xvrlui-line-height-text: var(--xvrlui-line-height-body, 1.5);
+    --xvrlui-line-height-display: var(--xvrlui-line-height-tight, 1);
+    --xvrlui-font-sans: #{map.get(settings.$font-families, "sans")};
+    --xvrlui-font-mono: #{map.get(settings.$font-families, "mono")};
+    --xvrlui-gutter: #{map.get(settings.$gutters, "default")};
+  }
+  // The default palette is the :root fallback; every theme (default included) is also addressable
+  // as [data-xvrlui-theme="name"], so a nested subtree can switch themes in either direction.
+  :root {
+    @include theme-vars(
+      map.get(theme-config.$themes, settings.$default-theme),
+      settings.$default-theme
+    );
+  }
+  @each $theme-name, $palette in theme-config.$themes {
+    @include emit-theme($theme-name);
+  }
+  // Auto dark mode: when the OS prefers dark and the integrator has NOT set an explicit
+  // data-xvrlui-theme, apply the dark palette at :root so the framework respects the user's
+  // system setting without requiring JavaScript.
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-xvrlui-theme]) {
+      @include theme-vars(map.get(theme-config.$themes, "dark"), "dark");
+    }
+  }
+}
+
+@if settings.$enable-reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --xvrlui-duration-fast: 0.01ms;
+      --xvrlui-duration-base: 0.01ms;
+      --xvrlui-duration-slow: 0.01ms;
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

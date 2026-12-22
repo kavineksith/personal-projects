@@ -1,0 +1,75 @@
+@use "custom" as *;
+@use "sass:map";
+
+// Feature flags, grid math, z-index scale and other DERIVED constants. The
+// raw design tokens (`$xvrl-prefix`, `$xvrl-palette`, `$xvrl-tokens-light` /
+// `$xvrl-tokens-dark`, `$xvrl-font-family-*`, `$xvrl-font-sizes`, `$xvrl-spacer`,
+// `$xvrl-gutter`, `$xvrl-container-padding`, `$xvrl-radius`, `$xvrl-duration`,
+// `$xvrl-ease`, `$xvrl-breakpoints`, `$xvrl-container-max`) are declared ONCE in
+// `_custom.scss` and brought into scope by `@use "custom" as *;` above — they
+// are NOT re-declared here (Sass `@use` forbids a var/map living in two
+// modules). Anything below that DERIVES from a moved var resolves through
+// that `@use as *`.
+$xvrl-enable-fluid: true !default;
+$xvrl-enable-dark-mode: true !default;
+$xvrl-utility-important: false !default;
+$xvrl-grid-columns: 12 !default;
+// Touch-target minimum (WCAG 2.5.8 / 2.5.5). Fluid so the minimum scales
+// mildly with the viewport while never dropping below 2.75rem (44px at the
+// 16px browser default). At a 24px user root the floor becomes ~66px.
+$xvrl-touch-target: clamp(2.75rem, 2.625rem + 0.5vw, 3rem) !default;
+
+// 11-step spacing scale derived from `$xvrl-spacer` (declared in `_custom.scss`
+// and in scope via `@use "custom" as *;`). Each step is a multiplier of the
+// unit, so changing `$xvrl-spacer` rescales the whole system without touching
+// this map. The `xvrl-m*`, `xvrl-p*`, `xvrl-gap-*` utility families and every
+// component's padding read from this derived scale.
+$xvrl-spacers: (
+  0: 0,
+  1: $xvrl-spacer * 0.25,
+  2: $xvrl-spacer * 0.5,
+  3: $xvrl-spacer * 0.75,
+  4: $xvrl-spacer,
+  5: $xvrl-spacer * 1.5,
+  6: $xvrl-spacer * 2,
+  7: $xvrl-spacer * 2.5,
+  8: $xvrl-spacer * 3,
+  9: $xvrl-spacer * 4,
+  10: $xvrl-spacer * 5,
+) !default;
+
+// Typographic constants (not brand decisions): font weights, line-heights and
+// letter-spacing. These stay in `_variables.scss` because they are typographic
+// ratios, not configurable brand tokens — 1.55 for body copy is the reading-
+// comfort floor and 1.2 for large headings prevents line collision. Override
+// only if your brand face has unusual metrics.
+$xvrl-font-weight: (
+  "normal": 400,
+  "medium": 500,
+  "semibold": 600,
+  "bold": 700,
+) !default;
+$xvrl-line-height: (
+  "tight": 1.2,
+  "snug": 1.35,
+  "normal": 1.55,
+  "relaxed": 1.75,
+) !default;
+$xvrl-letter-spacing: (
+  "tighter": -0.05em,
+  "tight": -0.02em,
+  "normal": 0,
+  "wide": 0.02em,
+  "wider": 0.05em,
+  "widest": 0.1em,
+) !default;
+$xvrl-z: (
+  "dropdown": 1000,
+  "sticky": 1010,
+  "fixed": 1020,
+  "backdrop": 1040,
+  "modal": 1050,
+  "popover": 1060,
+  "tooltip": 1070,
+  "toast": 1080,
+) !default;

@@ -1,0 +1,84 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$xvrl-prefix}modal {
+    width: min(36rem, calc(100vw - 2rem));
+    max-height: min(85vh, 50rem);
+    margin: auto;
+    padding: 0;
+    color: var(--xvrl-text);
+    background: var(--xvrl-surface-overlay);
+    border: 0.0625rem solid var(--xvrl-border);
+    border-radius: var(--xvrl-radius-xl);
+    box-shadow: var(--xvrl-shadow-xl);
+  }
+  .#{$xvrl-prefix}modal--sm {
+    width: min(24rem, calc(100vw - 2rem));
+  }
+  .#{$xvrl-prefix}modal--lg {
+    width: min(52rem, calc(100vw - 2rem));
+  }
+  .#{$xvrl-prefix}modal--fullscreen {
+    width: calc(100vw - 2rem);
+    max-height: calc(100dvh - 2rem);
+  }
+  .#{$xvrl-prefix}modal::backdrop {
+    background: rgb(2 6 23 / 0.55);
+    backdrop-filter: blur(0.125rem);
+  }
+  .#{$xvrl-prefix}modal[open] {
+    animation: xvrl-modal-in var(--xvrl-duration) var(--xvrl-ease);
+  }
+  .#{$xvrl-prefix}modal__header,
+  .#{$xvrl-prefix}modal__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+  }
+  .#{$xvrl-prefix}modal__header {
+    border-block-end: 0.0625rem solid var(--xvrl-border);
+  }
+  .#{$xvrl-prefix}modal__title {
+    margin: 0;
+    font-size: var(--xvrl-fs-xl);
+  }
+  .#{$xvrl-prefix}modal__body {
+    padding: 1.25rem;
+    overflow: auto;
+  }
+  .#{$xvrl-prefix}modal__footer {
+    justify-content: flex-end;
+    border-block-start: 0.0625rem solid var(--xvrl-border);
+  }
+  .#{$xvrl-prefix}modal__close {
+    display: inline-grid;
+    place-items: center;
+    padding: 0.25rem;
+    color: var(--xvrl-text-muted);
+    background: transparent;
+    border: 0;
+    border-radius: var(--xvrl-radius-sm);
+    cursor: pointer;
+    &:hover {
+      color: var(--xvrl-text);
+      background: var(--xvrl-surface-sunken);
+    }
+  }
+  @keyframes xvrl-modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem) scale(0.99);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @include xvrl-motion-reduce {
+    .#{$xvrl-prefix}modal[open] {
+      animation: none;
+    }
+  }
+}

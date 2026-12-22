@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nyxvirali Design Framework v1.0.8 — Component Showcase</title>
+<meta name="description" content="Nyxvirali Design Framework v1.0.8 — a Sass-first, accessibility-first, fluid UI framework. Every component live and interactive in one self-contained demo.">
+<!-- Restore the user's saved colour-mode preference before the stylesheet
+     paints, to avoid a flash of the wrong theme. This is a demo convenience;
+     the framework itself reads the same `nyxdf-theme` key at runtime. -->
+<script>try{var t=localStorage.getItem('nyxdf-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="../dist/nyxvirali-design.min.css">
+<!-- Minimal demo-only styling for the showcase chrome (section gutters,
+     sticky-nav scroll offset, the fluid-font readout). Every component's
+     own styling comes from the framework's compiled CSS above. -->
+<style>
+  :where(section[id], [id].demo-anchor){ scroll-margin-block-start: 4.5rem; }
+  .demo-nav-link{ white-space:nowrap; }
+  .demo-sub{ color:var(--nyxdf-text-muted); font-size:var(--nyxdf-fs-sm); margin-block-start:.25rem; }
+  /* Inline <code> in prose can contain long unbreakable tokens; let them wrap
+     so they never cause horizontal page overflow on narrow viewports. */
+  p code, li code { overflow-wrap: anywhere; word-break: break-word; }
+  .demo-readout{ font-variant-numeric:tabular-nums; font-size:var(--nyxdf-fs-xs); color:var(--nyxdf-text-subtle); min-width:3.5em; text-align:end; }
+  .demo-range{ width:min(10rem,40vw); }
+  /* The fluid-typography playground mirrors the root font-size live. */
+  .demo-fluid-card{ container-type:inline-size; }
+  .demo-swatch{ width:1.5rem; height:1.5rem; border-radius:var(--nyxdf-radius-xs); border:1px solid var(--nyxdf-border); }
+  @media (max-width:48em){ .demo-nav-links{ display:none; } }
+</style>
+</head>
+<body>
+<!-- Opt the demo into the optional vendor companion libs.
+     The framework itself needs none of them; this is purely to
+     demonstrate interop in the showcase. See THIRD_PARTY_LICENSES.md. -->
+<script>window.NYXVIRALI_DEMO_VENDOR = true;</script>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ────────────────────────────────────────────────────────────────────────
+     Sticky top navigation — uses the framework's .navbar component. The
+     colour-mode cluster is a live [data-nyxdf-color-mode] control.
+     ──────────────────────────────────────────────────────────────────────── -->
+<header class="nyxdf-navbar nyxdf-navbar-sticky" data-nyxdf-navbar>
+  <a class="nyxdf-navbar-brand" href="#top" aria-label="Nyxvirali Design Framework home">NYXVIRALI <span class="nyxdf-text-subtle">UI</span></a>
+  <button class="nyxdf-navbar-toggle" type="button" aria-expanded="false" aria-controls="demo-nav" aria-label="Toggle navigation">☰</button>
+  <nav class="nyxdf-navbar-menu" id="demo-nav" data-open="false" aria-label="Sections">
+    <ul class="nyxdf-navbar-nav demo-nav-links">
+      <li><a class="nyxdf-nav-link demo-nav-link" href="#buttons">Buttons</a></li>
+      <li><a class="nyxdf-nav-link demo-nav-link" href="#forms">Forms</a></li>
+      <li><a class="nyxdf-nav-link demo-nav-link" href="#overlays">Overlays</a></li>
+      <li><a class="nyxdf-nav-link demo-nav-link" href="#navigation">Navigation</a></li>
+      <li><a class="nyxdf-nav-link demo-nav-link" href="#data">Data</a></li>
+      <li><a class="nyxdf-nav-link demo-nav-link" href="#feedback">Feedback</a></li>
+      <li><a class="nyxdf-nav-link demo-nav-link" href="#typography">Typography</a></li>
+    </ul>
+    <div class="cluster cluster--sm">
+      <!-- Colour-mode toggle — aria-pressed is synced by the runtime. -->
+      <div class="color-mode" data-nyxdf-color-mode role="group" aria-label="Colour mode">
+        <button class="color-mode-btn" type="button" data-mode="light" aria-pressed="false" aria-label="Light theme">☀</button>
+        <button class="color-mode-btn" type="button" data-mode="dark" aria-pressed="false" aria-label="Dark theme">☾</button>
+        <button class="color-mode-btn" type="button" data-mode="auto" aria-pressed="true" aria-label="Auto theme">◐</button>
+      </div>
+      <!-- RTL / LTR toggle — flips document.documentElement.dir so the
+           framework reflows via logical properties. -->
+      <button class="nyxdf-btn nyxdf-btn-ghost nyxdf-btn-sm" type="button" id="rtl-toggle" aria-pressed="false" aria-label="Toggle right-to-left layout">RTL</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="container py-6">
+  <div class="flow flow--lg">
+
+    <span id="top" class="demo-anchor"></span>
+
+    <!-- ── Hero ──────────────────────────────────────────────────────────── -->
+    <section class="flow">
+      <div class="cluster cluster--between cluster--sm" style="align-items:flex-end">
+        <div class="flow">
+          <h1 class="display" style="margin-block-end:0">Ship accessible UI.</h1>
+          <p class="nyxdf-fs-lg text-muted">A Sass-first framework with fluid typography, em breakpoints and rem
+            spacing that <strong>never break when your user changes their browser font size</strong>.
+            32+ components, 2,800+ utilities, zero runtime dependencies.</p>
+          <div class="cluster">
+            <button class="nyxdf-btn nyxdf-btn-primary" type="button" data-toggle="modal" data-target="#demo-modal">Open modal</button>
+            <button class="nyxdf-btn nyxdf-btn-secondary" type="button" data-toggle="offcanvas" data-target="#demo-offcanvas">Open offcanvas</button>
+            <button class="nyxdf-btn nyxdf-btn-outline-primary" type="button" data-toast="success">Fire a toast</button>
+          </div>
+        </div>
+        <span class="nyxdf-badge nyxdf-badge-success">v1.0.8</span>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ── Buttons ──────────────────────────────────────────────────────── -->
+    <section id="buttons" class="flow">
+      <h2>Buttons <span class="demo-sub">variants, sizes, states, groups</span></h2>
+
+      <div class="stack">
+        <div class="cluster">
+          <button class="nyxdf-btn" type="button">Default</button>
+          <button class="nyxdf-btn nyxdf-btn-primary" type="button">Primary</button>
+          <button class="nyxdf-btn nyxdf-btn-secondary" type="button">Secondary</button>
+          <button class="nyxdf-btn nyxdf-btn-success" type="button">Success</button>
+          <button class="nyxdf-btn nyxdf-btn-warning" type="button">Warning</button>
+          <button class="nyxdf-btn nyxdf-btn-danger" type="button">Danger</button>
+          <button class="nyxdf-btn nyxdf-btn-info" type="button">Info</button>
+          <button class="nyxdf-btn nyxdf-btn-ghost" type="button">Ghost</button>
+          <button class="nyxdf-btn nyxdf-btn-outline-primary" type="button">Outline</button>
+          <button class="nyxdf-btn nyxdf-btn-link" type="button">Link</button>
+        </div>
+
+        <div class="cluster">
+          <button class="nyxdf-btn nyxdf-btn-xs" type="button">XS</button>
+          <button class="nyxdf-btn nyxdf-btn-sm" type="button">SM</button>
+          <button class="nyxdf-btn" type="button">Default</button>
+          <button class="nyxdf-btn nyxdf-btn-lg" type="button">LG</button>
+          <button class="nyxdf-btn nyxdf-btn-xl" type="button">XL</button>
+          <button class="nyxdf-btn nyxdf-btn-pill nyxdf-btn-primary" type="button">Pill</button>
+          <button class="nyxdf-btn nyxdf-btn-square nyxdf-btn-secondary" type="button">Square</button>
+          <button class="nyxdf-btn nyxdf-btn-ripple nyxdf-btn-primary" type="button">Ripple</button>
+          <button class="nyxdf-btn nyxdf-btn-loading" type="button" aria-busy="true">Loading</button>
+          <button class="nyxdf-btn" type="button" disabled>Disabled</button>
+        </div>
+
+        <div class="cluster">
+          <!-- Icon-only buttons always carry an aria-label. -->
+          <button class="nyxdf-btn nyxdf-btn-icon nyxdf-btn-primary" type="button" aria-label="Add item">＋</button>
+          <button class="nyxdf-btn nyxdf-btn-icon nyxdf-btn-outline-primary" type="button" aria-label="Search">⌕</button>
+          <button class="nyxdf-btn nyxdf-btn-icon nyxdf-btn-ghost" type="button" aria-label="More options">⋮</button>
+          <button class="nyxdf-btn nyxdf-btn-icon nyxdf-btn-sm nyxdf-btn-secondary" type="button" aria-label="Edit small">✎</button>
+        </div>
+
+        <!-- Button group + segmented control (JS-driven sliding indicator). -->
+        <div class="stack stack--sm">
+          <div class="nyxdf-btn-group">
+            <button class="nyxdf-btn nyxdf-btn-secondary" type="button">Left</button>
+            <button class="nyxdf-btn nyxdf-btn-secondary" type="button">Center</button>
+            <button class="nyxdf-btn nyxdf-btn-secondary" type="button">Right</button>
+          </div>
+          <div class="nyxdf-btn-group nyxdf-btn-segmented" role="group" aria-label="View range">
+            <button class="nyxdf-btn" type="button" data-value="day">Day</button>
+            <button class="nyxdf-btn active" type="button" data-value="week">Week</button>
+            <button class="nyxdf-btn" type="button" data-value="month">Month</button>
+            <button class="nyxdf-btn" type="button" data-value="year">Year</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ── Forms ────────────────────────────────────────────────────────── -->
+    <section id="forms" class="flow">
+      <h2>Forms <span class="demo-sub">inputs, selects, checks, switches, range, file, validation</span></h2>
+
+      <form class="flow" novalidate id="demo-form">
+        <div class="row row--md-2">
+          <div class="col-full col-md-6 flow">
+            <div class="nyxdf-field">
+              <label class="nyxdf-form-label" for="f-name" data-required>Full name</label>
+              <input class="nyxdf-form-control" id="f-name" type="text" placeholder="Jane Doe" required autocomplete="name">
+            </div>
+            <div class="nyxdf-field">
+              <label class="nyxdf-form-label" for="f-email">Email</label>
+              <input class="nyxdf-form-control" id="f-email" type="email" placeholder="jane@example.com" autocomplete="email">
+              <div class="nyxdf-form-text">We'll never share your email.</div>
+            </div>
+            <div class="nyxdf-field">
+              <label class="nyxdf-form-label" for="f-select">Plan</label>
+              <select class="nyxdf-form-select" id="f-select">
+                <option value="">Choose…</option>
+                <option>Free</option><option>Pro</option><option>Enterprise</option>
+              </select>
+            </div>
+            <div class="nyxdf-field">
+              <label class="nyxdf-form-label" for="f-ta">Bio</label>
+              <textarea class="nyxdf-form-control" id="f-ta" rows="3" placeholder="Tell us about yourself"></textarea>
+            </div>
+          </div>
+
+          <div class="col-full col-md-6 flow">
+            <div class="nyxdf-field">
+              <label class="nyxdf-form-label">Floating label</label>
+              <div class="nyxdf-form-floating">
+                <input class="nyxdf-form-control" id="f-float" type="text" placeholder=" ">
+                <label class="nyxdf-form-label" for="f-float">Display name</label>
+              </div>
+            </div>
+            <div class="nyxdf-field">
+              <label class="nyxdf-form-label">Input group</label>
+              <div class="nyxdf-input-group">
+                <span class="nyxdf-input-group-text">https://</span>
+                <input class="nyxdf-form-control" id="f-domain" type="text" placeholder="your-domain" aria-label="Your domain">
+                <button class="nyxdf-btn nyxdf-btn-secondary" type="button">Check</button>
+              </div>
+            </div>
+            <div class="nyxdf-field nyxdf-password-field">
+              <label class="nyxdf-form-label" for="f-pw">Password</label>
+              <input class="nyxdf-form-control" id="f-pw" type="password" placeholder="••••••••" autocomplete="new-password">
+              <button class="nyxdf-password-toggle" type="button" aria-label="Show password">👁</button>
+              <div class="nyxdf-password-strength"><div class="bar"></div></div>
+            </div>
+            <div class="nyxdf-field">
+              <label class="nyxdf-form-label" for="f-range">Volume <span class="nyxdf-text-subtle" id="f-range-val">50</span></label>
+              <input class="nyxdf-form-range" id="f-range" type="range" min="0" max="100" value="50">
+            </div>
+          </div>
+        </div>
+
+        <!-- Checks, radios, switches, file -->
+        <div class="row row--md-2">
+          <div class="col-full col-md-6 flow">
+            <fieldset class="flow">
+              <legend class="nyxdf-form-label">Notifications</legend>
+              <div class="cluster cluster--sm">
+                <label class="nyxdf-form-check"><input class="nyxdf-form-check-input" type="checkbox" checked> Email</label>
+                <label class="nyxdf-form-check"><input class="nyxdf-form-check-input" type="checkbox"> SMS</label>
+                <label class="nyxdf-form-check"><input class="nyxdf-form-check-input" type="checkbox" disabled> Push (disabled)</label>
+              </div>
+              <div class="cluster cluster--sm">
+                <label class="nyxdf-form-check"><input class="nyxdf-form-check-input" type="radio" name="bill" checked> Monthly</label>
+                <label class="nyxdf-form-check"><input class="nyxdf-form-check-input" type="radio" name="bill"> Yearly</label>
+              </div>
+              <label class="nyxdf-switch"><input type="checkbox" checked><i></i><span>Auto-renew subscription</span></label>
+            </fieldset>
+          </div>
+          <div class="col-full col-md-6 flow">
+            <div class="nyxdf-field">
+              <label class="nyxdf-form-label">File upload</label>
+              <div class="nyxdf-dropzone" data-nyxdf-dropzone>
+                <input type="file" id="f-file" aria-label="Attach files">
+                <div class="nyxdf-dz-icon" aria-hidden="true">📁</div>
+                <div class="nyxdf-dz-name">Drop a file or click to upload</div>
+                <div class="nyxdf-dz-info">Max 10 MB · images preview inline</div>
+                <div class="nyxdf-dz-bar"><i></i></div>
+                <div class="nyxdf-dz-thumb"><img alt=""></div>
+                <button class="nyxdf-dz-remove" type="button" aria-label="Remove file">✕</button>
+              </div>
+            </div>
+            <!-- Validation state -->
+            <div class="nyxdf-field">
+              <label class="nyxdf-form-label" for="f-coupon">Coupon code</label>
+              <input class="nyxdf-form-control is-invalid" id="f-coupon" type="text" value="NYXVIRALI-2023" aria-invalid="true" aria-describedby="f-coupon-err">
+              <div class="invalid-feedback" id="f-coupon-err">This coupon has expired.</div>
+            </div>
+            <div class="nyxdf-field">
+              <label class="nyxdf-form-label" for="f-ok">Confirmed handle</label>
+              <input class="nyxdf-form-control is-valid" id="f-ok" type="text" value="@jane" aria-describedby="f-ok-ok">
+              <div class="valid-feedback" id="f-ok-ok">Looks good!</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cluster cluster--between">
+          <div class="cluster cluster--sm">
+            <button class="nyxdf-btn nyxdf-btn-primary" type="submit">Submit</button>
+            <button class="nyxdf-btn nyxdf-btn-ghost" type="reset">Reset</button>
+          </div>
+          <span class="nyxdf-text-subtle text-xs">Native constraint validation; toggle <code>.was-validated</code> on submit.</span>
+        </div>
+      </form>
+    </section>
+
+    <hr>
+
+    <!-- ── Overlays ─────────────────────────────────────────────────────── -->
+    <section id="overlays" class="flow">
+      <h2>Overlays <span class="demo-sub">modal, offcanvas, dropdown, popover, tooltip</span></h2>
+      <div class="cluster">
+        <button class="nyxdf-btn nyxdf-btn-primary" type="button" data-toggle="modal" data-target="#demo-modal">Modal</button>
+        <button class="nyxdf-btn nyxdf-btn-secondary" type="button" data-toggle="offcanvas" data-target="#demo-offcanvas">Offcanvas</button>
+
+        <div class="nyxdf-dropdown">
+          <button class="nyxdf-btn nyxdf-btn-ghost nyxdf-dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Dropdown</button>
+          <ul class="nyxdf-dropdown-menu" role="menu">
+            <li role="none"><a class="nyxdf-dropdown-item" role="menuitem" href="#">Edit</a></li>
+            <li role="none"><a class="nyxdf-dropdown-item" role="menuitem" href="#">Duplicate</a></li>
+            <li><hr class="nyxdf-dropdown-divider"></li>
+            <li role="none"><a class="nyxdf-dropdown-item nyxdf-dropdown-item-danger" role="menuitem" href="#">Delete</a></li>
+          </ul>
+        </div>
+
+        <button class="nyxdf-btn nyxdf-btn-ghost" type="button" data-toggle="popover" data-popover="A popover renders rich content in a positioned layer, dismissed on outside click or Escape." data-popover-title="Popover">Popover</button>
+        <button class="nyxdf-btn nyxdf-btn-ghost" type="button" data-tooltip="Pure-CSS tooltip on hover and focus">Tooltip</button>
+        <button class="nyxdf-btn nyxdf-btn-ghost" type="button" data-tooltip="Top placement" data-placement="top">Tooltip ↑</button>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ── Navigation ───────────────────────────────────────────────────── -->
+    <section id="navigation" class="flow">
+      <h2>Navigation <span class="demo-sub">breadcrumb, tabs, pagination, accordion, list-group, menu</span></h2>
+
+      <nav aria-label="Breadcrumb">
+        <ol class="nyxdf-breadcrumb">
+          <li class="nyxdf-breadcrumb-item"><a href="#">Home</a></li>
+          <li class="nyxdf-breadcrumb-item"><a href="#">Library</a></li>
+          <li class="nyxdf-breadcrumb-item" aria-current="page">Components</li>
+        </ol>
+      </nav>
+
+      <div class="row row--md-2">
+        <div class="col-full col-md-7 flow">
+          <!-- Tabs (JS-driven roving tabindex + arrow keys). -->
+          <div data-nyxdf-tabs>
+            <div role="tablist" class="nyxdf-tabs" aria-label="Account tabs">
+              <button type="button" role="tab" class="nyxdf-tab-trigger active" aria-selected="true" aria-controls="tab-overview" tabindex="0">Overview</button>
+              <button type="button" role="tab" class="nyxdf-tab-trigger" aria-selected="false" aria-controls="tab-usage" tabindex="-1">Usage</button>
+              <button type="button" role="tab" class="nyxdf-tab-trigger" aria-selected="false" aria-controls="tab-api" tabindex="-1" disabled>API</button>
+            </div>
+            <div class="nyxdf-tab-content">
+              <div class="nyxdf-tab-pane active" id="tab-overview" role="tabpanel" tabindex="0"><p>Nyxvirali Design Framework tabs follow the WAI-ARIA tablist pattern: Arrow keys move between tabs, Home/End jump to the ends, and the active pane is announced.</p></div>
+              <div class="nyxdf-tab-pane" id="tab-usage" role="tabpanel" tabindex="0"><p>Wrap triggers in <code>[data-nyxdf-tabs]</code> and pair each <code>.tab-trigger</code> with a <code>.tab-pane</code> via <code>aria-controls</code>.</p></div>
+              <div class="nyxdf-tab-pane" id="tab-api" role="tabpanel" tabindex="0"><p>Disabled tabs are skipped by keyboard rotation but remain focusable for discovery.</p></div>
+            </div>
+          </div>
+
+          <!-- Accordion (native <details>, single-open via shared name). -->
+          <div class="nyxdf-accordion" data-nyxdf-accordion>
+            <details class="nyxdf-accordion-item" name="demo-acc">
+              <summary class="nyxdf-accordion-button">What makes the typography fluid?</summary>
+              <div class="nyxdf-accordion-body"><p>Every font-size token is a <code>clamp(min, preferred, max)</code> call, so text scales smoothly with viewport width while never dropping below a readable minimum or exceeding a set maximum.</p></div>
+            </details>
+            <details class="nyxdf-accordion-item" name="demo-acc">
+              <summary class="nyxdf-accordion-button">Why are breakpoints in em?</summary>
+              <div class="nyxdf-accordion-body"><p>A user on a 24px root font hits the mobile layout at the same window pixel-width as a 16px user, instead of being locked into the desktop layout past their comfortable reading width.</p></div>
+            </details>
+            <details class="nyxdf-accordion-item" name="demo-acc">
+              <summary class="nyxdf-accordion-button">Is the runtime zero-dependency?</summary>
+              <div class="nyxdf-accordion-body"><p>Yes. The shipped CSS and JS depend on nothing outside the browser platform — no fetch, no analytics, no third-party scripts.</p></div>
+            </details>
+          </div>
+        </div>
+
+        <div class="col-full col-md-5 flow">
+          <!-- Pagination -->
+          <nav aria-label="Pagination">
+            <ul class="nyxdf-pagination">
+              <li><a class="nyxdf-page-link" href="#" aria-disabled="true" aria-label="Previous page">‹</a></li>
+              <li><a class="nyxdf-page-link active" href="#" aria-current="page">1</a></li>
+              <li><a class="nyxdf-page-link" href="#">2</a></li>
+              <li><a class="nyxdf-page-link" href="#">3</a></li>
+              <li><a class="nyxdf-page-link" href="#">4</a></li>
+              <li><a class="nyxdf-page-link" href="#" aria-label="Next page">›</a></li>
+            </ul>
+          </nav>
+
+          <!-- List group -->
+          <ul class="nyxdf-list-group nyxdf-list-group-flush">
+            <li class="nyxdf-list-group-item nyxdf-list-group-item-action">Inbox</li>
+            <li class="nyxdf-list-group-item nyxdf-list-group-item-action active">Starred</li>
+            <li class="nyxdf-list-group-item nyxdf-list-group-item-action">Sent</li>
+            <li class="nyxdf-list-group-item nyxdf-list-group-item-action disabled">Drafts</li>
+          </ul>
+
+          <!-- Menu -->
+          <ul class="nyxdf-menu" aria-label="Sidebar menu">
+            <li class="nyxdf-menu-header">General</li>
+            <li class="nyxdf-menu-item"><a class="nyxdf-menu-link active" href="#" aria-current="page">Dashboard</a></li>
+            <li class="nyxdf-menu-item"><a class="nyxdf-menu-link" href="#">Projects</a></li>
+            <li class="nyxdf-menu-divider"></li>
+            <li class="nyxdf-menu-header">System</li>
+            <li class="nyxdf-menu-item"><a class="nyxdf-menu-link" href="#">Settings</a></li>
+            <li class="nyxdf-menu-item"><a class="nyxdf-menu-link" href="#" aria-disabled="true">Audit log</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ── Data display ─────────────────────────────────────────────────── -->
+    <section id="data" class="flow">
+      <h2>Data display <span class="demo-sub">tables, cards, carousel, avatars, badges, images, steps</span></h2>
+
+      <div class="flow">
+        <h3 class="nyxdf-fs-xl">Table</h3>
+        <div class="nyxdf-table-wrap">
+          <table class="nyxdf-table nyxdf-table-striped">
+            <thead><tr><th scope="col">Asset</th><th scope="col">Status</th><th scope="col">Scans</th><th scope="col">Updated</th></tr></thead>
+            <tbody>
+              <tr><td>hero.png</td><td><span class="nyxdf-badge nyxdf-badge-success">Live</span></td><td>1,204</td><td>3 min ago</td></tr>
+              <tr><td>poster.jpg</td><td><span class="nyxdf-badge nyxdf-badge-warning">Test</span></td><td>87</td><td>1 hr ago</td></tr>
+              <tr><td>menu.svg</td><td><span class="nyxdf-badge nyxdf-badge-danger">Off</span></td><td>0</td><td>2 days ago</td></tr>
+              <tr><td>logo.webp</td><td><span class="nyxdf-badge nyxdf-badge-info">Syncing</span></td><td>312</td><td>just now</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="nyxdf-fs-xl">Cards</h3>
+        <div class="row row--auto row--md-3">
+          <div class="col-full col-md-6">
+            <div class="nyxdf-card nyxdf-card-hoverable">
+              <div class="nyxdf-card-header">Card title</div>
+              <div class="nyxdf-card-body">
+                <p class="text-muted">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                <div class="cluster cluster--sm mt-2">
+                  <button class="nyxdf-btn nyxdf-btn-sm nyxdf-btn-primary" type="button">Action</button>
+                  <a class="link-primary" href="#">Learn more</a>
+                </div>
+              </div>
+              <div class="nyxdf-card-footer"><span class="text-xs nyxdf-text-subtle">Updated 3 min ago</span></div>
+            </div>
+          </div>
+          <div class="col-full col-md-6">
+            <div class="nyxdf-card">
+              <div class="nyxdf-card-body">
+                <h4 class="mt-0">Stats</h4>
+                <div class="cluster cluster--between">
+                  <div><div class="nyxdf-fs-2xl nyxdf-fw-bold nyxdf-text-primary">1,204</div><div class="text-muted text-xs">Active users</div></div>
+                  <div><div class="nyxdf-fs-2xl nyxdf-fw-bold nyxdf-text-success">98%</div><div class="text-muted text-xs">Uptime</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-full">
+            <div class="nyxdf-card nyxdf-card-body">
+              <div class="cluster cluster--between cluster--sm">
+                <div class="cluster cluster--sm">
+                  <div class="nyxdf-avatar nyxdf-avatar-lg nyxdf-avatar-square">VL</div>
+                  <div><div class="nyxdf-fw-semibold">Nyxvirali Design Framework</div><div class="nyxdf-text-subtle text-xs">Sass-first · MIT</div></div>
+                </div>
+                <span class="nyxdf-chip nyxdf-chip-primary">framework</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="nyxdf-fs-xl">Carousel</h3>
+        <div class="nyxdf-carousel" data-nyxdf-carousel data-interval="5000">
+          <div class="nyxdf-carousel-inner">
+            <div class="nyxdf-carousel-item active"><div class="nyxdf-card"><div class="nyxdf-card-body"><h3>Slide 1</h3><p class="text-muted mb-0">Scroll-snap carousel — swipe, drag, or use the arrows and dots.</p></div></div></div>
+            <div class="nyxdf-carousel-item"><div class="nyxdf-card"><div class="nyxdf-card-body"><h3>Slide 2</h3><p class="text-muted mb-0">Autoplay advances in the reading direction and pauses on hover/focus.</p></div></div></div>
+            <div class="nyxdf-carousel-item"><div class="nyxdf-card"><div class="nyxdf-card-body"><h3>Slide 3</h3><p class="text-muted mb-0">The track loops back to the first slide at the end.</p></div></div></div>
+          </div>
+          <button class="nyxdf-carousel-control nyxdf-carousel-control-prev" type="button" aria-label="Previous slide">‹</button>
+          <button class="nyxdf-carousel-control nyxdf-carousel-control-next" type="button" aria-label="Next slide">›</button>
+          <div class="nyxdf-carousel-indicators">
+            <button class="active" type="button" aria-label="Slide 1"></button>
+            <button type="button" aria-label="Slide 2"></button>
+            <button type="button" aria-label="Slide 3"></button>
+          </div>
+        </div>
+
+        <h3 class="nyxdf-fs-xl">Avatars, badges &amp; chips</h3>
+        <div class="stack stack--sm">
+          <div class="cluster">
+            <div class="nyxdf-avatar">AB</div>
+            <div class="nyxdf-avatar nyxdf-avatar-sm">CD</div>
+            <div class="nyxdf-avatar nyxdf-avatar-lg nyxdf-avatar-square">EF</div>
+            <div class="nyxdf-avatar-group">
+              <div class="nyxdf-avatar nyxdf-avatar-sm">1</div><div class="nyxdf-avatar nyxdf-avatar-sm">2</div><div class="nyxdf-avatar nyxdf-avatar-sm">3</div><div class="nyxdf-avatar nyxdf-avatar-sm">+4</div>
+            </div>
+          </div>
+          <div class="cluster">
+            <span class="nyxdf-badge">Default</span>
+            <span class="nyxdf-badge nyxdf-badge-success">Success</span>
+            <span class="nyxdf-badge nyxdf-badge-warning">Warning</span>
+            <span class="nyxdf-badge nyxdf-badge-danger">Danger</span>
+            <span class="nyxdf-badge nyxdf-badge-info">Info</span>
+            <span class="nyxdf-badge nyxdf-badge-outline-primary">Outline</span>
+          </div>
+          <div class="cluster">
+            <span class="nyxdf-chip">Tag <button class="nyxdf-chip-x" type="button" aria-label="Remove tag">✕</button></span>
+            <span class="nyxdf-chip nyxdf-chip-primary">Primary</span>
+            <span class="nyxdf-chip nyxdf-chip-success">Success</span>
+            <span class="nyxdf-chip nyxdf-chip-outline">Outline</span>
+          </div>
+        </div>
+
+        <h3 class="nyxdf-fs-xl">Images &amp; close</h3>
+        <div class="cluster">
+          <img class="nyxdf-img-thumbnail" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120'%3E%3Crect width='160' height='120' fill='%23e0ddeb'/%3E%3Ctext x='50%25' y='50%25' font-family='sans-serif' font-size='14' fill='%235b5665' text-anchor='middle' dominant-baseline='middle'%3E160×120%3C/text%3E%3C/svg%3E" alt="A 160 by 120 placeholder image" width="160" height="120">
+          <figure class="nyxdf-figure">
+            <img class="nyxdf-img-fluid nyxdf-figure-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120'%3E%3Crect width='240' height='120' fill='%23f6f5f9'/%3E%3C/svg%3E" alt="A fluid-width placeholder" style="max-width:240px">
+            <figcaption class="nyxdf-figure-caption nyxdf-text-subtle">Fluid image with a figure caption.</figcaption>
+          </figure>
+          <button class="nyxdf-close nyxdf-close--sm" type="button" aria-label="Close"></button>
+        </div>
+
+        <h3 class="nyxdf-fs-xl">Steps</h3>
+        <ul class="nyxdf-steps">
+          <li class="nyxdf-step nyxdf-step-complete"><div class="nyxdf-step-marker">✓</div><span class="nyxdf-step-label">Account</span></li>
+          <li class="nyxdf-step nyxdf-step-active"><div class="nyxdf-step-marker">2</div><span class="nyxdf-step-label nyxdf-step-label-active">Profile</span></li>
+          <li class="nyxdf-step"><div class="nyxdf-step-marker">3</div><span class="nyxdf-step-label">Confirm</span></li>
+          <li class="nyxdf-step"><div class="nyxdf-step-marker">4</div><span class="nyxdf-step-label">Done</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ── Feedback ─────────────────────────────────────────────────────── -->
+    <section id="feedback" class="flow">
+      <h2>Feedback <span class="demo-sub">alerts, toasts, progress, spinners, rating, placeholders</span></h2>
+
+      <div class="stack">
+        <div class="stack stack--sm">
+          <div class="nyxdf-alert nyxdf-alert-success" role="status" data-dismissable>
+            <div class="nyxdf-alert-body"><strong class="nyxdf-alert-title">Success!</strong> The operation completed without errors.</div>
+            <button class="nyxdf-alert-close" type="button" data-dismiss aria-label="Dismiss alert">✕</button>
+          </div>
+          <div class="nyxdf-alert nyxdf-alert-warning" role="status">
+            <div class="nyxdf-alert-body"><strong class="nyxdf-alert-title">Warning</strong> Review your input before continuing.</div>
+          </div>
+          <div class="nyxdf-alert nyxdf-alert-danger" role="alert">
+            <div class="nyxdf-alert-body"><strong class="nyxdf-alert-title">Error</strong> Something went wrong and the change was not saved.</div>
+          </div>
+          <div class="nyxdf-alert nyxdf-alert-info" role="status">
+            <div class="nyxdf-alert-body"><strong class="nyxdf-alert-title">Heads up</strong> A new version of the framework is available.</div>
+          </div>
+          <div class="nyxdf-callout">This is a callout with secondary information that sits beside the main flow.</div>
+        </div>
+
+        <!-- Toasts — triggered by the buttons; the runtime builds them into .toast-stack. -->
+        <div class="cluster">
+          <button class="nyxdf-btn nyxdf-btn-sm nyxdf-btn-success" type="button" data-toast="success">Success toast</button>
+          <button class="nyxdf-btn nyxdf-btn-sm nyxdf-btn-warning" type="button" data-toast="warning">Warning toast</button>
+          <button class="nyxdf-btn nyxdf-btn-sm nyxdf-btn-danger" type="button" data-toast="danger">Danger toast</button>
+          <button class="nyxdf-btn nyxdf-btn-sm nyxdf-btn-info" type="button" data-toast="info">Info toast</button>
+        </div>
+
+        <div class="stack stack--sm">
+          <div class="nyxdf-progress" role="progressbar" aria-label="Upload progress" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><div class="nyxdf-progress-bar" style="width:60%">60%</div></div>
+          <div class="nyxdf-progress nyxdf-progress-striped nyxdf-progress-animated nyxdf-progress-warning" role="progressbar" aria-label="Cache sync" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"><div class="nyxdf-progress-bar" style="width:80%">80%</div></div>
+          <div class="nyxdf-progress nyxdf-progress-indeterminate" role="progressbar" aria-label="Loading results"><div class="nyxdf-progress-bar"></div></div>
+        </div>
+
+        <div class="cluster">
+          <span class="nyxdf-spinner" role="status" aria-label="Loading"></span>
+          <span class="nyxdf-spinner nyxdf-spinner-sm" role="status" aria-label="Loading"></span>
+          <span class="nyxdf-spinner nyxdf-spinner-lg" role="status" aria-label="Loading"></span>
+          <!-- Rating (radio-based, reversed DOM order). -->
+          <div class="nyxdf-rating" role="group" aria-label="Star rating">
+            <input type="radio" name="rt-demo" id="rt5" value="5"><label for="rt5"></label>
+            <input type="radio" name="rt-demo" id="rt4" value="4"><label for="rt4"></label>
+            <input type="radio" name="rt-demo" id="rt3" value="3" checked><label for="rt3"></label>
+            <input type="radio" name="rt-demo" id="rt2" value="2"><label for="rt2"></label>
+            <input type="radio" name="rt-demo" id="rt1" value="1"><label for="rt1"></label>
+          </div>
+        </div>
+
+        <!-- Placeholders / skeletons. -->
+        <div class="row row--md-2">
+          <div class="col-full col-md-6">
+            <div class="stack">
+              <div class="nyxdf-skeleton nyxdf-skeleton-title"></div>
+              <div class="nyxdf-skeleton nyxdf-skeleton-text"></div>
+              <div class="nyxdf-skeleton nyxdf-skeleton-text" style="width:75%"></div>
+              <div class="nyxdf-skeleton nyxdf-skeleton-text" style="width:50%"></div>
+              <!-- .placeholder is the alias of .skeleton (same component). -->
+              <div class="nyxdf-placeholder" style="height:.75rem;width:40%"></div>
+            </div>
+          </div>
+          <div class="col-full col-md-6">
+            <div class="nyxdf-card nyxdf-card-body">
+              <div class="cluster cluster--sm">
+                <div class="nyxdf-skeleton nyxdf-skeleton-circle" style="width:2.5rem;height:2.5rem"></div>
+                <div class="stack" style="flex:1">
+                  <div class="nyxdf-skeleton" style="height:.75rem;width:60%"></div>
+                  <div class="nyxdf-skeleton" style="height:.75rem;width:40%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ── Typography & fluid playground ───────────────────────────────── -->
+    <section id="typography" class="flow">
+      <h2>Typography scales with your browser font size</h2>
+      <p class="text-muted">Nyxvirali Design Framework never overrides the root font-size — <code>:root { font-size: 100% }</code>.
+        Every <code>rem</code>/<code>em</code> token and every <code>em</code> breakpoint flows from the user's
+        chosen root size. Drag the slider below to simulate raising the browser's default font size and watch
+        text, spacing, and breakpoints all scale together. <strong>This control is a demo convenience</strong> —
+        it sets <code>document.documentElement.style.fontSize</code>; the framework itself ships nothing of the
+        kind.</p>
+
+      <div class="nyxdf-card nyxdf-card-body demo-fluid-card">
+        <div class="cluster cluster--between cluster--sm" style="align-items:center">
+          <label class="nyxdf-form-label" for="font-range" style="margin:0">Root font-size</label>
+          <div class="cluster cluster--sm">
+            <input class="nyxdf-form-range demo-range" id="font-range" type="range" min="12" max="32" step="1" value="16" aria-valuetext="16 pixels">
+            <span class="demo-readout" id="font-readout">16px</span>
+            <button class="nyxdf-btn nyxdf-btn-ghost nyxdf-btn-sm" type="button" id="font-reset" aria-label="Reset root font size to 16px">Reset</button>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="flow">
+          <p class="display">Display headline</p>
+          <h1>Heading 1</h1>
+          <h2>Heading 2</h2>
+          <h3>Heading 3</h3>
+          <p class="nyxdf-fs-lg">Large body text — <code>clamp()</code> keeps it smooth between viewports.</p>
+          <p>Body text at the framework base size. A 24px root user gets proportionally larger text and a
+            proportionally earlier mobile layout, so nothing overflows and nothing stays locked too small.</p>
+          <p class="text-sm text-muted">Small muted text for captions and metadata.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ────────────────────────────────────────────────────────────────────────
+     Footer — version, licence, compliance links.
+     ──────────────────────────────────────────────────────────────────────── -->
+<footer class="container py-6">
+  <hr>
+  <div class="cluster cluster--between cluster--sm" style="align-items:flex-start">
+    <div class="flow">
+      <div class="nyxdf-fw-semibold">Nyxvirali Design Framework · v1.0.8</div>
+      <div class="nyxdf-text-subtle text-sm">Sass-first · accessibility-first · MIT licensed · zero runtime dependencies.</div>
+    </div>
+    <nav aria-label="Compliance">
+      <ul class="cluster cluster--sm text-sm" role="list">
+        <li><a class="link-primary" href="../SECURITY.md">Security</a></li>
+        <li><a class="link-primary" href="../THIRD_PARTY_LICENSES.md">Third-party licences</a></li>
+        <li><a class="link-primary" href="../LICENSE">MIT Licence</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<!-- ── Modal (native <dialog>) ─────────────────────────────────────────── -->
+<dialog class="nyxdf-modal" id="demo-modal" aria-labelledby="demo-modal-title">
+  <div class="nyxdf-modal-header">
+    <h2 class="nyxdf-modal-title" id="demo-modal-title">Export asset</h2>
+    <button class="nyxdf-modal-close" type="button" data-toggle="modal" data-target="#demo-modal" aria-label="Close modal">✕</button>
+  </div>
+  <div class="nyxdf-modal-body">
+    <p>Native <code>&lt;dialog&gt;</code> element — focus trap, Escape to close, and backdrop click are wired by the runtime.</p>
+    <div class="nyxdf-field mt-4">
+      <label class="nyxdf-form-label" for="m-fmt">Format</label>
+      <select class="nyxdf-form-select" id="m-fmt"><option>PNG</option><option>SVG</option><option>WebP</option></select>
+    </div>
+  </div>
+  <div class="nyxdf-modal-footer">
+    <button class="nyxdf-btn nyxdf-btn-ghost" type="button" data-toggle="modal" data-target="#demo-modal">Cancel</button>
+    <button class="nyxdf-btn nyxdf-btn-primary" type="button" data-toggle="modal" data-target="#demo-modal">Download</button>
+  </div>
+</dialog>
+
+<!-- ── Offcanvas (native <dialog>) ─────────────────────────────────────── -->
+<dialog class="nyxdf-offcanvas" id="demo-offcanvas" aria-labelledby="demo-offcanvas-title">
+  <div class="nyxdf-offcanvas-header">
+    <h3 class="nyxdf-offcanvas-title" id="demo-offcanvas-title">Menu</h3>
+    <button class="nyxdf-close nyxdf-close--sm" type="button" data-toggle="offcanvas" data-target="#demo-offcanvas" aria-label="Close offcanvas"></button>
+  </div>
+  <div class="nyxdf-offcanvas-body">
+    <ul class="nyxdf-nav nyxdf-nav-vertical">
+      <li class="nyxdf-nav-item"><a class="nyxdf-nav-link active" href="#" aria-current="page">Dashboard</a></li>
+      <li class="nyxdf-nav-item"><a class="nyxdf-nav-link" href="#forms">Forms</a></li>
+      <li class="nyxdf-nav-item"><a class="nyxdf-nav-link" href="#overlays">Overlays</a></li>
+      <li class="nyxdf-nav-item"><a class="nyxdf-nav-link" href="#data">Data</a></li>
+      <li class="nyxdf-nav-item"><a class="nyxdf-nav-link" href="#typography">Typography</a></li>
+    </ul>
+  </div>
+</dialog>
+
+<!-- Toast host — the runtime appends .toast elements here. -->
+<div class="nyxdf-toast-stack nyxdf-toast-stack--tr" aria-live="polite" role="status"></div>
+
+<!-- ── Framework runtime (self-initializing, classic bundle) ─────────────── -->
+<!-- nyxvirali-design.bundle.js is the same runtime as js/nyxvirali-design.js with its ES
+     `export` statements stripped, so it loads as a classic <script> and works
+     from file:// in every browser (Chrome, Firefox, Safari, Edge) — no local
+     server or --allow-file-access-from-files flag needed. The runtime
+     auto-initializes every data-* component on DOMContentLoaded and exposes
+     window.Nyxvirali. -->
+<script src="../js/nyxvirali-design.bundle.js"></script>
+<script src="vendor-loader.js"></script>
+<!-- Demo-only wiring: toast buttons, the fluid font-size range, and the
+     RTL toggle. None of this is part of the framework. -->
+<script>
+  // The classic bundle above executes synchronously and sets window.Nyxvirali
+  // before this inline script runs, so the poll below resolves on the first
+  // check. The poll is kept as a defensive guard.
+  const whenNyxvirali = () =>
+    new Promise((resolve) => {
+      const check = () => {
+        if (window.Nyxvirali) return resolve(window.Nyxvirali);
+        setTimeout(check, 16);
+      };
+      check();
+    });
+
+  whenNyxvirali().then((Nyxvirali) => {
+    // The showcase form must never navigate away. preventDefault is wired
+    // here (not via an inline onsubmit handler) so the demo markup stays
+    // inline-event-free and works under the strict-CSP QA probe.
+    const demoForm = document.getElementById('demo-form');
+    if (demoForm) demoForm.addEventListener('submit', (e) => e.preventDefault());
+
+    // Toast buttons: [data-toast="<variant>"] fires Nyxvirali.toast().
+    document.querySelectorAll('[data-toast]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const variant = btn.getAttribute('data-toast') || 'info';
+        const copy = {
+          success: { title: 'Saved', message: 'Your changes were stored.' },
+          warning: { title: 'Check again', message: 'A field needs your attention.' },
+          danger:  { title: 'Failed', message: 'The request did not complete.' },
+          info:    { title: 'Heads up', message: 'A new version is available.' },
+        }[variant] || { title: 'Toast', message: 'Hello from Nyxvirali Design Framework.' };
+        Nyxvirali.toast({ ...copy, variant, delay: 3600 });
+      });
+    });
+
+    // Range readout for the volume control in the form section.
+    const rangeIn = document.getElementById('f-range');
+    const rangeOut = document.getElementById('f-range-val');
+    if (rangeIn && rangeOut) {
+      const syncRange = () => { rangeOut.textContent = rangeIn.value; };
+      rangeIn.addEventListener('input', syncRange);
+      syncRange();
+    }
+
+    // Fluid font-size playground: sets the root font-size live.
+    const fontRange = document.getElementById('font-range');
+    const fontReadout = document.getElementById('font-readout');
+    const fontReset = document.getElementById('font-reset');
+    const setRootFont = (px) => {
+      document.documentElement.style.fontSize = px + 'px';
+      if (fontReadout) fontReadout.textContent = px + 'px';
+      if (fontRange) {
+        fontRange.value = px;
+        fontRange.setAttribute('aria-valuetext', px + ' pixels');
+      }
+    };
+    if (fontRange) {
+      fontRange.addEventListener('input', () => setRootFont(Number(fontRange.value)));
+    }
+    if (fontReset) {
+      fontReset.addEventListener('click', () => {
+        document.documentElement.style.fontSize = '';
+        setRootFont(16);
+      });
+    }
+
+    // RTL / LTR toggle — flips the document direction so the framework
+    // reflows via logical properties. aria-pressed reflects the state.
+    const rtlBtn = document.getElementById('rtl-toggle');
+    if (rtlBtn) {
+      const syncRtl = () => {
+        const rtl = document.documentElement.dir === 'rtl';
+        rtlBtn.setAttribute('aria-pressed', String(rtl));
+        rtlBtn.textContent = rtl ? 'LTR' : 'RTL';
+      };
+      rtlBtn.addEventListener('click', () => {
+        document.documentElement.dir =
+          document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl';
+        syncRtl();
+      });
+      syncRtl();
+    }
+  });
+</script>
+
+</body>
+</html>

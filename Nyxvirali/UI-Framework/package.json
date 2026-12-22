@@ -1,0 +1,65 @@
+{
+  "name": "nyxvirali-ui-framework",
+  "version": "1.0.8",
+  "private": true,
+  "description": "Nyxvirali UI Framework — a modular Sass-first UI framework with configurable design tokens, runtime themes, responsive utilities, reusable components and accessible vanilla JavaScript interactions.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.scss",
+    "dist/css/*.css"
+  ],
+  "exports": {
+    ".": "./src/js/nyxui.js",
+    "./jquery": "./src/js/adapters/jquery.js",
+    "./themes": "./src/js/core/theme-manager.js",
+    "./scss": "./src/scss/nyxui.scss",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "npm run build:css && npm run build:js",
+    "build:css": "node scripts/build-css.mjs",
+    "build:js": "node scripts/build-bundle.mjs",
+    "watch": "sass --watch src/scss/nyxui.scss:dist/css/nyxui.css --style=expanded",
+    "test": "node --test tests/accordion.test.mjs tests/dialog.test.mjs tests/toast.test.mjs tests/theme-manager.test.mjs tests/file-upload.test.mjs tests/tabs.test.mjs tests/lifecycle.test.mjs tests/bundle.test.mjs tests/css-parity.test.mjs tests/workflow-lint.test.mjs tests/smoke.test.mjs",
+    "check:ci": "node scripts/check-workflows.mjs",
+    "check:syntax": "node --check src/js/nyxui.js && node --check src/js/core/nyxui.js && node --check src/js/core/dom.js && node --check src/js/core/theme-manager.js && node --check src/js/adapters/jquery.js && node --check src/js/components/dialog.js && node --check src/js/components/dropdown.js && node --check src/js/components/tabs.js && node --check src/js/components/accordion.js && node --check src/js/components/popover.js && node --check src/js/components/toast.js && node --check src/js/forms/validation.js && node --check src/js/forms/password.js && node --check src/js/forms/file-upload.js",
+    "verify": "npm run check:syntax && npm run check:ci && npm run build && npm test",
+    "verify:js": "npm run check:syntax && npm test"
+  },
+  "devDependencies": {
+    "sass": "^1.83.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "browserslist": [
+    "> 0.5%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "files": [
+    "src",
+    "dist",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "jquery": ">=3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "jquery": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kavineksith/personal-projects.git",
+    "directory": "Nyxvirali/UI-Framework"
+  },
+  "homepage": "https://github.com/kavineksith/personal-projects/tree/main/Nyxvirali/UI-Framework",
+  "bugs": {
+    "url": "https://github.com/kavineksith/personal-projects/issues"
+  }
+}

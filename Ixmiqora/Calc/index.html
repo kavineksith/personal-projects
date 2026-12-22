@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ixmiqora Calc</title>
+  <meta name="description" content="Ixmiqora: a precise, multi-mode calculation workspace for everyday, scientific and advanced mathematics — exact Decimal.js arithmetic, scientific, programmer, statistics and unit-conversion modes, 10 themes, persistent history and crash recovery. Runs fully offline as a PWA." />
+  <meta name="application-name" content="Ixmiqora" />
+  <meta name="keywords" content="ixmiqora, calculator, scientific, programmer, statistics, unit conversion, jQuery, sql.js, PWA" />
+  <meta name="author" content="Ixmiqora" />
+  <meta name="theme-color" content="#111C39" />
+  <meta name="color-scheme" content="light" />
+
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/icon-48.png" />
+  <link rel="icon" type="image/png" sizes="256x256" href="/icons/icon-256.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png" />
+
+  <!-- Offline vendor layer (no CDN, no network requests ever) -->
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="/vendor/animate-css/animate.min.css" />
+
+  <!-- App styles (custom SASS build) -->
+  <link rel="stylesheet" href="/assets/css/main.css" />
+
+  <!-- Theme restore BEFORE first paint (no flash of the default theme on
+       reload). External (not inline) so the strict CSP script-src 'self'
+       policy permits it; tiny and synchronous — blocks <head> for <1ms. -->
+  <script src="/assets/js/boot-theme.js"></script>
+</head>
+<body>
+  <div class="calc-page" id="calc-page">
+    <header class="calc-page-header">
+      <div class="calc-page-header__inner">
+        <img src="/icons/icon-64.png" alt="" class="calc-page-header__logo" />
+        <h1 class="calc-page-header__title">Ixmiqora</h1>
+        <span class="online-badge online-badge--online" id="online-badge" aria-label="Online">
+          <i class="bi bi-wifi" aria-hidden="true"></i><span id="online-badge-text">Online</span>
+        </span>
+        <div id="theme-picker-root"></div>
+        <button type="button" class="btn btn--outline btn--sm" id="btn-open-history" aria-label="Open history" data-tip="Calculation history" data-tip-kbd="Alt+H">
+          <i class="bi bi-clock-history" aria-hidden="true"></i><span class="hide-on-xs">History</span>
+        </button>
+        <button type="button" class="btn btn--outline btn--sm" id="btn-open-settings" aria-label="Open settings" data-tip="Settings" data-tip-kbd="Alt+S">
+          <i class="bi bi-gear" aria-hidden="true"></i><span class="hide-on-xs">Settings</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="calc-page-main" id="calc-page-main">
+      <!-- calculator card renders here -->
+      <div id="calculator-root" role="application"></div>
+    </main>
+
+    <footer class="calc-page-footer">
+      <div class="calc-page-footer__inner">
+        Ixmiqora · Precision Calculation Studio · jQuery + SASS + sql.js · Pure-TS math engine · <span id="footer-year">2026</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- overlays -->
+  <div id="history-root"></div>
+  <div id="settings-root"></div>
+  <div id="consent-root"></div>
+  <div class="toast-host" id="toast-host" aria-live="polite" aria-atomic="false"></div>
+  <div class="sr-only" id="live-region" aria-live="polite" aria-atomic="true"></div>
+  <div class="tooltip-el" id="tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Offline vendor layer (no module bundling — classic script globals) -->
+  <script src="/vendor/sql.js/sql-wasm.js" defer></script>
+  <script src="/vendor/jquery/jquery.min.js" defer></script>
+  <script src="/vendor/anime-js/anime.min.js" defer></script>
+
+  <!-- App bundle (engine + core + UI, compiled from TypeScript by esbuild) -->
+  <script src="/assets/js/app.js" defer></script>
+</body>
+</html>

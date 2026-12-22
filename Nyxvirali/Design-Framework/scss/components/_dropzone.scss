@@ -1,0 +1,73 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  .nyxdf-dropzone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: 2rem;
+    min-height: 8rem;
+    text-align: center;
+    border: 0.125rem dashed var(--nyxdf-border-strong);
+    border-radius: var(--nyxdf-radius-md);
+    background: var(--nyxdf-surface-sunken);
+    cursor: pointer;
+    @include transition(border-color, background-color);
+    @include focus-ring();
+
+    @include hover { border-color: var(--nyxdf-primary); background: var(--nyxdf-field); }
+
+    &.drag {
+      border-color: var(--nyxdf-primary);
+      background: color-mix(in srgb, var(--nyxdf-primary) 5%, var(--nyxdf-surface-raised));
+    }
+    &.has-file { border-style: solid; border-color: var(--nyxdf-success); }
+    &.error { border-color: var(--nyxdf-danger); background: color-mix(in srgb, var(--nyxdf-danger) 5%, var(--nyxdf-surface-raised)); }
+
+    .nyxdf-dz-icon { font-size: 2rem; color: var(--nyxdf-text-subtle); }
+    .nyxdf-dz-name { font-weight: 600; font-size: var(--nyxdf-fs-sm); color: var(--nyxdf-text); }
+    .nyxdf-dz-info { font-size: var(--nyxdf-fs-xs); color: var(--nyxdf-text-subtle); font-family: var(--nyxdf-font-mono); }
+    // v3.0.8: the upload bar only renders once a file is in flight — an
+    // always-on empty track read as a stray grey box in the resting state.
+    .nyxdf-dz-bar {
+      display: none;
+      width: 100%; max-width: 12rem; height: .25rem;
+      background: var(--nyxdf-fill); border-radius: var(--nyxdf-radius-pill); overflow: hidden;
+      i { display: block; height: 100%; width: 0; background: var(--nyxdf-primary); @include transition(width); }
+    }
+    &.has-file .nyxdf-dz-bar { display: block; }
+    // v3.0.8: the thumbnail only renders once a real image exists. An
+    // <img> without a src used to paint a 3rem empty box in the middle of
+    // the dropzone. Browsers without :has() fall back to hiding the
+    // src-less image only.
+    .nyxdf-dz-thumb {
+      display: none;
+      &:has(img[src]:not([src=""])) { display: block; }
+      img { width: 3rem; height: 3rem; object-fit: cover; border-radius: var(--nyxdf-radius-sm); }
+    }
+    @supports not selector(:has(*)) {
+      .nyxdf-dz-thumb { display: block; }
+      .nyxdf-dz-thumb img:not([src]) { display: none; }
+    }
+    .nyxdf-dz-remove {
+      position: absolute; inset-block-start: .5rem; inset-inline-end: .5rem;
+      z-index: 2;
+      width: 1.75rem; height: 1.75rem;
+      display: none; align-items: center; justify-content: center;
+      border: 0.0625rem solid var(--nyxdf-border);
+      border-radius: var(--nyxdf-radius-xs);
+      background: var(--nyxdf-surface-overlay);
+      color: var(--nyxdf-text-muted);
+      @include hover { color: var(--nyxdf-text); background: var(--nyxdf-surface-raised); }
+      @include focus-ring($width: 0.0625rem);
+    }
+    &.has-file .nyxdf-dz-remove { display: inline-flex; }
+    input[type="file"] { position: absolute; inset: 0; opacity: 0%; cursor: pointer; }
+    // v3.0.8: the opacity-0 file input is the keyboard focus target —
+    // surface its focus on the dropzone itself.
+    &:focus-within { outline: 0.0938rem solid var(--nyxdf-text); outline-offset: 0.125rem; }
+  }
+}

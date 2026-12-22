@@ -1,0 +1,51 @@
+@use "sass:math";
+@use "sass:map";
+@use "../abstracts" as *;
+
+@layer nyxdf.layout {
+  .row {
+    display: grid;
+    grid-template-columns: repeat(var(--nyxdf-grid-cols, #{$grid-columns}), minmax(0, 1fr));
+    gap: var(--nyxdf-gutter);
+
+    --nyxdf-gutter: #{$gutter};
+  }
+
+  .row--tight  { --nyxdf-gutter: #{$gutter-sm}; }
+  .row--loose  { --nyxdf-gutter: #{map.get($spacers, 6)}; }
+  .row--flush  { --nyxdf-gutter: 0; }
+
+  // Auto-fit variant: columns size themselves, no fixed count.
+  .row--auto {
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  }
+
+  // Base span classes
+  @for $i from 1 through $grid-columns {
+    .col-#{$i} { grid-column: span #{$i} / span #{$i}; }
+  }
+  .col-auto { grid-column: auto; }
+  .col-full { grid-column: 1 / -1; }
+
+  // Offset
+  @for $i from 1 through $grid-columns - 1 {
+    .offset-#{$i} { grid-column-start: #{$i + 1}; }
+  }
+
+  // Responsive spans
+  @each $bp, $width in $breakpoints {
+    @if $width != 0 {
+      @media (min-width: $width) {
+        @for $i from 1 through $grid-columns {
+          .col-#{$bp}-#{$i} { grid-column: span #{$i} / span #{$i}; }
+        }
+        .col-#{$bp}-full { grid-column: 1 / -1; }
+
+        .row--#{$bp}-2 { --nyxdf-grid-cols: 2; }
+        .row--#{$bp}-3 { --nyxdf-grid-cols: 3; }
+        .row--#{$bp}-4 { --nyxdf-grid-cols: 4; }
+        .row--#{$bp}-6 { --nyxdf-grid-cols: 6; }
+      }
+    }
+  }
+}

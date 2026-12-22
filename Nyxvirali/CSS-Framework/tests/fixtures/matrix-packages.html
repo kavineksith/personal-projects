@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nyxvirali CSS — extension packages fixture</title>
+<link rel="stylesheet" href="../../dist/nyxvirali.css">
+<link rel="stylesheet" href="./.matrix/packages.css">
+</head>
+<body>
+<main class="xvrl-container" style="padding-block:1rem">
+  <section id="prose-section" class="xvrl-prose">
+    <h1 id="prose-h1">Prose heading</h1>
+    <p>A paragraph with a <a id="prose-link" href="#">linked reference</a> and some <code id="prose-code">inline code</code>.</p>
+  </section>
+  <form class="xvrl-form-reset" style="max-width:24rem; margin-block-start:2rem">
+    <label class="xvrl-label" id="pr-label" for="pr-in">Name</label>
+    <input class="xvrl-input" id="pr-in" placeholder="Your name">
+  </form>
+  <div id="cq-box" class="xvrl-container-sm" style="margin-block-start:2rem; resize: horizontal; overflow: auto; border:1px dashed #ccc; padding:1rem; width: 700px">
+    <p id="cq-hide" class="@sm:xvrl-d-none">Visible only when the container is narrow (below the sm container breakpoint).</p>
+    <div id="cq-flex" class="@container:xvrl-flex">Becomes flex when the container is at least 30rem wide.</div>
+  </div>
+</main>
+</body>
+</html>

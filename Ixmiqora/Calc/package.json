@@ -1,0 +1,46 @@
+{
+  "name": "ixmiqora-calc",
+  "version": "2.3.6",
+  "private": true,
+  "description": "Ixmiqora Calc v2 — fully static, offline-vendored stack: custom SASS, jQuery, Bootstrap Icons, sql.js, animate.css, anime.js. PWA-ready.",
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:css && npm run build:js",
+    "build:css": "sass src/sass/main.scss assets/css/main.css --no-source-map --style=compressed",
+    "build:js": "node tools/build.mjs",
+    "watch": "node tools/watch.mjs",
+    "typecheck": "tsc --noEmit",
+    "check:mirrors": "node tools/check-mirrors.mjs",
+    "test": "npm run check:mirrors && vitest run",
+    "test:watch": "vitest",
+    "serve": "node tools/serve.mjs",
+    "start": "npm run build && npm run serve",
+    "qa": "npm run typecheck && npm run test && npm run build",
+    "dev": "vite",
+    "build:vite": "vite build",
+    "preview": "vite preview --port 3000"
+  },
+  "devDependencies": {
+    "@types/jquery": "^3.5.32",
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "sass": "^1.83.0",
+    "typescript": "^5.7.0",
+    "vitest": "^5.1.2",
+    "vite": "^8.4.3"
+  },
+  "engines": {
+    "node": "^20.0.0 || ^22.0.0 || ^24.0.0 || >=26.0.0"
+  },
+  "author": "Kavin Eksith",
+  "license": "MIT",
+  "homepage": "https://github.com/kavineksith/personal-projects/tree/main/Ixmiqora/Calc",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kavineksith/personal-projects.git",
+    "directory": "Ixmiqora/Calc"
+  },
+  "bugs": {
+    "url": "https://github.com/kavineksith/personal-projects/issues"
+  }
+}

@@ -1,0 +1,59 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$xvrl-prefix}floating {
+    position: relative;
+  }
+  .#{$xvrl-prefix}floating
+    > :is(
+      .#{$xvrl-prefix}input,
+      .#{$xvrl-prefix}select,
+      .#{$xvrl-prefix}textarea
+    ) {
+    min-height: 3.25rem;
+    padding-block: 1.25rem 0.5rem;
+  }
+  .#{$xvrl-prefix}floating > .#{$xvrl-prefix}label {
+    position: absolute;
+    inset-block-start: 0.95rem;
+    inset-inline-start: 0.75rem;
+    z-index: 1;
+    padding-inline: 0.125rem;
+    color: var(--xvrl-text-subtle);
+    background: var(--xvrl-surface);
+    font-size: var(--xvrl-fs-sm);
+    line-height: 1.25;
+    pointer-events: none;
+    transform-origin: top left;
+    transition:
+      transform var(--xvrl-duration) var(--xvrl-ease),
+      color var(--xvrl-duration) var(--xvrl-ease),
+      font-size var(--xvrl-duration) var(--xvrl-ease);
+  }
+  .#{$xvrl-prefix}floating
+    > :is(.#{$xvrl-prefix}input, .#{$xvrl-prefix}textarea):focus
+    + .#{$xvrl-prefix}label,
+  .#{$xvrl-prefix}floating
+    > :is(.#{$xvrl-prefix}input, .#{$xvrl-prefix}textarea):not(
+      :placeholder-shown
+    )
+    + .#{$xvrl-prefix}label,
+  .#{$xvrl-prefix}floating
+    > .#{$xvrl-prefix}select:focus
+    + .#{$xvrl-prefix}label {
+    transform: translateY(-0.65rem);
+    font-size: var(--xvrl-fs-xs);
+    color: var(--xvrl-primary);
+  }
+  .#{$xvrl-prefix}floating
+    > .#{$xvrl-prefix}select:valid
+    + .#{$xvrl-prefix}label {
+    transform: translateY(-0.65rem);
+    font-size: var(--xvrl-fs-xs);
+  }
+  @include xvrl-motion-reduce {
+    .#{$xvrl-prefix}floating > .#{$xvrl-prefix}label {
+      transition: none;
+    }
+  }
+}

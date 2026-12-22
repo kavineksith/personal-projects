@@ -1,0 +1,49 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  [data-tooltip] {
+    position: relative;
+  }
+  [data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    inset-block-end: calc(100% + 0.5rem);
+    left: 50%;
+    z-index: var(--xvrl-z-tooltip);
+    width: max-content;
+    max-width: min(16rem, 80vw);
+    padding: 0.375rem 0.625rem;
+    color: var(--xvrl-text-inverted);
+    background: var(--xvrl-text);
+    border-radius: var(--xvrl-radius-sm);
+    font-size: var(--xvrl-fs-xs);
+    line-height: 1.4;
+    text-align: center;
+    pointer-events: none;
+    // `left` + `translate` are physical on purpose: centering a tooltip must
+    // not flip in RTL, so the pair stays direction-agnostic.
+    // The transition must list `translate` (not `transform`): the motion below
+    // animates the `translate` property, and `transition-property` does not
+    // cascade between the two.
+    opacity: 0;
+    visibility: hidden;
+    translate: -50% 0.25rem;
+    @include xvrl-transition(opacity, translate, visibility);
+  }
+  [data-tooltip]:hover::after,
+  [data-tooltip]:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    translate: -50% 0;
+  }
+  @media (hover: none), (forced-colors: active) {
+    [data-tooltip]::after {
+      display: none;
+    }
+  }
+  @include xvrl-motion-reduce {
+    [data-tooltip]::after {
+      transition-duration: 0ms;
+    }
+  }
+}

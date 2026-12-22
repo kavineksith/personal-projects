@@ -1,0 +1,70 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  .nyxdf-modal {
+    width: min(32rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    padding: 0;
+    border: 0.0625rem solid var(--nyxdf-border);
+    border-radius: var(--nyxdf-radius-lg);
+    background: var(--nyxdf-surface-overlay);
+    color: var(--nyxdf-text);
+    box-shadow: var(--nyxdf-shadow-xl);
+    overflow: auto;
+    margin: auto;
+
+    &::backdrop {
+      background: rgb(17 17 17 / .55);
+      backdrop-filter: blur(0.125rem);
+    }
+
+    &[open] { animation: nyxdf-modal-in var(--nyxdf-duration) var(--nyxdf-ease); }
+    @include motion-reduce { &[open] { animation: none; } }
+
+    &--sm { width: min(24rem, calc(100vw - 2rem)); }
+    &--lg { width: min(48rem, calc(100vw - 2rem)); }
+    &--full {
+      width: 100vw; max-width: 100vw;
+      height: 100vh; max-height: 100vh;
+      height: 100dvh; max-height: 100dvh;
+      border-radius: 0; margin: 0;
+    }
+
+    .nyxdf-modal-dialog { padding: 0; margin: 0; }
+    .nyxdf-modal-header {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1.25rem 1.5rem 1rem;
+      border-block-end: 0.0625rem solid var(--nyxdf-border);
+      background: var(--nyxdf-surface-sunken);
+      border-radius: var(--nyxdf-radius-lg) var(--nyxdf-radius-lg) 0 0;
+    }
+    .nyxdf-modal-title { font-size: var(--nyxdf-fs-lg); font-weight: 600; flex: 1; margin: 0; }
+    .nyxdf-modal-body { padding: 1rem 1.5rem 1.25rem; }
+    .nyxdf-modal-footer {
+      display: flex; justify-content: flex-end; gap: .5rem;
+      padding: 1rem 1.5rem 1.25rem;
+      border-block-start: 0.0625rem solid var(--nyxdf-border);
+      background: var(--nyxdf-surface-sunken);
+      border-radius: 0 0 var(--nyxdf-radius-lg) var(--nyxdf-radius-lg);
+    }
+    .nyxdf-modal-close {
+      margin-inline-start: auto;
+      width: 2rem; height: 2rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: var(--nyxdf-radius-xs);
+      color: var(--nyxdf-text-muted);
+      @include focus-ring();
+      @include hover { background: var(--nyxdf-surface-sunken); color: var(--nyxdf-text); }
+    }
+  }
+
+  // Lock scroll while modal open
+  html:has(dialog[open]) { overflow: hidden; }
+}
+
+@keyframes nyxdf-modal-in {
+  from { opacity: 0%; translate: 0 1rem; scale: .98; }
+  to   { opacity: 100%; translate: 0 0;    scale: 1;   }
+}

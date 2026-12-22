@@ -1,0 +1,72 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$xvrl-prefix}input:user-invalid,
+  .#{$xvrl-prefix}select:user-invalid,
+  .#{$xvrl-prefix}textarea:user-invalid,
+  .#{$xvrl-prefix}input.is-invalid,
+  .#{$xvrl-prefix}select.is-invalid,
+  .#{$xvrl-prefix}textarea.is-invalid {
+    border-color: var(--xvrl-danger);
+  }
+  .#{$xvrl-prefix}input:user-valid,
+  .#{$xvrl-prefix}select:user-valid,
+  .#{$xvrl-prefix}textarea:user-valid,
+  .#{$xvrl-prefix}input.is-valid,
+  .#{$xvrl-prefix}select.is-valid,
+  .#{$xvrl-prefix}textarea.is-valid {
+    border-color: var(--xvrl-success);
+  }
+  .#{$xvrl-prefix}was-validated
+    :is(
+      .#{$xvrl-prefix}input,
+      .#{$xvrl-prefix}select,
+      .#{$xvrl-prefix}textarea
+    ):invalid {
+    border-color: var(--xvrl-danger);
+  }
+  .#{$xvrl-prefix}was-validated
+    :is(
+      .#{$xvrl-prefix}input,
+      .#{$xvrl-prefix}select,
+      .#{$xvrl-prefix}textarea
+    ):valid {
+    border-color: var(--xvrl-success);
+  }
+  .#{$xvrl-prefix}invalid-feedback,
+  .#{$xvrl-prefix}valid-feedback {
+    display: none;
+    margin-block-start: 0.25rem;
+    font-size: var(--xvrl-fs-xs);
+  }
+  .#{$xvrl-prefix}invalid-feedback {
+    color: var(--xvrl-danger);
+  }
+  .#{$xvrl-prefix}valid-feedback {
+    color: var(--xvrl-success);
+  }
+  .#{$xvrl-prefix}is-invalid ~ .#{$xvrl-prefix}invalid-feedback {
+    display: block;
+  }
+  .#{$xvrl-prefix}is-valid ~ .#{$xvrl-prefix}valid-feedback {
+    display: block;
+  }
+  .#{$xvrl-prefix}was-validated
+    :is(
+      .#{$xvrl-prefix}input,
+      .#{$xvrl-prefix}select,
+      .#{$xvrl-prefix}textarea
+    ):invalid
+    ~ .#{$xvrl-prefix}invalid-feedback {
+    display: block;
+  }
+  .#{$xvrl-prefix}was-validated
+    :is(
+      .#{$xvrl-prefix}input,
+      .#{$xvrl-prefix}select,
+      .#{$xvrl-prefix}textarea
+    ):valid
+    ~ .#{$xvrl-prefix}valid-feedback {
+    display: block;
+  }
+}

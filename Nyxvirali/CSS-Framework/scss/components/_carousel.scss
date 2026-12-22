@@ -1,0 +1,124 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  // Side gutters reserve room for the controls so they never overlap slide
+  // content; the track shrinks instead and full-bleed slides still work.
+  .#{$xvrl-prefix}carousel {
+    position: relative;
+    min-width: 0;
+    padding-inline: 3rem;
+  }
+  // Flex (not grid) sizing: each slide is `flex: 0 0 100%` floored at its
+  // min-content. A grid track list can't express "max(100%, min-content)"
+  // (minmax() only grows tracks into POSITIVE free space, so three slides
+  // would all collapse to min-content). Flex sizes each item independently:
+  // normal zoom → exactly 100% of the track (unchanged), 200% text zoom →
+  // the item grows to its longest word and the track scrolls, so content is
+  // never clipped (WCAG 1.4.4).
+  .#{$xvrl-prefix}carousel__track {
+    display: flex;
+    gap: var(--xvrl-carousel-gap, 1rem);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+  }
+  .#{$xvrl-prefix}carousel__slide {
+    flex: 0 0 100%;
+    min-width: min-content;
+    scroll-snap-align: start;
+  }
+  .#{$xvrl-prefix}carousel__control {
+    position: absolute;
+    inset-block-start: 50%;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    color: var(--xvrl-text);
+    background: var(--xvrl-surface-raised);
+    border: 0.0625rem solid var(--xvrl-border);
+    border-radius: 50%;
+    box-shadow: var(--xvrl-shadow-md);
+    transform: translateY(-50%);
+  }
+  .#{$xvrl-prefix}carousel__control--prev {
+    inset-inline-start: 0;
+  }
+  .#{$xvrl-prefix}carousel__control--next {
+    inset-inline-end: 0;
+  }
+  .#{$xvrl-prefix}carousel__dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+    padding-block-start: 0.75rem;
+  }
+  // The button is an invisible hit area (32px, 44px on touch); the visible
+  // dot is drawn by ::before. This keeps the marker compact while the tap
+  // target satisfies WCAG 2.5.8 / touch-target guidance.
+  .#{$xvrl-prefix}carousel__dot {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    min-width: 2rem;
+    min-height: 2rem;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    &::before {
+      content: "";
+      width: 0.5rem;
+      height: 0.5rem;
+      background: var(--xvrl-border-strong);
+      border-radius: 50%;
+      @include xvrl-transition(width, background-color);
+    }
+    &[aria-current="true"]::before {
+      width: 1.5rem;
+      border-radius: var(--xvrl-radius-full);
+      background: var(--xvrl-primary);
+    }
+    @media (pointer: coarse) {
+      width: 2.75rem;
+      height: 2.75rem;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+  }
+  @include xvrl-motion-reduce {
+    .#{$xvrl-prefix}carousel__dot::before {
+      transition: none;
+    }
+  }
+  @include xvrl-media-down(sm) {
+    // 2.75rem gutter matches the coarse-pointer control size so a 44px
+    // touch control never overlaps slide content on phones.
+    .#{$xvrl-prefix}carousel {
+      padding-inline: 2.75rem;
+    }
+    .#{$xvrl-prefix}carousel__control {
+      width: 2rem;
+      height: 2rem;
+    }
+  }
+  // Size-pinned controls must re-assert the touch target on phones (see the
+  // button partial for the cascade rationale).
+  @media (pointer: coarse) {
+    .#{$xvrl-prefix}carousel__control {
+      width: #{$xvrl-touch-target};
+      height: #{$xvrl-touch-target};
+    }
+  }
+  @include xvrl-motion-reduce {
+    .#{$xvrl-prefix}carousel__track {
+      scroll-behavior: auto;
+    }
+  }
+}

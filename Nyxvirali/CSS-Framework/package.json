@@ -1,0 +1,101 @@
+{
+  "name": "nyxvirali-css-framework",
+  "version": "1.0.8",
+  "description": "Nyxvirali CSS — a modular Sass-first framework with responsive components, configurable design tokens and a content-scanned utility system.",
+  "license": "MIT",
+  "type": "module",
+  "sass": "scss/nyxvirali.scss",
+  "style": "dist/nyxvirali.css",
+  "module": "js/nyxvirali.js",
+  "exports": {
+    ".": {
+      "sass": "./scss/nyxvirali.scss",
+      "style": "./dist/nyxvirali.css",
+      "import": "./js/nyxvirali.js"
+    },
+    "./scss": {
+      "sass": "./scss/nyxvirali.scss"
+    },
+    "./scss/*": {
+      "sass": "./scss/*"
+    },
+    "./css": "./dist/nyxvirali.css",
+    "./jit": "./dist/nyxvirali.jit.css",
+    "./js": "./js/nyxvirali.js",
+    "./position": "./js/position.js",
+    "./plugins/typography": {
+      "sass": "./packages/typography/scss/_index.scss"
+    },
+    "./plugins/forms": {
+      "sass": "./packages/forms/scss/_index.scss"
+    },
+    "./plugins/container-queries": {
+      "sass": "./packages/container-queries/scss/_index.scss"
+    },
+    "./package.json": "./package.json",
+    "./scss/abstracts": {
+      "sass": "./scss/abstracts/_index.scss"
+    },
+    "./scss/utilities/api": {
+      "sass": "./scss/utilities/_api.scss"
+    }
+  },
+  "files": [
+    "scss",
+    "js",
+    "dist",
+    "packages",
+    "scripts",
+    "nyxvirali.config.mjs",
+    "postcss.config.cjs",
+    "purgecss.config.cjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css",
+    "./js/nyxvirali.js"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:rtl": "node scripts/build-rtl.mjs",
+    "jit:scan": "node scripts/jit-scan.mjs",
+    "build:jit": "npm run jit:scan && node scripts/build-jit.mjs",
+    "build:purged": "npm run build && node scripts/purge-css.mjs",
+    "watch": "sass --watch scss/nyxvirali.scss:dist/nyxvirali.css",
+    "test": "node --test tests/smoke.test.mjs",
+    "test:matrix": "node scripts/matrix-check.mjs",
+    "test:engines": "node scripts/cross-engine-check.mjs",
+    "test:contrast": "node scripts/contrast-audit.mjs",
+    "check": "node --check js/nyxvirali.js && node --check js/position.js && node --check js/_instances.js && node --check js/nyxvirali.bundle.js && node --check scripts/build.mjs && node --check scripts/build-jit.mjs && node --check scripts/build-rtl.mjs && node --check scripts/jit-scan.mjs && node --check scripts/lib/sink-write.mjs && node --check scripts/purge-css.mjs && node --check scripts/lib/suite-server.mjs && node --check scripts/visual-check.mjs && node --check scripts/functional-check.mjs && node --check scripts/extended-check.mjs && node --check scripts/audit-css.mjs && node --check scripts/contrast-audit.mjs && node --check scripts/matrix-check.mjs && node --check scripts/cross-engine-check.mjs"
+  },
+  "peerDependencies": {
+    "sass": ">=1.79.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "cssnano": "^10.1.1",
+    "playwright": "^1.65.2",
+    "postcss": "^8.4.49",
+    "purgecss": "^9.1.0",
+    "sass": "^1.83.0"
+  },
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0"
+  },
+  "browserslist": [
+    "> 0.5%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kavineksith/personal-projects.git",
+    "directory": "Nyxvirali/CSS-Framework"
+  },
+  "homepage": "https://github.com/kavineksith/personal-projects/tree/main/Nyxvirali/CSS-Framework",
+  "bugs": {
+    "url": "https://github.com/kavineksith/personal-projects/issues"
+  }
+}

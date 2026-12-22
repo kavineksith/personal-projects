@@ -1,0 +1,408 @@
+// src/sass/_settings.scss
+// Settings dialog anatomy: sidebar categories, content area, rows and fields
+// (the v1.1.0 spacing overhaul: p-5/sm:p-6 + space-y-6).
+
+.settings-dialog__body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+
+  @media (min-width: 48rem) {
+    flex-direction: row;
+  }
+}
+
+.settings-nav {
+  flex-shrink: 0;
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--border);
+
+  @media (min-width: 48rem) {
+    width: 13rem; // md:w-52
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-bottom: none;
+    border-right: 1px solid var(--border);
+  }
+
+  &__item {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    border-radius: var(--radius-md);
+    transition: background-color var(--speed-fast) ease-out,
+      color var(--speed-fast) ease-out;
+
+    @media (min-width: 48rem) {
+      width: 100%;
+      text-align: left;
+      white-space: normal;
+      margin-block: 0.125rem;
+    }
+
+    &:hover:not(.is-active) {
+      background: var(--hover);
+      color: var(--hover-foreground);
+    }
+
+    &.is-active {
+      background: var(--accent);
+      color: var(--accent-foreground);
+      font-weight: 500;
+    }
+  }
+}
+
+.settings-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+
+  &__inner {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    @media (min-width: 40rem) {
+      padding: 1.5rem;
+    }
+  }
+}
+
+// -- layout primitives (port of settings/categories/shared.tsx) -------------
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.5rem;
+
+  &__text {
+    flex: 1;
+    min-width: 0;
+
+    &__label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.5rem;
+    }
+
+    &__hint {
+      font-size: 0.75rem;
+      line-height: 1.25rem;
+      opacity: 0.7;
+    }
+  }
+
+  &__control {
+    flex-shrink: 0;
+    align-self: center;
+  }
+}
+
+.setting-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-block: 0.25rem;
+
+  &__label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5rem;
+  }
+
+  &__hint {
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    opacity: 0.7;
+  }
+}
+
+.section-title {
+  padding-top: 0.25rem;
+  padding-bottom: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  &__heading {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5rem;
+  }
+
+  &__desc {
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    opacity: 0.7;
+  }
+}
+
+.info-list {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 1rem;
+  font-size: 0.75rem;
+  line-height: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  code {
+    background: transparent;
+    padding: 0;
+  }
+}
+
+.setting-separator {
+  border-top: 1px solid var(--border);
+}
+
+// unsaved-changes chip in the settings header
+.unsaved-chip {
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: #fef3c7;
+  color: #92400e;
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--radius-sm);
+}
+
+// the consent card inside Privacy & Security
+.consent-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+// About inventory rows
+.thirdparty-entry {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0.5rem 0.75rem;
+
+  &__name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+  }
+
+  &__note {
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    opacity: 0.7;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    padding-top: 0.125rem;
+  }
+
+  &__license {
+    background: var(--muted);
+    padding: 0.125rem 0.375rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.625rem;
+    font-family: var(--font-mono);
+  }
+}
+
+.legal-doc-list {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.625rem 1rem;
+
+    & + a {
+      border-top: 1px solid var(--border);
+    }
+
+    &:hover {
+      background: var(--hover);
+    }
+  }
+
+  &__label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+  }
+
+  &__desc {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    opacity: 0.7;
+  }
+
+  &__open {
+    font-size: 0.75rem;
+    opacity: 0.6;
+    flex-shrink: 0;
+  }
+}
+
+// theme editor color grid
+.theme-color-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+
+  @media (min-width: 40rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &__cell {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  &__swatch {
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    padding: 0;
+    background: none;
+
+    &::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    &::-webkit-color-swatch {
+      border: none;
+      border-radius: calc(var(--radius-sm) - 1px);
+    }
+  }
+}
+
+// background images grid
+.bg-images-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+
+  &__cell {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &__thumb {
+    height: 5rem;
+    width: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+  }
+
+  &__name {
+    font-size: 0.75rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__meta {
+    font-size: 0.625rem;
+    opacity: 0.6;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 0.25rem;
+  }
+}
+
+// recovery snapshot preview
+.recovery-box {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  font-size: 0.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  code {
+    background: var(--muted);
+    padding: 0 0.25rem;
+    border-radius: var(--radius-sm);
+  }
+}
+
+// MIT license pre block (About)
+.license-pre {
+  font-size: 0.6875rem;
+  line-height: 1.25rem;
+  white-space: pre-wrap;
+  font-family: var(--font-mono);
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--muted) 40%, transparent);
+  border-radius: var(--radius-lg);
+  padding: 0.75rem;
+  max-height: 16rem;
+  overflow-y: auto;
+}
+
+// keyboard shortcuts table
+.shortcuts-table {
+  width: 100%;
+  font-size: 0.875rem;
+  border-collapse: collapse;
+
+  td {
+    padding: 0.375rem 0;
+  }
+
+  td:first-child {
+    padding-right: 1rem;
+    width: 45%;
+  }
+
+  tr {
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+.kbd {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-sm);
+  padding: 0.0625rem 0.375rem;
+  white-space: nowrap;
+}

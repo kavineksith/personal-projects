@@ -1,0 +1,147 @@
+// src/sass/_dialog.scss
+// Modal dialogs (Settings) and the side sheet (History) — the accessible,
+// focus-trapping replacements for Radix Dialog + Sheet, with animate.css
+// entrance/exit transitions (gated by reduced-motion in _a11y.scss).
+
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: rgb(0 0 0 / 0.5);
+  animation: dialog-fade 150ms ease-out;
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  pointer-events: none;
+
+  &__panel {
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: calc(100vw - 1.5rem);
+    max-height: 85vh;
+    max-height: 85dvh;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    background: var(--background);
+    color: var(--foreground);
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+
+    @media (min-width: 40rem) {
+      max-width: 48rem; // sm:max-w-3xl
+    }
+    @media (min-width: 48rem) {
+      max-width: 56rem; // md:max-w-4xl
+    }
+    @media (min-width: 64rem) {
+      max-width: 64rem; // lg:max-w-5xl
+    }
+    @media (min-width: 80rem) {
+      max-width: 72rem; // xl:max-w-6xl
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border-top: 1px solid var(--border);
+    padding: 0.875rem 1.25rem;
+  }
+
+  &__footer-actions {
+    display: flex;
+    gap: 0.75rem;
+  }
+}
+
+@keyframes dialog-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// animate.css entry classes are applied by dialog.ts; align their base with
+// our motion tokens so exits match entrances when reduced-motion is on.
+.animate__animated {
+  --animate-duration: 180ms;
+}
+
+// ---------------------------------------------------------------------------
+// Side sheet (History panel)
+// ---------------------------------------------------------------------------
+
+.sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: rgb(0 0 0 / 0.5);
+}
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+
+  &__panel {
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    background: var(--background);
+    color: var(--foreground);
+    box-shadow: var(--shadow-xl);
+
+    @media (min-width: 40rem) {
+      width: 28rem; // sm:max-w-md
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+
+    &__title {
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+  }
+}

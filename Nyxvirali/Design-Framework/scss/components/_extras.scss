@@ -1,0 +1,68 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  // ── Color mode picker ──────────────────────────────────────────────────
+  .color-mode {
+    display: inline-flex;
+    padding: .125rem;
+    background: var(--nyxdf-surface-sunken);
+    border: 0.0625rem solid var(--nyxdf-border);
+    border-radius: var(--nyxdf-radius-pill);
+
+    .color-mode-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 2rem; height: 2rem;
+      border-radius: 50%;
+      color: var(--nyxdf-text-muted);
+      @include transition(background-color, color, box-shadow);
+      @include focus-ring($width: 0.0625rem);
+      @include hover { color: var(--nyxdf-text); }
+      &[aria-pressed="true"] {
+        background: var(--nyxdf-surface-raised);
+        color: var(--nyxdf-text);
+        box-shadow: var(--nyxdf-shadow-xs);
+      }
+    }
+  }
+
+  // ── Divider ────────────────────────────────────────────────────────────
+  .nyxdf-divider {
+    display: flex; align-items: center; gap: 1rem;
+    color: var(--nyxdf-text-subtle); font-size: var(--nyxdf-fs-xs);
+    &::before, &::after {
+      content: ""; flex: 1; height: 0.0625rem; background: var(--nyxdf-border);
+    }
+    &.nyxdf-divider-start::before { display: none; }
+    &.nyxdf-divider-end::after { display: none; }
+  }
+
+  // ── Empty state ────────────────────────────────────────────────────────
+  .nyxdf-empty {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1rem; padding: 3rem 2rem; text-align: center;
+    .nyxdf-empty-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 3.5rem; height: 3.5rem;
+      border-radius: 50%;
+      background: var(--nyxdf-surface-sunken);
+      // v3.0.8: visible ring — the bare sunken disc vanished on the page.
+      border: 0.0625rem solid var(--nyxdf-border-strong);
+      color: var(--nyxdf-text-muted);
+      font-size: 1.5rem;
+    }
+    .nyxdf-empty-title { font-weight: 600; font-size: var(--nyxdf-fs-lg); }
+    .nyxdf-empty-body { color: var(--nyxdf-text-muted); font-size: var(--nyxdf-fs-sm); max-width: 32rem; }
+  }
+
+  // ── KBD ────────────────────────────────────────────────────────────────
+  .nyxdf-kbd {
+    display: inline-block;
+    padding: .125rem .375rem;
+    font-family: var(--nyxdf-font-mono);
+    font-size: var(--nyxdf-fs-xs);
+    background: var(--nyxdf-surface-sunken);
+    border: 0.0625rem solid var(--nyxdf-border);
+    border-radius: var(--nyxdf-radius-xs);
+    box-shadow: var(--nyxdf-shadow-inset);
+  }
+}

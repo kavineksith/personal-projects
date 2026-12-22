@@ -1,0 +1,67 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  .nyxdf-toast-stack {
+    position: fixed;
+    z-index: var(--nyxdf-z-toast);
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    width: min(24rem, calc(100vw - 2rem));
+    pointer-events: none;
+    inset-block-end: 1rem;
+    inset-inline-end: 1rem;
+
+    &--tl { inset-block: 1rem auto; inset-inline: 1rem auto; }
+    &--tr { inset-block: 1rem auto; inset-inline: auto 1rem; }
+    &--bl { inset-block: auto 1rem; inset-inline: 1rem auto; }
+    &--br { inset-block: auto 1rem; inset-inline: auto 1rem; }
+    &--tc { inset-block: 1rem auto; inset-inline-start: 50%; inset-inline-end: auto; translate: -50% 0; }
+    &--bc { inset-block: auto 1rem; inset-inline-start: 50%; inset-inline-end: auto; translate: -50% 0; }
+  }
+
+  .nyxdf-toast {
+    --_c: var(--nyxdf-info);
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    padding: .75rem 1rem;
+    pointer-events: auto;
+    background: var(--nyxdf-surface-overlay);
+    border: 0.0625rem solid var(--nyxdf-border);
+    border-inline-start: 0.1875rem solid var(--_c);
+    border-radius: var(--nyxdf-radius-md);
+    box-shadow: var(--nyxdf-shadow-lg);
+    font-size: var(--nyxdf-fs-sm);
+    animation: nyxdf-toast-in var(--nyxdf-duration) var(--nyxdf-ease);
+
+    .nyxdf-toast-title { font-weight: 600; margin-block-end: .125rem; color: var(--_tc, var(--nyxdf-info-text)); }
+    .nyxdf-toast-body  { flex: 1 1 auto; }
+    .nyxdf-toast-close {
+      flex: 0 0 auto;
+      width: 1.5rem; height: 1.5rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: var(--nyxdf-radius-xs);
+      color: var(--nyxdf-text-muted);
+      @include focus-ring($width: 0.0625rem);
+      @include hover { background: var(--nyxdf-surface-sunken); }
+    }
+
+    &.nyxdf-toast-success { --_c: var(--nyxdf-success); --_tc: var(--nyxdf-success-text); }
+    &.nyxdf-toast-good    { --_c: var(--nyxdf-success); --_tc: var(--nyxdf-success-text); }
+    &.nyxdf-toast-warning { --_c: var(--nyxdf-warning); --_tc: var(--nyxdf-warning-text); }
+    &.nyxdf-toast-warn    { --_c: var(--nyxdf-warning); --_tc: var(--nyxdf-warning-text); }
+    &.nyxdf-toast-danger  { --_c: var(--nyxdf-danger);  --_tc: var(--nyxdf-danger-text); }
+    &.nyxdf-toast-error   { --_c: var(--nyxdf-danger);  --_tc: var(--nyxdf-danger-text); }
+    &.nyxdf-toast-info    { --_c: var(--nyxdf-info);    --_tc: var(--nyxdf-info-text); }
+    &.nyxdf-toast-light   { --_c: var(--nyxdf-border-strong); --_tc: var(--nyxdf-text-muted); }
+
+    &[data-leaving] { animation: nyxdf-toast-out var(--nyxdf-duration) var(--nyxdf-ease) forwards; }
+  }
+
+  @include motion-reduce { .nyxdf-toast { animation: none; } }
+}
+
+@keyframes nyxdf-toast-in  { from { opacity: 0%; translate: 0 1rem; } to { opacity: 100%; translate: 0 0; } }
+@keyframes nyxdf-toast-out { to   { opacity: 0%; translate: 0 1rem; height: 0; padding: 0; margin: 0; } }

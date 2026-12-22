@@ -1,0 +1,8 @@
+// Nyxvirali UI Framework reusable, CSS-first component styles.
+// Interactive behavior (focus trapping, dismissal, keyboard roving, etc.) belongs to the optional JavaScript layer.
+@use 'actions';
+@use 'surfaces';
+@use 'navigation';
+@use 'feedback';
+@use 'overlays';
+@use 'data';

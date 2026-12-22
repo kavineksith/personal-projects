@@ -1,0 +1,132 @@
+// =============================================================================
+// Nyxvirali UI Framework — Customization Config  (edit me, then rebuild)
+// =============================================================================
+// Single source of truth for Nyxvirali's design tokens. Every value is !default:
+// change any value to override, then `sass src/scss/nyxui.scss dist/css/nyxui.css`.
+// `src/scss/config/_settings.scss` and `_themes.scss` both `@forward "custom";`,
+// so every variable defined below is re-exported as `settings.*` and
+// `theme-config.*` and consumed unchanged by `tokens/_index.scss` and the rest
+// of the framework. There is no second layer to keep in sync — edit here only.
+//
+// ── 60-30-10 COLOR RULE ──────────────────────────────────────────────────
+//   60% DOMINANT   — page background (the `bone` / `surface` theme roles)
+//   30% SECONDARY  — cards, panels, borders, body text surfaces (`panel`)
+//   10% ACCENT     — CTAs, links, focus rings, active states (`accent` / `focus`)
+// Nyxvirali maps these proportions onto each theme's palette. The default theme is
+// `visual-qr` (see `$default-theme` in `_settings.scss`). Maintain WCAG 2.2 AA
+// (≥4.5:1 body text, ≥3:1 UI components and focus indicators) when choosing
+// values — the shipped palettes are tuned to clear those thresholds.
+//
+// ── COLOR THEORY NOTES ───────────────────────────────────────────────────
+//   The accent lives in one hue family; the dominant/secondary pair are tints
+//   or shades of a near-neutral that harmonises with it. Useful schemes:
+//   monochromatic (one hue, varied lightness — safest), analogous (neighbouring
+//   hues, e.g. teal + blue-green — calm), complementary (opposite hues — high
+//   contrast, use the complement ONLY as the 10% accent). A *tint* is a hue +
+//   white (raises lightness); a *shade* is a hue + black (lowers lightness).
+//   For the 60/30 fields prefer tints of a near-neutral so a more saturated
+//   accent can carry the 10%. Re-check every ratio with a contrast tool.
+
+// ── COLOR — $themes (semantic palettes, literal hex) ──────────────────────
+// Edit the hex values directly to rebrand. In the `visual-qr` theme the 60-30-10
+// mapping is: `'bone'` / `'surface'` = 60% dominant page background; `'panel'`
+// = 30% secondary surfaces (cards, fields); `'ink'` = primary high-contrast
+// text; `'accent'` / `'focus'` = 10% accent CTAs, links and focus rings.
+// `dark` and `ocean` are alternative built-in themes. Add a fourth by appending
+// another map entry with the same set of colour roles.
+$themes: (
+  'visual-qr': (
+    // 60% dominant page background
+    'bone': #f2eee8, 'surface': #f6f5f9,
+    // 30% secondary surfaces
+    'panel': #f6f5f9, 'card': #eceaf1, 'field': #e1dee8, 'field-hover': #d9d5e1,
+    'fill': #cbc6d6, 'fill-hover': #c0bbcc, 'chip': #fbfafd, 'lilac': #e0ddeb,
+    'line': #dedbe5, 'border': #dedbe5, 'control-border': #7d7889,
+    // primary text
+    'ink': #111111, 'ink-hover': #2a2a2a, 'text': #111111, 'muted': #625e6a,
+    'text-muted': #625e6a, 'surface-raised': #ffffff,
+    // 10% accent — CTAs, links, focus rings
+    'accent': #7565a8, 'focus': #7565a8, 'on-accent': #ffffff,
+    // semantic status
+    'good': #1f7a45, 'warn': #7d5200, 'danger': #b82c38, 'on-danger': #ffffff
+  ),
+  'dark': (
+    'ink': #f5f2f8, 'bone': #17151c, 'muted': #b7b0c2, 'lilac': #383246,
+    'panel': #211e28, 'line': #3c3746, 'ink-hover': #ffffff, 'card': #292532,
+    'field': #302b39, 'field-hover': #3a3444, 'fill': #514960, 'fill-hover': #625875,
+    'chip': #292532, 'good': #65c987, 'warn': #edbd58, 'danger': #ff727d,
+    'surface': #211e28, 'surface-raised': #292532, 'text': #f5f2f8,
+    'text-muted': #b7b0c2, 'border': #3c3746, 'focus': #b8a7f0,
+    'on-accent': #17151c, 'accent': #b8a7f0, 'on-danger': #17151c,
+    'control-border': #8a8299
+  ),
+  'ocean': (
+    'ink': #102a43, 'bone': #f0f7fb, 'muted': #526b7d, 'lilac': #d7edf5,
+    'panel': #f5fafc, 'line': #d2e2eb, 'ink-hover': #1b4965, 'card': #e6f2f7,
+    'field': #deedf3, 'field-hover': #cfe4ed, 'fill': #b9d9e6, 'fill-hover': #a6cddd,
+    'chip': #fbfdfe, 'good': #1b7350, 'warn': #8a5a00, 'danger': #b3303e,
+    'surface': #f5fafc, 'surface-raised': #ffffff, 'text': #102a43,
+    'text-muted': #526b7d, 'border': #d2e2eb, 'focus': #147da0,
+    'on-accent': #ffffff, 'accent': #147da0, 'on-danger': #ffffff,
+    'control-border': #678394
+  )
+) !default;
+
+// ── TYPOGRAPHY ───────────────────────────────────────────────────────────
+// Fluid font-size scale: every step is clamp(min, preferred, max) where the
+// preferred middle value mixes rem and vw so text scales smoothly between the
+// min and max viewport widths (22.5rem–90rem) and never breaks when the user
+// changes their browser default font-size.
+$font-sizes: (
+  'xs':      clamp(0.75rem,   0.7308rem + 0.0962vw, 0.78125rem),
+  'sm':      clamp(0.875rem,  0.8462rem + 0.1442vw,  0.9375rem),
+  'base':    clamp(1rem,      0.9519rem + 0.2404vw,  1.125rem),
+  'lg':      clamp(1.125rem,  1.0673rem + 0.2885vw,  1.25rem),
+  'xl':      clamp(1.25rem,   1.1731rem + 0.3846vw,  1.375rem),
+  '2xl':     clamp(1.5rem,    1.3846rem + 0.5769vw,  1.75rem),
+  '3xl':     clamp(1.875rem,  1.7308rem + 0.7212vw,  2.25rem),
+  '4xl':     clamp(2.25rem,   1.9712rem + 1.4423vw,  2.75rem),
+  'display': clamp(2.5rem,    1.756rem  + 3.048vw,   4.5rem),
+) !default;
+// Font stacks. Replace the first list item to adopt your brand face; keep the
+// system fallbacks so the UI renders before the web font loads.
+$font-families: (
+  'sans': ('General Sans', ui-sans-serif, system-ui, sans-serif),
+  'mono': ('Departure Mono', ui-monospace, SFMono-Regular, monospace)
+) !default;
+// Named line-height rhythms. 'body': 1.5 is the WCAG-recommended minimum.
+$line-heights: ('tight': 1, 'heading': 1.2, 'body': 1.5, 'loose': 1.75) !default;
+// Letter-spacing. Display/title are tightened; body and mono stay at 0.
+$letter-spacings: ('display': -0.03em, 'title': -0.02em, 'body': 0, 'mono': 0) !default;
+
+// ── SPACING ──────────────────────────────────────────────────────────────
+// 21-step rem scale. The numeric suffix is the step in units of 0.25rem (4px at
+// the default 16px root), so '4' = 1rem, '8' = 2rem, '24' = 6rem. Half-steps
+// ('0-5', '1-5', '2-5', '3-5') give fine control for component padding. 'px'
+// is the hairline 0.0625rem (1px) spacer for 1-pixel borders; '0' is literal
+// zero. Because every value is rem, a user who raises their browser default
+// font-size gets the whole rhythm scaled proportionally.
+$spacing: ('0': 0, 'px': 0.0625rem, '0-5': 0.125rem, '1': 0.25rem, '1-5': 0.375rem, '2': 0.5rem, '2-5': 0.625rem, '3': 0.75rem, '3-5': 0.875rem, '4': 1rem, '5': 1.25rem, '6': 1.5rem, '7': 1.75rem, '8': 2rem, '9': 2.25rem, '10': 2.5rem, '12': 3rem, '14': 3.5rem, '16': 4rem, '20': 5rem, '24': 6rem) !default;
+// Container gutters.
+$gutters: ('default': 1.5rem, 'compact': 1rem) !default;
+
+// ── RADII ────────────────────────────────────────────────────────────────
+// Corner radii in rem. 'full' is large enough to round any pill/circle.
+$radii: ('none': 0, 'xs': 0.25rem, 'sm': 0.5rem, 'md': 1rem, 'lg': 1.5rem, 'full': 62.5rem) !default;
+
+// ── SHADOWS ──────────────────────────────────────────────────────────────
+// Elevation shadows in rem offsets so they scale with the root font-size.
+$shadows: ('sm': 0 0.0625rem 0.125rem rgb(17 17 17 / 0.06), 'md': 0 0.5rem 1.5rem rgb(17 17 17 / 0.08), 'lg': 0 1.125rem 3rem rgb(17 17 17 / 0.12)) !default;
+
+// ── MOTION ───────────────────────────────────────────────────────────────
+// Transition durations and easing curves.
+$durations: ('fast': 120ms, 'base': 220ms, 'slow': 360ms) !default;
+$easings: ('standard': cubic-bezier(0.22, 1, 0.36, 1), 'spring': cubic-bezier(0.34, 1.56, 0.64, 1)) !default;
+
+// ── LAYOUT ───────────────────────────────────────────────────────────────
+// Breakpoints emitted as em media queries (relative to the user-agent root
+// font-size, which Nyxvirali never overrides — see core/_base.scss). A user who
+// raises their browser default font-size therefore hits the mobile layout at
+// the same character-width as a default-root-size user. 'xs' is the base tier
+// (0em = always applies); sm..2xl follow the standard ladder.
+$breakpoints: ('xs': 0em, 'sm': 36em, 'md': 48em, 'lg': 64em, 'xl': 80em, '2xl': 90em) !default;

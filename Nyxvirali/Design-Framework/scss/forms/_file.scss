@@ -1,0 +1,27 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  .nyxdf-form-file {
+    display: block;
+    width: 100%;
+    font-size: var(--nyxdf-fs-sm);
+    color: var(--nyxdf-text-muted);
+    cursor: pointer;
+
+    &::file-selector-button {
+      padding: .5rem .75rem;
+      margin-inline-end: .75rem;
+      background: var(--nyxdf-surface-sunken);
+      color: var(--nyxdf-text);
+      border: 0.0625rem solid var(--nyxdf-border-strong);
+      border-radius: var(--nyxdf-radius-sm);
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      @include transition(background-color, border-color);
+      &:hover { background: var(--nyxdf-border); }
+    }
+    &:focus-visible { outline: 0.125rem solid var(--nyxdf-text); outline-offset: 0.125rem; }
+    &:disabled { opacity: 50%; cursor: not-allowed; }
+  }
+}

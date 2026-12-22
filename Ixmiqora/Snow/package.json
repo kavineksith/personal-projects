@@ -1,0 +1,65 @@
+{
+  "name": "ixmiqora-snow",
+  "version": "2.0.6",
+  "description": "A lightweight, zero-dependency canvas snow effect with custom symbols, emoji, images and shapes, any direction, and low CPU, RAM and GPU use.",
+  "keywords": [
+    "snow",
+    "ixmiqora-snow",
+    "christmas",
+    "canvas",
+    "canvas-animation",
+    "particles",
+    "animation",
+    "winter",
+    "seasonal",
+    "background",
+    "effects",
+    "website",
+    "zero-dependency",
+    "no-dependencies",
+    "esm",
+    "umd",
+    "typescript"
+  ],
+  "author": "Kavin Eksith",
+  "license": "MIT",
+  "homepage": "https://github.com/kavineksith/personal-projects/tree/main/Ixmiqora/Snow",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kavineksith/personal-projects.git",
+    "directory": "Ixmiqora/Snow"
+  },
+  "bugs": {
+    "url": "https://github.com/kavineksith/personal-projects/issues"
+  },
+  "main": "./ixmiqora-snow.js",
+  "module": "./ixmiqora-snow.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./ixmiqora-snow.mjs",
+      "require": "./ixmiqora-snow.js",
+      "default": "./ixmiqora-snow.js"
+    }
+  },
+  "files": [
+    "ixmiqora-snow.mjs",
+    "ixmiqora-snow.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE",
+    "API.md",
+    "MIGRATION.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test ixmiqora-snow.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
+  "private": true
+}

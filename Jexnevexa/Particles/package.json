@@ -1,0 +1,63 @@
+{
+  "name": "jexnevexa-particles",
+  "version": "1.0.4",
+  "description": "A tiny, dependency-free particle field for the 2D canvas, light on CPU, GPU and RAM, with first-class support for custom icons: emoji, text glyphs, images, inline SVG, SVG paths and your own draw functions.",
+  "keywords": [
+    "particles",
+    "particle-field",
+    "canvas",
+    "canvas-animation",
+    "animation",
+    "confetti",
+    "snow",
+    "embers",
+    "fireflies",
+    "bubbles",
+    "background",
+    "effects",
+    "website",
+    "zero-dependency",
+    "no-dependencies",
+    "esm",
+    "umd",
+    "typescript"
+  ],
+  "author": "Kavin Eksith",
+  "license": "MIT",
+  "homepage": "https://github.com/kavineksith/personal-projects/tree/main/Jexnevexa/Particles",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kavineksith/personal-projects.git",
+    "directory": "Jexnevexa/Particles"
+  },
+  "bugs": {
+    "url": "https://github.com/kavineksith/personal-projects/issues"
+  },
+  "main": "./jexnevexa-particles.js",
+  "module": "./jexnevexa-particles.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./jexnevexa-particles.mjs",
+      "require": "./jexnevexa-particles.js",
+      "default": "./jexnevexa-particles.js"
+    }
+  },
+  "files": [
+    "jexnevexa-particles.mjs",
+    "jexnevexa-particles.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test jexnevexa-particles.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
+  "private": true
+}

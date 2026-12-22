@@ -1,0 +1,56 @@
+// src/sass/_layout.scss
+// Page frame: sticky header, centered main, footer — the v1.x page anatomy.
+
+.calc-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: linear-gradient(to bottom, var(--background), color-mix(in srgb, var(--muted) 30%, transparent));
+
+  // background image feature: uploaded image behind a translucent tint
+  &.has-background {
+    background-size: cover;
+    background-position: center;
+    background-attachment: scroll; // PERF: fixed forces re-raster on scroll
+  }
+}
+
+.calc-page-main {
+  flex: 1;
+  width: 100%;
+  max-width: 64rem; // max-w-5xl
+  margin-inline: auto;
+  padding: 1.5rem 1rem 2.5rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+
+  // v2.2.0 responsive fix: #calculator-root is the flex ITEM here (in v1.x
+  // the card itself was the flex item with w-full). Without an explicit
+  // basis the wrapper collapses to the keypad's min-content and .calc-card's
+  // width:100% has nothing to resolve against — the card rendered ~373px at
+  // 1920px viewports and ~141px on phones. Give the single child the row.
+  > * {
+    width: 100%;
+  }
+
+  @media (min-width: 40rem) {
+    padding: 2.5rem 1rem 3.5rem;
+  }
+}
+
+.calc-page-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--background) 80%, transparent);
+
+  &__inner {
+    max-width: 64rem;
+    margin-inline: auto;
+    padding: 0.75rem 1rem;
+    text-align: center;
+    font-size: 0.75rem;
+    opacity: 0.7;
+  }
+}

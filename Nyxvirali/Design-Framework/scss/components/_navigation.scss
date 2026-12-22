@@ -1,0 +1,190 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  // ── Navbar ─────────────────────────────────────────────────────────────
+  .nyxdf-navbar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    // menu + color-mode row measured 389px on a 375px viewport — the last
+    // cluster sat outside the page. Navbars wrap under pressure like every
+    // other cluster.
+    flex-wrap: wrap;
+    padding-block: .75rem;
+    padding-inline: var(--nyxdf-container-padding);
+    background: var(--nyxdf-surface);
+    border-block-end: 0.0625rem solid var(--nyxdf-border);
+    position: relative;
+
+    &.nyxdf-navbar-sticky, &.nyxdf-navbar--sticky {
+      @include sticky-top;
+      backdrop-filter: blur(0.75rem);
+      background: color-mix(in srgb, var(--nyxdf-surface) 85%, transparent);
+    }
+
+    .nyxdf-navbar-brand {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-weight: 700; font-size: var(--nyxdf-fs-lg);
+      color: var(--nyxdf-text); text-decoration: none;
+      @include focus-ring();
+    }
+    .nyxdf-navbar-toggle, .nyxdf-navbar-toggler {
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-inline-start: auto;
+      width: 2.5rem; height: 2.5rem;
+      border-radius: var(--nyxdf-radius-sm);
+      color: var(--nyxdf-text);
+      @include focus-ring();
+      @include hover { background: var(--nyxdf-surface-sunken); }
+    }
+    .nyxdf-navbar-menu, .nyxdf-navbar-collapse {
+      display: none;
+      flex-direction: column;
+      gap: .25rem;
+      width: 100%;
+      padding-block-start: .75rem;
+      &[data-open="true"], &.show { display: flex; }
+      @include respond-to(md) {
+        display: flex; flex-direction: row; align-items: center;
+        gap: .25rem; width: auto; margin-inline-start: auto; padding-block-start: 0;
+      }
+    }
+    .nyxdf-navbar-nav {
+      display: flex; flex-direction: column; gap: .25rem; list-style: none; padding: 0; margin: 0;
+      @include respond-to(md) { flex-direction: row; align-items: center; }
+      a, .nyxdf-nav-link {
+        display: inline-flex; align-items: center;
+        padding: .5rem .75rem; min-height: 2.5rem;
+        font-size: var(--nyxdf-fs-sm); font-weight: 500;
+        color: var(--nyxdf-text-muted); text-decoration: none;
+        border-radius: var(--nyxdf-radius-sm);
+        // 64-char label measured 592px and blew out its row.
+        overflow-wrap: anywhere;
+        @include transition(background-color, color);
+        @include focus-ring();
+        @include hover { color: var(--nyxdf-text); background: var(--nyxdf-surface-sunken); }
+        &.active, &[aria-current="page"] { color: var(--nyxdf-primary); font-weight: 600; }
+      }
+    }
+    @include respond-to(md) { .nyxdf-navbar-toggle, .nyxdf-navbar-toggler { display: none; } }
+  }
+
+  // ── Nav (standalone) ───────────────────────────────────────────────────
+  .nyxdf-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    padding: 0; margin: 0;
+    list-style: none;
+
+    .nyxdf-nav-item { display: inline-flex; }
+    .nyxdf-nav-link {
+      display: inline-flex; align-items: center; gap: .5rem;
+      min-height: 2.5rem; padding: .5rem .75rem;
+      font-size: var(--nyxdf-fs-sm); font-weight: 500;
+      color: var(--nyxdf-text-muted); text-decoration: none;
+      border-radius: var(--nyxdf-radius-sm);
+      overflow-wrap: anywhere;
+      @include transition(background-color, color);
+      @include focus-ring();
+      @include hover { color: var(--nyxdf-text); background: var(--nyxdf-surface-sunken); }
+      &.active, &[aria-current="page"] { color: var(--nyxdf-primary); font-weight: 600; }
+      &[aria-disabled="true"] { opacity: 50%; pointer-events: none; }
+    }
+
+    &.nyxdf-nav-pills .nyxdf-nav-link {
+      border-radius: var(--nyxdf-radius-pill);
+      &.active { background: var(--nyxdf-ink); color: var(--nyxdf-on-primary); }
+    }
+    &.nyxdf-nav-tabs {
+      border-block-end: 0.0625rem solid var(--nyxdf-border);
+      gap: 0;
+      .nyxdf-nav-link {
+        border-radius: 0;
+        border-block-end: 0.125rem solid transparent;
+        margin-block-end: -0.0625rem;
+        &.active { color: var(--nyxdf-text); border-block-end-color: var(--nyxdf-ink); background: none; }
+      }
+    }
+    &.nyxdf-nav-vertical { flex-direction: column; .nyxdf-nav-link { width: 100%; } }
+    &.nyxdf-nav-filled { background: var(--nyxdf-surface-sunken); padding: .25rem; border-radius: var(--nyxdf-radius-md); }
+  }
+
+  // ── Breadcrumb ─────────────────────────────────────────────────────────
+  .nyxdf-breadcrumb {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: .5rem; padding: 0; margin: 0 0 1rem;
+    list-style: none; font-size: var(--nyxdf-fs-sm);
+    .nyxdf-breadcrumb-item {
+      display: inline-flex; align-items: center; gap: .5rem;
+      color: var(--nyxdf-text-muted);
+      & + .nyxdf-breadcrumb-item::before {
+        content: "/" / ""; color: var(--nyxdf-text-muted); margin-inline-end: .5rem;
+      }
+      &[aria-current="page"] { color: var(--nyxdf-text); font-weight: 500; }
+    }
+    // v3.2.0: links measured 20px tall — below the 24px WCAG 2.5.8 target
+    // minimum. A 1.5rem inline-flex box keeps the trail compact while
+    // making every crumb a legal pointer target.
+    a {
+      display: inline-flex; align-items: center;
+      min-height: 1.5rem;
+      color: inherit; text-decoration: none;
+      // — inline-flex links never break unbreakable tokens by default.
+      overflow-wrap: anywhere;
+      @include hover { color: var(--nyxdf-primary); text-decoration: underline; }
+      @include focus-ring($width: 0.0625rem);
+    }
+  }
+
+  // ── Pagination ─────────────────────────────────────────────────────────
+  .nyxdf-pagination {
+    display: flex; flex-wrap: wrap; gap: .25rem;
+    padding: 0; margin: 0; list-style: none;
+    .nyxdf-page-link {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 2.25rem; min-height: 2.25rem; padding-inline: .625rem;
+      font-size: var(--nyxdf-fs-sm); font-weight: 500;
+      color: var(--nyxdf-text); text-decoration: none;
+      border: 0.0625rem solid var(--nyxdf-border);
+      border-radius: var(--nyxdf-radius-sm);
+      @include transition(background-color, border-color, color);
+      @include focus-ring();
+      @include hover { background: var(--nyxdf-surface-sunken); }
+      &.active, &[aria-current="page"] { background: var(--nyxdf-ink); border-color: var(--nyxdf-ink); color: var(--nyxdf-on-primary); }
+      &[aria-disabled="true"] { opacity: 45%; pointer-events: none; }
+    }
+  }
+
+  // ── Tabs (button-based) ────────────────────────────────────────────────
+  .nyxdf-tabs {
+    @include segmented-track(2);
+    & .nyxdf-tab-trigger, & > button {
+      position: relative; z-index: 1;
+      min-height: calc(var(--nyxdf-btn-height) - .5rem);
+      border-radius: var(--nyxdf-radius-pill);
+      background: transparent; border: 0;
+      color: var(--nyxdf-text-muted);
+      cursor: pointer; padding: 0 1rem;
+      font-size: var(--nyxdf-fs-sm); font-weight: 500;
+      @include focus-ring($width: 0.0625rem);
+      &.active, &[aria-selected="true"] { color: var(--nyxdf-text); }
+    }
+  }
+  .nyxdf-tab-content {
+    .nyxdf-tab-pane { display: none; &.active { display: block; animation: nyxdf-accordion-in var(--nyxdf-duration) var(--nyxdf-ease); } }
+  }
+
+  // distinguished by colour (and, for tabs, a background pill);
+  // forced-colors flattens both to a single system colour and the pill
+  // track goes transparent, so the "where am I" state vanished. An
+  // underline is the forced-colour-proof distinction.
+  @media (forced-colors: active) {
+    .nyxdf-nav-link.active, .nyxdf-nav-link[aria-current="page"],
+    .nyxdf-menu-link.active, .nyxdf-menu-link[aria-current="page"],
+    .nyxdf-tab-trigger.active, .nyxdf-tab-trigger[aria-selected="true"] {
+      text-decoration: underline;
+    }
+  }
+}

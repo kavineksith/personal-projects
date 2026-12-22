@@ -1,0 +1,20 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  .nyxdf-input-group {
+    &--sm {
+      > .nyxdf-form-control, > .nyxdf-input-group-text {
+        min-height: var(--nyxdf-control-height-sm);
+        font-size: var(--nyxdf-fs-xs);
+        padding-inline: .5rem;
+      }
+    }
+    &--lg {
+      > .nyxdf-form-control, > .nyxdf-input-group-text {
+        min-height: var(--nyxdf-control-height-lg);
+        font-size: var(--nyxdf-fs-md);
+        padding-inline: 1rem;
+      }
+    }
+  }
+}

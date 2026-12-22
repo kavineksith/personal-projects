@@ -1,0 +1,47 @@
+// Compile against the framework abstracts via the Sass load path:
+//   in-repo:      sass --load-path=scss packages/forms/scss/_index.scss
+//   standalone:  sass --load-path=node_modules/nyxvirali-design-framework/scss scss/_index.scss
+//     (requires the nyxvirali-design-framework peer dependency)
+@use "abstracts" as *;
+
+@layer nyxdf.components {
+  .form-reset {
+    :is(input:not([type="checkbox"],[type="radio"],[type="range"],[type="file"]), select, textarea) {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; padding: .5rem .75rem; font-size: var(--nyxdf-fs-sm); line-height: 1.5;
+      color: var(--nyxdf-text); background-color: var(--nyxdf-field);
+      border: 1px solid var(--nyxdf-border-strong); border-radius: var(--nyxdf-radius-sm);
+      @include transition(border-color, box-shadow);
+      &:focus-visible { outline: none; border-color: var(--nyxdf-text); box-shadow: 0 0 0 1.5px var(--nyxdf-text); }
+      &:disabled { background-color: var(--nyxdf-surface-sunken); opacity: 70%; cursor: not-allowed; }
+    }
+    :is(input[type="checkbox"], input[type="radio"]) {
+      -webkit-appearance: none; appearance: none;
+      width: 1.25rem; height: 1.25rem; border: 1.5px solid var(--nyxdf-border-strong); border-radius: var(--nyxdf-radius-xs);
+      vertical-align: middle; cursor: pointer; @include transition(border-color, background-color);
+      &:checked { background: var(--nyxdf-ink); border-color: var(--nyxdf-ink); }
+      &:focus-visible { outline: 2px solid var(--nyxdf-text); outline-offset: 2px; }
+      // Checkbox checkmark
+      &[type="checkbox"]:checked::after {
+        content: ""; display: block;
+        width: .35rem; height: .65rem; margin: .05rem auto;
+        border: solid var(--nyxdf-on-primary); border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+      // Radio dot
+      &[type="radio"]:checked::after {
+        content: ""; display: block;
+        width: .5rem; height: .5rem; margin: .3rem auto;
+        border-radius: 50%; background: var(--nyxdf-on-primary);
+      }
+    }
+    input[type="radio"] { border-radius: 50%; }
+    select {
+      padding-inline-end: 2.25rem; color: var(--nyxdf-text-muted);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='currentColor'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right .75rem center; background-size: 12px;
+    }
+    textarea { min-height: 7rem; resize: vertical; }
+    label { display: block; font-size: var(--nyxdf-fs-sm); font-weight: 500; margin-block-end: .375rem; }
+  }
+}

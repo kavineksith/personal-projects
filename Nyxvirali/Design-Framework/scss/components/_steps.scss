@@ -1,0 +1,97 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  .nyxdf-steps, .stepper {
+    display: flex;
+    gap: 0;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    .nyxdf-step {
+      display: flex;
+      flex: 1 1 0;
+      flex-direction: column;
+      align-items: center;
+      min-width: 0;
+      gap: .5rem;
+      position: relative;
+      padding-inline: .25rem;
+      text-align: center;
+      // min-content is the whole token — break-word can't shrink it, so a
+      // 64-char label clipped silently inside the step. Inherited
+      // `anywhere` lets the anonymous box shrink.
+      overflow-wrap: anywhere;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset-block-start: 1rem;
+        inset-inline-start: 50%;
+        height: 0.125rem;
+        inline-size: 100%;
+        // v3.0.8: border-strong — the plain border token was ~1:1 against
+        // the page surface, so connectors 2..n rendered invisible.
+        background: var(--nyxdf-border-strong);
+        z-index: 0;
+      }
+      &:last-child::after { display: none; }
+      &.nyxdf-step-complete::after { background: var(--nyxdf-success); }
+
+      .nyxdf-step-marker {
+        position: relative; z-index: 1;
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 2rem; height: 2rem;
+        flex: 0 0 2rem;
+        border-radius: 50%;
+        background: var(--nyxdf-surface-sunken);
+        border: 0.125rem solid var(--nyxdf-border-strong);
+        color: var(--nyxdf-text-subtle);
+        font-size: var(--nyxdf-fs-xs);
+        font-weight: 600;
+        font-family: var(--nyxdf-font-mono);
+        @include transition(background-color, border-color, color);
+      }
+      &.nyxdf-step-active .nyxdf-step-marker {
+        background: var(--nyxdf-ink); border-color: var(--nyxdf-ink); color: var(--nyxdf-on-primary);
+      }
+      &.nyxdf-step-complete .nyxdf-step-marker {
+        // v3.0.8: on-success (ink) — on-primary is near-white and failed
+        // contrast on the success fill (3.4:1).
+        background: var(--nyxdf-success); border-color: var(--nyxdf-success); color: var(--nyxdf-on-success);
+      }
+      .nyxdf-step-label {
+        display: block;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        line-height: 1.35;
+        font-size: var(--nyxdf-fs-sm);
+        color: var(--nyxdf-text-muted);
+        &.nyxdf-step-label-active { color: var(--nyxdf-text); font-weight: 600; }
+      }
+    }
+
+    &.nyxdf-steps-vertical { flex-direction: column;
+      .nyxdf-step {
+        flex-direction: row;
+        align-items: center;
+        gap: .625rem;
+        padding-block-end: 1.5rem;
+        padding-inline: 0;
+        text-align: start;
+        &::after { inset-block-start: 1rem; inset-inline-start: 1rem; inline-size: 0.125rem; height: 100%; }
+      }
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .nyxdf-steps:not(.nyxdf-steps-vertical), .stepper:not(.nyxdf-steps-vertical) {
+      flex-wrap: wrap;
+      row-gap: 1rem;
+      .nyxdf-step {
+        flex: 1 1 calc(50% - .5rem);
+        &::after { display: none; }
+      }
+    }
+  }
+}

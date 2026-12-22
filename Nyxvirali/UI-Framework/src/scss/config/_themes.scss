@@ -1,0 +1,3 @@
+@forward "custom";
+// `$themes` is defined in `_custom.scss` and re-exported here as
+// `theme-config.$themes` via the `@forward` above.

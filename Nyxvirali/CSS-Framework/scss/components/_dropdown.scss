@@ -1,0 +1,54 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$xvrl-prefix}dropdown {
+    position: relative;
+    display: inline-block;
+  }
+  .#{$xvrl-prefix}dropdown__menu {
+    position: absolute;
+    inset-block-start: calc(100% + 0.375rem);
+    inset-inline-start: 0;
+    z-index: var(--xvrl-z-dropdown);
+    min-width: 12rem;
+    max-height: min(70vh, 24rem);
+    overflow: auto;
+    padding: 0.375rem;
+    margin: 0;
+    list-style: none;
+    background: var(--xvrl-surface-overlay);
+    border: 0.0625rem solid var(--xvrl-border);
+    border-radius: var(--xvrl-radius-md);
+    box-shadow: var(--xvrl-shadow-lg);
+  }
+  .#{$xvrl-prefix}dropdown__menu[hidden] {
+    display: none;
+  }
+  .#{$xvrl-prefix}dropdown__item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    color: var(--xvrl-text);
+    background: transparent;
+    border: 0;
+    border-radius: var(--xvrl-radius-sm);
+    font-size: var(--xvrl-fs-sm);
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    &:hover,
+    &:focus-visible {
+      background: var(--xvrl-surface-sunken);
+    }
+  }
+  .#{$xvrl-prefix}dropdown__item--danger {
+    color: var(--xvrl-danger);
+  }
+  .#{$xvrl-prefix}dropdown__divider {
+    height: 0.0625rem;
+    margin: 0.375rem 0;
+    background: var(--xvrl-border);
+  }
+}

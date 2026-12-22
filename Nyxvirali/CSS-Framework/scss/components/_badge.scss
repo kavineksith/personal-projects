@@ -1,0 +1,42 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$xvrl-prefix}badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    color: var(--xvrl-text);
+    background: var(--xvrl-surface-sunken);
+    border: 0.0625rem solid transparent;
+    border-radius: var(--xvrl-radius-full);
+    font-size: var(--xvrl-fs-xs);
+    font-weight: 600;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .#{$xvrl-prefix}badge--primary {
+    color: var(--xvrl-primary);
+    background: var(--xvrl-primary-subtle);
+  }
+  .#{$xvrl-prefix}badge--success {
+    color: var(--xvrl-success);
+    background: var(--xvrl-success-subtle);
+  }
+  .#{$xvrl-prefix}badge--warning {
+    color: var(--xvrl-warning);
+    background: var(--xvrl-warning-subtle);
+  }
+  .#{$xvrl-prefix}badge--danger {
+    color: var(--xvrl-danger);
+    background: var(--xvrl-danger-subtle);
+  }
+  .#{$xvrl-prefix}badge--info {
+    color: var(--xvrl-info);
+    background: var(--xvrl-info-subtle);
+  }
+  .#{$xvrl-prefix}badge--outline {
+    background: transparent;
+    border-color: currentColor;
+  }
+}

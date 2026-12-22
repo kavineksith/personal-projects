@@ -1,0 +1,86 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  .nyxdf-progress {
+    width: 100%;
+    height: .5rem;
+    // v3.0.8: fill token — surface-sunken was ~1.1:1 against the nyxvirali
+    // page, making tracks invisible outside of cards.
+    background: var(--nyxdf-fill);
+    border-radius: var(--nyxdf-radius-pill);
+    overflow: hidden;
+
+    .nyxdf-progress-bar {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      background: var(--nyxdf-ink);
+      // v3.0.8: bars can carry labels (“60%”) — the inherited body text
+      // colour was unreadable on the ink fill.
+      color: var(--nyxdf-on-primary);
+      font-family: var(--nyxdf-font-mono);
+      font-size: var(--nyxdf-fs-2xs);
+      line-height: 1;
+      white-space: nowrap;
+      border-radius: inherit;
+      overflow: hidden;
+      @include transition(width);
+    }
+    // v3.0.8: a bar WITH label content grows to fit the text — labels used
+    // to clip against the fixed .5rem track. (Write bars without inner
+    // whitespace so :empty stays true for unlabeled bars.)
+    &:has(.nyxdf-progress-bar:not(:empty)) {
+      height: 1.125rem;
+      .nyxdf-progress-bar { padding-inline: .5rem; }
+    }
+    &.nyxdf-progress-sm:has(.nyxdf-progress-bar:not(:empty)) { height: .875rem; }
+    &.nyxdf-progress-lg:has(.nyxdf-progress-bar:not(:empty)) { height: 1.375rem; }
+    // background but kept the base label colour (--nyxdf-on-primary, measured
+    // 3.15:1 on the success green at 10px) — each variant now pairs its
+    // fill with its own on-colour token.
+    &.nyxdf-progress-success .nyxdf-progress-bar { background: var(--nyxdf-success); color: var(--nyxdf-on-success); }
+    &.nyxdf-progress-warning .nyxdf-progress-bar { background: var(--nyxdf-warning); color: var(--nyxdf-on-warning); }
+    &.nyxdf-progress-danger  .nyxdf-progress-bar { background: var(--nyxdf-danger);  color: var(--nyxdf-on-danger); }
+    &.nyxdf-progress-info    .nyxdf-progress-bar { background: var(--nyxdf-info);    color: var(--nyxdf-on-info); }
+    &.nyxdf-progress-sm { height: .25rem; }
+    &.nyxdf-progress-lg { height: .75rem; }
+
+    // v3.0.8: Bootstrap-parity — variant classes work on the BAR itself
+    // (`.nyxdf-progress-bar.nyxdf-progress-bar-success`), not only on the parent.
+    // v3.2.0: fill + on-colour stay paired here too (see above).
+    .nyxdf-progress-bar.nyxdf-progress-bar-success { background: var(--nyxdf-success); color: var(--nyxdf-on-success); }
+    .nyxdf-progress-bar.nyxdf-progress-bar-warning { background: var(--nyxdf-warning); color: var(--nyxdf-on-warning); }
+    .nyxdf-progress-bar.nyxdf-progress-bar-danger  { background: var(--nyxdf-danger);  color: var(--nyxdf-on-danger); }
+    .nyxdf-progress-bar.nyxdf-progress-bar-info    { background: var(--nyxdf-info);    color: var(--nyxdf-on-info); }
+
+    // Striped
+    &.nyxdf-progress-striped .nyxdf-progress-bar {
+      background-image: linear-gradient(45deg,
+        color-mix(in srgb, currentcolor 15%, transparent) 25%, transparent 25%,
+        transparent 50%, color-mix(in srgb, currentcolor 15%, transparent) 50%,
+        color-mix(in srgb, currentcolor 15%, transparent) 75%, transparent 75%);
+      background-size: 1rem 1rem;
+    }
+    &.nyxdf-progress-animated .nyxdf-progress-bar { animation: nyxdf-progress-stripes 1s linear infinite; }
+  }
+
+  // Indeterminate
+  .nyxdf-progress-indeterminate .nyxdf-progress-bar {
+    width: 40%;
+    animation: nyxdf-progress-slide 1.2s var(--nyxdf-ease) infinite;
+  }
+
+  @include motion-reduce { .nyxdf-progress-indeterminate .nyxdf-progress-bar, .nyxdf-progress-animated .nyxdf-progress-bar { animation: none; } }
+
+  // forced-colors modes force ALL backgrounds transparent: the fill (the
+  // only thing conveying the value) disappeared entirely. Opt the bar out
+  // of forced recolouring so the authored lavender fill survives; the
+  // ARIA value (role=progressbar + aria-valuenow, wired by JS) carries the
+  // information for assistive tech regardless.
+  @media (forced-colors: active) {
+    .nyxdf-progress, .nyxdf-progress-bar { forced-color-adjust: none; }
+  }
+}
+
+@keyframes nyxdf-progress-stripes { from { background-position: 1rem 0; } to { background-position: 0 0; } }
+@keyframes nyxdf-progress-slide { 0% { translate: -100% 0; } 100% { translate: 250% 0; } }

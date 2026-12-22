@@ -1,0 +1,258 @@
+@use "sass:map";
+@use "sass:meta";
+@use "sass:list";
+@use "sass:string";
+@use "../abstracts" as *;
+@use "../abstracts/utilities-extended" as ext;
+
+// ── JIT support ──────────────────────────────────────────────────────────
+$jit-enabled: false !default;
+$jit-keep: () !default;
+
+// ── Utility definitions ──────────────────────────────────────────────────
+$utilities: (
+  "display":        (property: display,        class: d,        responsive: true,
+                     values: (none, inline, block, inline-block, flex, inline-flex,
+                              grid, inline-grid, contents)),
+  "visibility":     (property: visibility,     class: visible,  values: (visible, hidden, collapse)),
+  "position":       (property: position,       class: pos,      responsive: true,
+                     values: (static, relative, absolute, fixed, sticky)),
+  "overflow":       (property: overflow,       class: overflow, values: (auto, hidden, clip, visible, scroll)),
+  "overflow-x":     (property: overflow-x,     class: overflow-x, values: (auto, hidden, clip, visible, scroll)),
+  "overflow-y":     (property: overflow-y,     class: overflow-y, values: (auto, hidden, clip, visible, scroll)),
+
+  "flex-direction": (property: flex-direction, class: flex, responsive: true,
+                     values: (row, row-reverse, column, column-reverse)),
+  "flex-wrap":      (property: flex-wrap,      class: flex, values: (wrap, nowrap, wrap-reverse)),
+  "flex-grow":      (property: flex-grow,      class: grow, values: (0, 1)),
+  "flex-shrink":    (property: flex-shrink,    class: shrink, values: (0, 1)),
+
+  "align-items":    (property: align-items,     class: items, responsive: true,
+                     values: (start: flex-start, end: flex-end, center: center, baseline: baseline, stretch: stretch)),
+  "justify-content":(property: justify-content, class: justify, responsive: true,
+                     values: (start: flex-start, end: flex-end, center: center, between: space-between, around: space-around, evenly: space-evenly)),
+  "align-self":     (property: align-self,      class: self, responsive: true,
+                     values: (auto: auto, start: flex-start, end: flex-end, center: center, stretch: stretch)),
+  "gap":            (property: gap,             class: gap,
+                     values: $spacers),
+
+  "text-align":     (property: text-align,      class: text, responsive: true,
+                     values: (start, center, end, justify)),
+  "text-transform": (property: text-transform,  class: text, values: (uppercase, lowercase, capitalize, none)),
+  "font-weight":    (property: font-weight,     class: fw, values: (normal: 400, medium: 500, semibold: 600, bold: 700)),
+  // v1.0.2: font-size utility reads the fluid `clamp()` values straight from
+  // the `$font-sizes` map (SPEC §1.3) and emits `font-size: <clamp()>` directly.
+  // The `--nyxdf-fs-*` custom properties remain the documented public namespace
+  // for component SCSS; the utility classes resolve to the same fluid values.
+  "font-size":      (property: font-size,       class: fs, values: (
+                       "2xs": map.get($font-sizes, "2xs"), xs: map.get($font-sizes, "xs"),
+                       sm: map.get($font-sizes, "sm"), mono: map.get($font-sizes, "xs"),
+                       ui: map.get($font-sizes, "ui"), base: map.get($font-sizes, "ui"),
+                       md: map.get($font-sizes, "md"), body: map.get($font-sizes, "body"),
+                       lg: map.get($font-sizes, "lg"), xl: map.get($font-sizes, "xl"),
+                       title: map.get($font-sizes, "title"),
+                       "2xl": map.get($font-sizes, "2xl"), "3xl": map.get($font-sizes, "3xl"),
+                       "4xl": map.get($font-sizes, "4xl"), display: map.get($font-sizes, "display"))),
+  "font-family":    (property: font-family, class: font, values: (sans: var(--nyxdf-font-sans), mono: var(--nyxdf-font-mono))),
+  "line-height":    (property: line-height, class: leading, values: (
+                       display: 1, heading: 1.2, tight: 1.15, normal: 1.5, text: 1.5, relaxed: 1.75, none: 1)),
+
+  "color":          (property: color, class: text, values: (
+                       default: var(--nyxdf-text), muted: var(--nyxdf-text-muted), subtle: var(--nyxdf-text-subtle),
+                       primary: var(--nyxdf-primary), secondary: var(--nyxdf-secondary),
+                       success: var(--nyxdf-success-text), warning: var(--nyxdf-warning-text),
+                       danger: var(--nyxdf-danger-text), info: var(--nyxdf-info-text),
+                       inverted: var(--nyxdf-text-inverted), bone: var(--nyxdf-bone), ink: var(--nyxdf-ink))),
+  "background":     (property: background-color, class: bg, values: (
+                       surface: var(--nyxdf-surface), raised: var(--nyxdf-surface-raised),
+                       sunken: var(--nyxdf-surface-sunken), overlay: var(--nyxdf-surface-overlay),
+                       nyxvirali: var(--nyxdf-tint), panel: var(--nyxdf-panel), card: var(--nyxdf-card),
+                       field: var(--nyxdf-field), chip: var(--nyxdf-chip),
+                       primary: var(--nyxdf-primary), secondary: var(--nyxdf-secondary),
+                       success: var(--nyxdf-success), warning: var(--nyxdf-warning),
+                       danger: var(--nyxdf-danger), info: var(--nyxdf-info),
+                       transparent: transparent)),
+  "border-color":   (property: border-color, class: border, values: (
+                       default: var(--nyxdf-border), strong: var(--nyxdf-border-strong),
+                       primary: var(--nyxdf-primary), danger: var(--nyxdf-danger),
+                       line: var(--nyxdf-line), fill: var(--nyxdf-fill))),
+  "border-style":   (property: border-style, class: border, values: (solid, dashed, dotted, none)),
+  "border-radius":  (property: border-radius, class: rounded, values: (
+                       none: 0, xs: var(--nyxdf-radius-xs), sm: var(--nyxdf-radius-sm),
+                       md: var(--nyxdf-radius-md), lg: var(--nyxdf-radius-lg),
+                       xl: var(--nyxdf-radius-xl), pill: var(--nyxdf-radius-pill),
+                       circle: var(--nyxdf-radius-circle))),
+  "shadow":         (property: box-shadow, class: shadow, values: (
+                       none: none, xs: var(--nyxdf-shadow-xs), sm: var(--nyxdf-shadow-sm),
+                       md: var(--nyxdf-shadow-md), lg: var(--nyxdf-shadow-lg),
+                       xl: var(--nyxdf-shadow-xl), inset: var(--nyxdf-shadow-inset))),
+  "opacity":        (property: opacity, class: opacity, values: $opacities),
+  "z-index":        (property: z-index, class: z, values: $z-index),
+  "cursor":         (property: cursor, class: cursor, values: (pointer, default, not-allowed, text, grab, wait)),
+  "pointer-events": (property: pointer-events, class: pe, values: (none, auto)),
+  "user-select":    (property: user-select, class: select, values: (none, text, all, auto)),
+  "width":          (property: width, class: w, values: (
+                       auto: auto, full: 100%, screen: 100vw, min: min-content, max: max-content, fit: fit-content)),
+  "height":         (property: height, class: h, values: (
+                       auto: auto, full: 100%, min: min-content, max: max-content, fit: fit-content)),
+  "max-width":      (property: max-width, class: mw, values: (
+                       100: 100%, prose: 68ch, screen-sm: 33.75rem, screen-md: 45rem, screen-lg: 60rem)),
+  "aspect-ratio":   (property: aspect-ratio, class: ratio, values: $aspect-ratios),
+  "object-fit":     (property: object-fit, class: object, values: (cover, contain, fill, none, scale-down)),
+) !default;
+
+// Merge core + extended + consumer extensions
+$utilities-mergeable: () !default;
+$utilities-all: map.merge(map.merge($utilities, ext.$utilities-extended), $utilities-mergeable);
+
+// ── Emitters ─────────────────────────────────────────────────────────────
+// shipped the unprefixed `user-select` — measured live in WebKit 26, the
+// unprefixed declaration computes to the empty string there while the
+// -webkit- alias applies (Blink and Gecko accept BOTH forms). Utilities
+// whose property has a legacy alias emit the alias first so the class
+// keeps its promise in every engine.
+$legacy-aliases: ("user-select": "-webkit-user-select");
+
+@function legacy-alias($property) {
+  @if map.has-key($legacy-aliases, $property) { @return map.get($legacy-aliases, $property); }
+  @return null;
+}
+
+@mixin emit-class($cls, $prop, $val) {
+  @if not $jit-enabled or list.index($jit-keep, $cls) {
+    .#{$cls} {
+      $alias: legacy-alias($prop);
+      @if $alias { #{$alias}: #{$val}#{imp()}; }
+      #{$prop}: #{$val}#{imp()};
+    }
+  }
+}
+
+@mixin emit-value($selector, $property, $key, $value) {
+  @if $value != null {
+    @if not $jit-enabled or list.index($jit-keep, string.slice("#{$selector}", 2)) {
+      #{$selector} {
+        $alias: legacy-alias($property);
+        @if $alias { #{$alias}: #{$value}#{imp()}; }
+        #{$property}: #{$value}#{imp()};
+      }
+    }
+  }
+}
+
+@mixin emit-utility($prefix, $class, $property, $values) {
+  @if meta.type-of($values) == "map" {
+    @each $key, $value in $values {
+      // Empty key → bare class (no trailing dash)
+      $sel: ".#{$prefix}#{$class}-#{$key}";
+      $cls: "#{$prefix}#{$class}-#{$key}";
+      @if $key == "" {
+        $sel: ".#{$prefix}#{$class}";
+        $cls: "#{$prefix}#{$class}";
+      }
+      @if meta.type-of($value) == "list" and list.length($value) == 2 {
+        @if not $jit-enabled or list.index($jit-keep, $cls) {
+          #{$sel}:#{list.nth($value, 2)} { #{$property}: #{list.nth($value, 1)}#{imp()}; }
+        }
+      } @else {
+        @include emit-value($sel, $property, $key, $value);
+      }
+    }
+  } @else {
+    @each $value in $values {
+      @include emit-value(".#{$prefix}#{$class}-#{$value}", $property, $value, $value);
+    }
+  }
+}
+
+/// Generate every utility, plus responsive variants.
+@mixin generate-utilities($utils: $utilities-all) {
+  @each $name, $spec in $utils {
+    $property: map.get($spec, "property");
+    $values: map.get($spec, "values");
+    $class: $name;
+    @if map.has-key($spec, "class") { $class: map.get($spec, "class"); }
+    $responsive: false;
+    @if map.has-key($spec, "responsive") { $responsive: map.get($spec, "responsive"); }
+
+    @include emit-utility($prefix, $class, $property, $values);
+
+    @if $responsive {
+      @each $bp, $width in $breakpoints {
+        @if $width != 0 {
+          @media (min-width: $width) {
+            @include emit-utility("#{$bp}-", $class, $property, $values);
+          }
+        }
+      }
+    }
+  }
+}
+
+/// Spacing utilities: margin/padding × sides × steps, plus negatives and auto.
+@mixin generate-spacing($spacers: $spacers) {
+  $sides: ("" : null, "t": block-start, "b": block-end, "s": inline-start, "e": inline-end);
+
+  @each $step, $value in $spacers {
+    @each $prop, $abbr in ("margin": m, "padding": p) {
+      @include emit-class("#{$abbr}-#{$step}", $prop, $value);
+      @include emit-class("#{$abbr}x-#{$step}", "#{$prop}-inline", $value);
+      @include emit-class("#{$abbr}y-#{$step}", "#{$prop}-block",  $value);
+
+      @each $s, $logical in $sides {
+        @if $logical != null {
+          @include emit-class("#{$abbr}#{$s}-#{$step}", "#{$prop}-#{$logical}", $value);
+        }
+      }
+
+      @if $value != 0 and $prop == "margin" {
+        @include emit-class("#{$abbr}-n#{$step}",  $prop, "-#{$value}");
+        @include emit-class("#{$abbr}x-n#{$step}", "#{$prop}-inline", "-#{$value}");
+        @include emit-class("#{$abbr}y-n#{$step}", "#{$prop}-block",  "-#{$value}");
+        @each $s, $logical in $sides {
+          @if $logical != null {
+            @include emit-class("#{$abbr}#{$s}-n#{$step}", "#{$prop}-#{$logical}", "-#{$value}");
+          }
+        }
+      }
+
+      @each $bp, $width in $breakpoints {
+        @if $width != 0 {
+          @media (min-width: $width) {
+            @include emit-class("#{$bp}-#{$abbr}-#{$step}",  $prop, $value);
+            @include emit-class("#{$bp}-#{$abbr}x-#{$step}", "#{$prop}-inline", $value);
+            @include emit-class("#{$bp}-#{$abbr}y-#{$step}", "#{$prop}-block",  $value);
+            @each $s, $logical in $sides {
+              @if $logical != null {
+                @include emit-class("#{$bp}-#{$abbr}#{$s}-#{$step}", "#{$prop}-#{$logical}", $value);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  @each $prop, $abbr in ("margin": m, "padding": p) {
+    @if $prop == "margin" {
+      @include emit-class("#{$abbr}-auto",  "margin", "auto");
+      @include emit-class("#{$abbr}x-auto", "margin-inline", "auto");
+      @include emit-class("#{$abbr}y-auto", "margin-block", "auto");
+      @each $s, $logical in $sides {
+        @if $logical != null {
+          @include emit-class("#{$abbr}#{$s}-auto", "margin-#{$logical}", "auto");
+        }
+      }
+    }
+  }
+}
+
+/// Hand-written helpers.
+@mixin generate-helpers {
+  .truncate  { @include truncate(1); }
+  .clamp-2   { @include truncate(2); }
+  .clamp-3   { @include truncate(3); }
+  .break     { overflow-wrap: anywhere; word-break: break-word; }
+  .clearfix::after { content: ""; display: table; clear: both; }
+  .transition-none { transition: none !important; }
+}

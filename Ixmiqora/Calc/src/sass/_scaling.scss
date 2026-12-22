@@ -1,0 +1,38 @@
+// src/sass/_scaling.scss
+// The em/rem/vh/vw scaling system for the ENTIRE application.
+//
+// One fluid root font-size drives every rem/em in the app:
+//   - ≥ 70rem (1120px) wide screens: exactly 1rem (16px) — pixel-identical
+//     to the v1.x desktop rendering;
+//   - small phones (360px): 0.875rem (14px) — the whole interface (type,
+//     paddings, card, keypads) scales down proportionally, keeping proportions
+//     instead of overflowing;
+//   - short landscape viewports additionally tighten via the dvh-aware rules
+//     in _responsive.scss (the v1.x compaction pass, ported 1:1).
+//
+// Touch targets intentionally opt OUT below 44px: they use
+// `max(2.75rem, 44px)` so WCAG 2.5.5 (AAA) is preserved on every device.
+
+html {
+  // 14px floor → 16px ceiling, linear in viewport width between ~560px and 1120px.
+  font-size: clamp(0.875rem, 0.625rem + 0.5vw, 1rem);
+  // dvh-aware line height so very short screens (landscape phones) don't clip.
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+// Very small devices (<360px): tighten the scale one more step.
+@media (max-width: 22.5rem) {
+  html {
+    font-size: clamp(0.8125rem, 0.55rem + 0.6vw, 0.875rem);
+  }
+}
+
+// Ultra-wide / large-format screens: cap at 18px so kiosk/TV use stays crisp
+// without the calculator growing absurdly wide (the card widths are rem-based
+// and follow the same scale).
+@media (min-width: 120rem) {
+  html {
+    font-size: 1.125rem;
+  }
+}

@@ -1,0 +1,29 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$xvrl-prefix}input-group--sm
+    > :is(
+      .#{$xvrl-prefix}input,
+      .#{$xvrl-prefix}select,
+      .#{$xvrl-prefix}textarea,
+      .#{$xvrl-prefix}input-group__addon,
+      .#{$xvrl-prefix}btn
+    ) {
+    min-height: 2rem;
+    padding-block: 0.25rem;
+    padding-inline: 0.5rem;
+    font-size: var(--xvrl-fs-xs);
+  }
+  .#{$xvrl-prefix}input-group--lg
+    > :is(
+      .#{$xvrl-prefix}input,
+      .#{$xvrl-prefix}select,
+      .#{$xvrl-prefix}textarea,
+      .#{$xvrl-prefix}input-group__addon,
+      .#{$xvrl-prefix}btn
+    ) {
+    min-height: 3rem;
+    padding-inline: 1rem;
+    font-size: var(--xvrl-fs-base);
+  }
+}

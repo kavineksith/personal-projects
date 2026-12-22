@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nyxvirali CSS — Component Demo</title>
+  <meta name="description" content="Live, interactive demo of every Nyxvirali CSS component. Open directly from file:// — no server required.">
+  <link rel="stylesheet" href="../dist/nyxvirali.min.css">
+  <!--
+    Demo-only styles for section gutters and the sticky nav. Every component
+    visual comes from the framework's compiled CSS (../dist/nyxvirali.min.css);
+    nothing here overrides component styling.
+  -->
+  <style>
+    .demo-section { padding-block: clamp(2rem, 5vw, 3.5rem); border-block-end: 1px solid var(--xvrl-border); }
+    .demo-section > h2 { scroll-margin-block-start: 6rem; }
+    .demo-sub { color: var(--xvrl-text-muted); margin-block-end: 1.5rem; max-width: 65ch; }
+    /* Inline <code> in prose can contain long unbreakable tokens; let them
+       wrap so they never cause horizontal page overflow on narrow viewports. */
+    p code, li code { overflow-wrap: anywhere; word-break: break-word; }
+    .demo-cluster { display: flex; flex-wrap: wrap; gap: clamp(.5rem, 2vw, 1rem); align-items: center; }
+    .demo-block { padding: 1rem; border: 1px dashed var(--xvrl-border); border-radius: var(--xvrl-radius-md); margin-block-end: 1rem; }
+    .demo-label { display: block; font-size: var(--xvrl-fs-xs); font-weight: 600; color: var(--xvrl-text-subtle); text-transform: uppercase; letter-spacing: .05em; margin-block-end: .5rem; }
+    .demo-topnav { position: sticky; inset-block-start: 0; z-index: var(--xvrl-z-sticky); background: color-mix(in srgb, var(--xvrl-surface-raised) 92%, transparent); backdrop-filter: blur(8px); border-block-end: 1px solid var(--xvrl-border); }
+    .demo-topnav__inner { display: flex; flex-wrap: wrap; gap: .25rem; align-items: center; padding-block: .5rem; overflow-x: auto; }
+    .demo-topnav a { padding: .375rem .625rem; border-radius: var(--xvrl-radius-sm); color: var(--xvrl-text-muted); text-decoration: none; font-size: var(--xvrl-fs-sm); white-space: nowrap; }
+    .demo-topnav a:hover, .demo-topnav a[aria-current="location"] { color: var(--xvrl-primary); background: var(--xvrl-primary-subtle); }
+    .demo-hero { padding-block: clamp(3rem, 8vw, 5rem); background: linear-gradient(135deg, var(--xvrl-primary-subtle), transparent); border-block-end: 1px solid var(--xvrl-border); }
+    .demo-controls { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; padding: 1rem; background: var(--xvrl-surface-sunken); border-radius: var(--xvrl-radius-lg); margin-block-end: 1.5rem; }
+    .demo-controls label { display: inline-flex; align-items: center; gap: .5rem; font-size: var(--xvrl-fs-sm); font-weight: 600; }
+    .demo-swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); gap: .5rem; }
+    .demo-swatch { padding: 1rem; border-radius: var(--xvrl-radius-md); color: #fff; font-weight: 600; font-size: var(--xvrl-fs-xs); }
+    .carousel-slide-stub { display: grid; place-items: center; min-height: 12rem; background: var(--xvrl-surface-sunken); border-radius: var(--xvrl-radius-md); font-weight: 600; color: var(--xvrl-text-muted); }
+    [data-color-swatch] { padding: 1rem; border-radius: var(--xvrl-radius-md); color: #fff; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <!-- Skip link: first focusable element -->
+  <a class="xvrl-skip-link" href="#main">Skip to main content</a>
+
+  <!-- Color-mode live region + toast region (wired by the JS runtime) -->
+  <div data-nyxvirali-live-region aria-live="polite" aria-atomic="true" class="xvrl-visually-hidden"></div>
+  <div data-nyxvirali-toast-region></div>
+
+  <header class="demo-topnav">
+    <div class="xvrl-container demo-topnav__inner">
+      <strong class="xvrl-navbar__brand" style="margin-inline-end: auto;">Nyxvirali CSS <span class="xvrl-badge xvrl-badge--primary">v1.0.2</span></strong>
+      <a href="#typography">Typography</a>
+      <a href="#buttons">Buttons</a>
+      <a href="#btn-group">Btn-group</a>
+      <a href="#accordion">Accordion</a>
+      <a href="#alert">Alert</a>
+      <a href="#avatar">Avatar</a>
+      <a href="#badge">Badge</a>
+      <a href="#breadcrumb">Breadcrumb</a>
+      <a href="#card">Card</a>
+      <a href="#carousel">Carousel</a>
+      <a href="#chip">Chip</a>
+      <a href="#close">Close</a>
+      <a href="#color-mode">Color-mode</a>
+      <a href="#combobox">Combobox</a>
+      <a href="#datepicker">Datepicker</a>
+      <a href="#dropdown">Dropdown</a>
+      <a href="#floating">Floating</a>
+      <a href="#form">Form</a>
+      <a href="#list">List</a>
+      <a href="#modal">Modal</a>
+      <a href="#nav">Nav</a>
+      <a href="#navbar">Navbar</a>
+      <a href="#offcanvas">Offcanvas</a>
+      <a href="#pagination">Pagination</a>
+      <a href="#placeholder">Placeholder</a>
+      <a href="#popover">Popover</a>
+      <a href="#progress">Progress</a>
+      <a href="#skeleton">Skeleton</a>
+      <a href="#table">Table</a>
+      <a href="#tabs">Tabs</a>
+      <a href="#toast">Toast</a>
+      <a href="#tooltip">Tooltip</a>
+      <a href="#tree">Tree</a>
+    </div>
+  </header>
+
+  <section class="demo-hero">
+    <div class="xvrl-container">
+      <p class="xvrl-badge xvrl-badge--primary" style="margin-block-end: 1rem;">Sass-first · WCAG 2.2 AA · zero runtime deps</p>
+      <h1 class="xvrl-fs-5xl" style="margin-block-end: .5rem;">Nyxvirali CSS</h1>
+      <p class="xvrl-fs-lg" style="color: var(--xvrl-text-muted); max-width: 60ch; margin-block-end: 1.5rem;">
+        A live, interactive tour of every component. Open this file directly from
+        <code>file://</code> — no server required. All styling comes from
+        <code>../dist/nyxvirali.min.css</code>; all interactivity from
+        <code>../js/nyxvirali.js</code>.
+      </p>
+
+      <!-- Demo controls (NOT part of the framework — these drive the page itself) -->
+      <div class="demo-controls">
+        <label>
+          <span>Root font size:</span>
+          <input type="range" id="font-size-range" min="12" max="32" step="1" value="16" aria-describedby="font-size-hint" style="width: 12rem;">
+          <output id="font-size-out" for="font-size-range">16px</output>
+        </label>
+        <span id="font-size-hint" class="xvrl-hint">Demo control — sets <code>document.documentElement.style.fontSize</code> to prove the framework scales with the user's font preference.</span>
+        <button class="xvrl-btn xvrl-btn--secondary xvrl-btn--sm" id="rtl-toggle" aria-pressed="false">Toggle RTL</button>
+        <button class="xvrl-btn xvrl-btn--secondary xvrl-btn--sm" id="reduce-motion-toggle" aria-pressed="false">Simulate reduced motion</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="main" class="xvrl-container">
+
+    <!-- ===================== TYPOGRAPHY ===================== -->
+    <section class="demo-section" id="typography">
+      <h2 class="xvrl-fs-3xl">Typography</h2>
+      <p class="demo-sub">Fluid <code>clamp()</code> scale. Drag the root-font-size slider above to watch every heading, the body text and the spacing all scale proportionally — the layout never breaks.</p>
+      <div class="xvrl-flow">
+        <h1 class="xvrl-h1">Display heading 1</h1>
+        <h2 class="xvrl-h2">Heading 2</h2>
+        <h3 class="xvrl-h3">Heading 3</h3>
+        <h4 class="xvrl-h4">Heading 4</h4>
+        <h5 class="xvrl-h5">Heading 5</h5>
+        <h6 class="xvrl-h6">Heading 6</h6>
+        <p>Body paragraph at the base font size. Nyxvirali CSS never overrides the user's <code>font-size</code> preference: <code>:root</code> is <code>100%</code>, spacing is in <code>rem</code>, and breakpoints are in <code>em</code>.</p>
+        <p><small>Small text uses the <code>xs</code> token.</small> Inline <code>code</code>, <kbd>kbd</kbd>, <samp>samp</samp>. <mark>Highlighted mark.</mark></p>
+        <blockquote>A blockquote with a logical-property inline border.</blockquote>
+        <hr>
+        <pre><code>$xvrl-font-sizes: ("lg": clamp(1.0625rem, 1.0240rem + 0.1923vw, 1.125rem));</code></pre>
+      </div>
+      <p class="demo-label" style="margin-block-start: 1.5rem;">Font-size utility classes</p>
+      <div class="demo-cluster">
+        <span class="xvrl-fs-xs">fs-xs</span>
+        <span class="xvrl-fs-sm">fs-sm</span>
+        <span class="xvrl-fs-base">fs-base</span>
+        <span class="xvrl-fs-lg">fs-lg</span>
+        <span class="xvrl-fs-xl">fs-xl</span>
+        <span class="xvrl-fs-2xl">fs-2xl</span>
+        <span class="xvrl-fs-3xl">fs-3xl</span>
+        <span class="xvrl-fs-4xl">fs-4xl</span>
+      </div>
+    </section>
+
+    <!-- ===================== BUTTONS ===================== -->
+    <section class="demo-section" id="buttons">
+      <h2 class="xvrl-fs-3xl">Button</h2>
+      <p class="demo-sub">Variants, sizes, block and icon buttons. Touch targets scale to ≥ 2.75rem on coarse pointers.</p>
+
+      <p class="demo-label">Variants</p>
+      <div class="demo-cluster">
+        <button class="xvrl-btn">Primary</button>
+        <button class="xvrl-btn xvrl-btn--secondary">Secondary</button>
+        <button class="xvrl-btn xvrl-btn--success">Success</button>
+        <button class="xvrl-btn xvrl-btn--danger">Danger</button>
+        <button class="xvrl-btn xvrl-btn--ghost">Ghost</button>
+        <button class="xvrl-btn xvrl-btn--outline">Outline</button>
+        <button class="xvrl-btn" disabled>Disabled</button>
+      </div>
+
+      <p class="demo-label">Sizes</p>
+      <div class="demo-cluster">
+        <button class="xvrl-btn xvrl-btn--sm">Small</button>
+        <button class="xvrl-btn">Default</button>
+        <button class="xvrl-btn xvrl-btn--lg">Large</button>
+      </div>
+
+      <p class="demo-label">Icon buttons (with aria-label)</p>
+      <div class="demo-cluster">
+        <button class="xvrl-btn xvrl-btn--icon xvrl-btn--secondary" aria-label="Search">🔍</button>
+        <button class="xvrl-btn xvrl-btn--icon xvrl-btn--secondary" aria-label="Settings">⚙</button>
+        <button class="xvrl-btn xvrl-btn--icon xvrl-btn--sm" aria-label="Close">✕</button>
+        <button class="xvrl-btn xvrl-btn--icon xvrl-btn--lg" aria-label="Add">＋</button>
+      </div>
+
+      <p class="demo-label">Block button</p>
+      <button class="xvrl-btn xvrl-btn--block xvrl-btn--secondary">Full-width block button</button>
+    </section>
+
+    <!-- ===================== BTN-GROUP ===================== -->
+    <section class="demo-section" id="btn-group">
+      <h2 class="xvrl-fs-3xl">Button group</h2>
+      <p class="demo-sub">Horizontal and vertical groups with size modifiers.</p>
+      <p class="demo-label">Horizontal</p>
+      <div class="xvrl-btn-group" role="group" aria-label="Alignment">
+        <button class="xvrl-btn xvrl-btn--secondary" aria-pressed="true">Left</button>
+        <button class="xvrl-btn xvrl-btn--secondary">Center</button>
+        <button class="xvrl-btn xvrl-btn--secondary">Right</button>
+      </div>
+      <p class="demo-label">Sizes</p>
+      <div class="demo-cluster">
+        <div class="xvrl-btn-group xvrl-btn-group--sm" role="group" aria-label="Small group">
+          <button class="xvrl-btn xvrl-btn--secondary">A</button>
+          <button class="xvrl-btn xvrl-btn--secondary">B</button>
+          <button class="xvrl-btn xvrl-btn--secondary">C</button>
+        </div>
+        <div class="xvrl-btn-group xvrl-btn-group--lg" role="group" aria-label="Large group">
+          <button class="xvrl-btn xvrl-btn--secondary">A</button>
+          <button class="xvrl-btn xvrl-btn--secondary">B</button>
+        </div>
+      </div>
+      <p class="demo-label">Vertical</p>
+      <div class="xvrl-btn-group xvrl-btn-group--vertical" role="group" aria-label="Vertical" style="width: 10rem;">
+        <button class="xvrl-btn xvrl-btn--secondary">First</button>
+        <button class="xvrl-btn xvrl-btn--secondary">Second</button>
+        <button class="xvrl-btn xvrl-btn--secondary">Third</button>
+      </div>
+    </section>
+
+    <!-- ===================== ACCORDION ===================== -->
+    <section class="demo-section" id="accordion">
+      <h2 class="xvrl-fs-3xl">Accordion</h2>
+      <p class="demo-sub">Native <code>&lt;details&gt;</code> elements, single-open behaviour wired by <code>data-nyxvirali-accordion</code>.</p>
+      <div class="xvrl-accordion" data-nyxvirali-accordion>
+        <details>
+          <summary class="xvrl-accordion__trigger">What is Nyxvirali CSS?</summary>
+          <div class="xvrl-accordion__panel">A Sass-first, accessibility-first CSS/JS UI framework distributed as a self-contained archive.</div>
+        </details>
+        <details open>
+          <summary class="xvrl-accordion__trigger">Is it accessible?</summary>
+          <div class="xvrl-accordion__panel">Yes — WCAG 2.2 AA target, keyboard operable, reduced-motion and forced-colors honored.</div>
+        </details>
+        <details>
+          <summary class="xvrl-accordion__trigger">Does it collect data?</summary>
+          <div class="xvrl-accordion__panel">No. Zero runtime network requests, zero analytics. See.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================== ALERT ===================== -->
+    <section class="demo-section" id="alert">
+      <h2 class="xvrl-fs-3xl">Alert</h2>
+      <p class="demo-sub">Contextual feedback with optional dismiss button (<code>data-nyxvirali-dismiss</code>).</p>
+      <div class="xvrl-flow">
+        <div class="xvrl-alert" role="alert">
+          <div class="xvrl-alert__body"><strong>Heads up.</strong> This is a neutral alert.</div>
+          <button class="xvrl-alert__close" aria-label="Dismiss alert" data-nyxvirali-dismiss>×</button>
+        </div>
+        <div class="xvrl-alert xvrl-alert--success" role="status">
+          <div class="xvrl-alert__body"><strong>Success.</strong> Your changes were saved.</div>
+          <button class="xvrl-alert__close" aria-label="Dismiss" data-nyxvirali-dismiss>×</button>
+        </div>
+        <div class="xvrl-alert xvrl-alert--warning" role="alert">
+          <div class="xvrl-alert__body"><strong>Warning.</strong> Your subscription expires soon.</div>
+        </div>
+        <div class="xvrl-alert xvrl-alert--danger" role="alert">
+          <div class="xvrl-alert__body"><strong>Error.</strong> Could not complete the action.</div>
+        </div>
+        <div class="xvrl-alert xvrl-alert--info" role="status">
+          <div class="xvrl-alert__body"><strong>Info.</strong> A new version is available.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== AVATAR ===================== -->
+    <section class="demo-section" id="avatar">
+      <h2 class="xvrl-fs-3xl">Avatar</h2>
+      <p class="demo-sub">Image, initials, sizes, square, status dot and grouped avatars.</p>
+      <p class="demo-label">Sizes &amp; shapes</p>
+      <div class="demo-cluster">
+        <span class="xvrl-avatar xvrl-avatar--sm">AB</span>
+        <span class="xvrl-avatar">CD</span>
+        <span class="xvrl-avatar xvrl-avatar--lg">EF</span>
+        <span class="xvrl-avatar xvrl-avatar--xl">GH</span>
+        <span class="xvrl-avatar xvrl-avatar--square">SQ</span>
+        <span class="xvrl-avatar">has status<span class="xvrl-avatar__status" aria-label="online"></span></span>
+      </div>
+      <p class="demo-label">Group</p>
+      <div class="xvrl-avatar-group">
+        <span class="xvrl-avatar">A</span>
+        <span class="xvrl-avatar">B</span>
+        <span class="xvrl-avatar">C</span>
+        <span class="xvrl-avatar">+4</span>
+      </div>
+    </section>
+
+    <!-- ===================== BADGE ===================== -->
+    <section class="demo-section" id="badge">
+      <h2 class="xvrl-fs-3xl">Badge</h2>
+      <p class="demo-sub">Inline status labels.</p>
+      <div class="demo-cluster">
+        <span class="xvrl-badge">Default</span>
+        <span class="xvrl-badge xvrl-badge--primary">Primary</span>
+        <span class="xvrl-badge xvrl-badge--success">Success</span>
+        <span class="xvrl-badge xvrl-badge--warning">Warning</span>
+        <span class="xvrl-badge xvrl-badge--danger">Danger</span>
+        <span class="xvrl-badge xvrl-badge--info">Info</span>
+        <span class="xvrl-badge xvrl-badge--outline">Outline</span>
+      </div>
+    </section>
+
+    <!-- ===================== BREADCRUMB ===================== -->
+    <section class="demo-section" id="breadcrumb">
+      <h2 class="xvrl-fs-3xl">Breadcrumb</h2>
+      <p class="demo-sub">Logical-property separators flip with <code>dir</code>.</p>
+      <nav aria-label="Breadcrumb">
+        <ol class="xvrl-breadcrumb">
+          <li class="xvrl-breadcrumb__item"><a class="xvrl-breadcrumb__link" href="#typography">Home</a></li>
+          <li class="xvrl-breadcrumb__item"><a class="xvrl-breadcrumb__link" href="#nav">Section</a></li>
+          <li class="xvrl-breadcrumb__item"><a class="xvrl-breadcrumb__link" href="#">Category</a></li>
+          <li class="xvrl-breadcrumb__item" aria-current="page">Current page</li>
+        </ol>
+      </nav>
+    </section>
+
+    <!-- ===================== CARD ===================== -->
+    <section class="demo-section" id="card">
+      <h2 class="xvrl-fs-3xl">Card</h2>
+      <p class="demo-sub">Surface with header, body, footer; hoverable variant.</p>
+      <div class="xvrl-row xvrl-row--auto">
+        <div class="xvrl-card">
+          <div class="xvrl-card__header"><h3 class="xvrl-card__title">Card title</h3></div>
+          <div class="xvrl-card__body"><p class="xvrl-card__text">Some quick example text describing the card content.</p></div>
+          <div class="xvrl-card__footer"><button class="xvrl-btn xvrl-btn--sm xvrl-btn--secondary">Action</button></div>
+        </div>
+        <div class="xvrl-card xvrl-card--hoverable">
+          <div class="xvrl-card__body">
+            <h3 class="xvrl-card__title">Hoverable card</h3>
+            <p class="xvrl-card__text">Hover me — the lift uses a pixel transform by design.</p>
+          </div>
+        </div>
+        <div class="xvrl-card">
+          <div class="xvrl-card__body">
+            <h3 class="xvrl-card__title">With image</h3>
+            <!-- Inline SVG placeholder (data URI) — the demo makes zero network
+                 requests, matching the "no runtime network requests" claim below. -->
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='120' role='img'%3E%3Crect width='320' height='120' rx='8' fill='%2364748b' fill-opacity='0.15'/%3E%3Ctext x='50%25' y='54%25' fill='%2364748b' font-family='system-ui, sans-serif' font-size='14' text-anchor='middle'%3E320 %C3%97 120 placeholder%3C/text%3E%3C/svg%3E" alt="Placeholder" style="margin-block-end: .75rem; border-radius: var(--xvrl-radius-md);">
+            <p class="xvrl-card__text">Card with a media element.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CAROUSEL ===================== -->
+    <section class="demo-section" id="carousel">
+      <h2 class="xvrl-fs-3xl">Carousel</h2>
+      <p class="demo-sub">Scroll-snap track with prev/next controls and dots. Keyboard: focus the track and use the controls.</p>
+      <div class="xvrl-carousel" data-nyxvirali-carousel>
+        <button class="xvrl-carousel__control xvrl-carousel__control--prev" data-nyxvirali-carousel-prev aria-label="Previous slide">‹</button>
+        <button class="xvrl-carousel__control xvrl-carousel__control--next" data-nyxvirali-carousel-next aria-label="Next slide">›</button>
+        <div class="xvrl-carousel__track" data-nyxvirali-carousel-track>
+          <div class="xvrl-carousel__slide" data-nyxvirali-carousel-slide><div class="carousel-slide-stub">Slide 1</div></div>
+          <div class="xvrl-carousel__slide" data-nyxvirali-carousel-slide><div class="carousel-slide-stub">Slide 2</div></div>
+          <div class="xvrl-carousel__slide" data-nyxvirali-carousel-slide><div class="carousel-slide-stub">Slide 3</div></div>
+          <div class="xvrl-carousel__slide" data-nyxvirali-carousel-slide><div class="carousel-slide-stub">Slide 4</div></div>
+        </div>
+        <div class="xvrl-carousel__dots" data-nyxvirali-carousel-dots>
+          <button class="xvrl-carousel__dot" data-nyxvirali-carousel-dot aria-label="Go to slide 1"></button>
+          <button class="xvrl-carousel__dot" data-nyxvirali-carousel-dot aria-label="Go to slide 2"></button>
+          <button class="xvrl-carousel__dot" data-nyxvirali-carousel-dot aria-label="Go to slide 3"></button>
+          <button class="xvrl-carousel__dot" data-nyxvirali-carousel-dot aria-label="Go to slide 4"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CHIP ===================== -->
+    <section class="demo-section" id="chip">
+      <h2 class="xvrl-fs-3xl">Chip</h2>
+      <p class="demo-sub">Compact tag with optional remove control.</p>
+      <div class="demo-cluster">
+        <span class="xvrl-chip">Default</span>
+        <span class="xvrl-chip xvrl-chip--primary">Primary</span>
+        <span class="xvrl-chip xvrl-chip--success">Success</span>
+        <span class="xvrl-chip xvrl-chip--danger">Danger</span>
+        <span class="xvrl-chip xvrl-chip--outline">Outline</span>
+        <span class="xvrl-chip">Removable
+          <button class="xvrl-chip__remove" aria-label="Remove chip">×</button>
+        </span>
+      </div>
+    </section>
+
+    <!-- ===================== CLOSE ===================== -->
+    <section class="demo-section" id="close">
+      <h2 class="xvrl-fs-3xl">Close</h2>
+      <p class="demo-sub">Generic dismiss button in three sizes.</p>
+      <div class="demo-cluster">
+        <button class="xvrl-close xvrl-close--sm" aria-label="Close small"></button>
+        <button class="xvrl-close" aria-label="Close"></button>
+        <button class="xvrl-close xvrl-close--lg" aria-label="Close large"></button>
+        <button class="xvrl-close xvrl-close--white" aria-label="Close on dark" style="background: var(--xvrl-text);"></button>
+      </div>
+    </section>
+
+    <!-- ===================== COLOR-MODE ===================== -->
+    <section class="demo-section" id="color-mode">
+      <h2 class="xvrl-fs-3xl">Color mode</h2>
+      <p class="demo-sub">Light / dark / system switcher. The preference is stored in <code>localStorage</code> under the <code>nyxvirali-theme</code> key — local only, never transmitted.</p>
+      <div class="xvrl-color-mode" data-nyxvirali-color-mode role="group" aria-label="Color mode">
+        <button class="xvrl-color-mode__btn" data-nyxvirali-theme="light" aria-label="Light theme" aria-pressed="false">☀</button>
+        <button class="xvrl-color-mode__btn" data-nyxvirali-theme="system" aria-label="System theme" aria-pressed="true">🌓</button>
+        <button class="xvrl-color-mode__btn" data-nyxvirali-theme="dark" aria-label="Dark theme" aria-pressed="false">☾</button>
+      </div>
+    </section>
+
+    <!-- ===================== COMBOBOX ===================== -->
+    <section class="demo-section" id="combobox">
+      <h2 class="xvrl-fs-3xl">Combobox</h2>
+      <p class="demo-sub">Filterable listbox. Type to filter; arrow keys to navigate; Enter to commit; Escape to close.</p>
+      <div class="xvrl-combobox" data-nyxvirali-combobox style="max-width: 24rem;">
+        <input class="xvrl-input" data-nyxvirali-combobox-input type="text" placeholder="Choose a framework…" autocomplete="off" aria-label="Framework">
+        <ul class="xvrl-combobox__list" data-nyxvirali-combobox-list>
+          <li class="xvrl-combobox__option" data-nyxvirali-combobox-option>Nyxvirali CSS</li>
+          <li class="xvrl-combobox__option" data-nyxvirali-combobox-option>Bootstrap</li>
+          <li class="xvrl-combobox__option" data-nyxvirali-combobox-option>Bulma</li>
+          <li class="xvrl-combobox__option" data-nyxvirali-combobox-option>Foundation</li>
+          <li class="xvrl-combobox__option" data-nyxvirali-combobox-option>Material Web</li>
+          <li class="xvrl-combobox__option" data-nyxvirali-combobox-option>Pico CSS</li>
+          <li class="xvrl-combobox__option" data-nyxvirali-combobox-option>Tailwind CSS</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== DATEPICKER ===================== -->
+    <section class="demo-section" id="datepicker">
+      <h2 class="xvrl-fs-3xl">Datepicker</h2>
+      <p class="demo-sub">Styled native date input and a date range.</p>
+      <div class="xvrl-row xvrl-row--auto" style="max-width: 40rem;">
+        <div class="xvrl-form-group">
+          <label class="xvrl-label" for="dp-single">Date</label>
+          <input class="xvrl-input xvrl-datepicker" id="dp-single" type="date">
+        </div>
+        <div class="xvrl-form-group">
+          <label class="xvrl-label">Date range</label>
+          <div class="xvrl-datepicker--range">
+            <input class="xvrl-input xvrl-datepicker" type="date" aria-label="Range start">
+            <input class="xvrl-input xvrl-datepicker" type="date" aria-label="Range end">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DROPDOWN ===================== -->
+    <section class="demo-section" id="dropdown">
+      <h2 class="xvrl-fs-3xl">Dropdown</h2>
+      <p class="demo-sub">Click-triggered menu with collision-aware positioning.</p>
+      <div class="demo-cluster">
+        <div class="xvrl-dropdown" data-nyxvirali-dropdown>
+          <button class="xvrl-btn xvrl-btn--secondary" data-nyxvirali-dropdown-trigger aria-haspopup="true" aria-expanded="false">Actions ▾</button>
+          <ul class="xvrl-dropdown__menu" data-nyxvirali-dropdown-menu>
+            <li><button class="xvrl-dropdown__item" data-nyxvirali-dropdown-close>Edit</button></li>
+            <li><button class="xvrl-dropdown__item" data-nyxvirali-dropdown-close>Duplicate</button></li>
+            <li><button class="xvrl-dropdown__item" data-nyxvirali-dropdown-close>Archive</button></li>
+            <li><hr class="xvrl-dropdown__divider"></li>
+            <li><button class="xvrl-dropdown__item xvrl-dropdown__item--danger" data-nyxvirali-dropdown-close>Delete</button></li>
+          </ul>
+        </div>
+        <div class="xvrl-dropdown" data-nyxvirali-dropdown>
+          <button class="xvrl-btn xvrl-btn--secondary" data-nyxvirali-dropdown-trigger aria-haspopup="true" aria-expanded="false">Align ▾</button>
+          <ul class="xvrl-dropdown__menu" data-nyxvirali-dropdown-menu>
+            <li><button class="xvrl-dropdown__item" data-nyxvirali-dropdown-close>Left</button></li>
+            <li><button class="xvrl-dropdown__item" data-nyxvirali-dropdown-close>Center</button></li>
+            <li><button class="xvrl-dropdown__item" data-nyxvirali-dropdown-close>Right</button></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FLOATING ===================== -->
+    <section class="demo-section" id="floating">
+      <h2 class="xvrl-fs-3xl">Floating label</h2>
+      <p class="demo-sub">Label floats up on focus or when the input has a value.</p>
+      <div class="xvrl-floating" style="max-width: 24rem;">
+        <input class="xvrl-input" id="float-input" type="text" placeholder=" ">
+        <label class="xvrl-label" for="float-input">Floating email</label>
+      </div>
+      <div class="xvrl-floating" style="max-width: 24rem; margin-block-start: 1rem;">
+        <textarea class="xvrl-textarea" id="float-area" placeholder=" " rows="3"></textarea>
+        <label class="xvrl-label" for="float-area">Floating textarea</label>
+      </div>
+    </section>
+
+    <!-- ===================== FORM ===================== -->
+    <section class="demo-section" id="form">
+      <h2 class="xvrl-fs-3xl">Form controls</h2>
+      <p class="demo-sub">Inputs, selects, textarea, checkbox/radio, range, file, validation, hints and input groups.</p>
+
+      <div class="xvrl-row xvrl-row--auto">
+        <div class="xvrl-form-group">
+          <label class="xvrl-label" for="f-name">Full name</label>
+          <input class="xvrl-input" id="f-name" type="text" placeholder="Ada Lovelace">
+          <span class="xvrl-hint">As it should appear on the account.</span>
+        </div>
+        <div class="xvrl-form-group">
+          <label class="xvrl-label" for="f-email">Email</label>
+          <input class="xvrl-input is-invalid" id="f-email" type="email" value="not-an-email" aria-describedby="f-email-err">
+          <span class="xvrl-invalid-feedback" id="f-email-err">Enter a valid email address.</span>
+        </div>
+        <div class="xvrl-form-group">
+          <label class="xvrl-label" for="f-pass">Password</label>
+          <input class="xvrl-input is-valid" id="f-pass" type="password" value="correct-horse-battery-staple">
+          <span class="xvrl-valid-feedback">Strong password.</span>
+        </div>
+      </div>
+
+      <div class="xvrl-row xvrl-row--auto" style="margin-block-start: 1rem;">
+        <div class="xvrl-form-group">
+          <label class="xvrl-label" for="f-select">Select</label>
+          <select class="xvrl-select" id="f-select">
+            <option>One</option><option>Two</option><option>Three</option>
+          </select>
+        </div>
+        <div class="xvrl-form-group">
+          <label class="xvrl-label" for="f-multi">Multi-select</label>
+          <select class="xvrl-select" id="f-multi" multiple size="3">
+            <option>Red</option><option>Green</option><option>Blue</option><option>Yellow</option>
+          </select>
+        </div>
+        <div class="xvrl-form-group">
+          <label class="xvrl-label" for="f-area">Textarea</label>
+          <textarea class="xvrl-textarea" id="f-area" rows="3" placeholder="Tell us about yourself…"></textarea>
+        </div>
+      </div>
+
+      <p class="demo-label" style="margin-block-start: 1rem;">Choice controls</p>
+      <div class="xvrl-row xvrl-row--auto">
+        <fieldset class="xvrl-form-group" style="border:0;padding:0;">
+          <legend class="xvrl-label">Checkboxes</legend>
+          <label class="xvrl-cluster" style="gap:.5rem;"><input class="xvrl-check" type="checkbox" checked> Subscribe to newsletter</label>
+          <label class="xvrl-cluster" style="gap:.5rem;"><input class="xvrl-check" type="checkbox"> Receive product updates</label>
+        </fieldset>
+        <fieldset class="xvrl-form-group" style="border:0;padding:0;">
+          <legend class="xvrl-label">Radios</legend>
+          <label class="xvrl-cluster" style="gap:.5rem;"><input class="xvrl-radio" type="radio" name="plan" checked> Free</label>
+          <label class="xvrl-cluster" style="gap:.5rem;"><input class="xvrl-radio" type="radio" name="plan"> Pro</label>
+          <label class="xvrl-cluster" style="gap:.5rem;"><input class="xvrl-radio" type="radio" name="plan"> Enterprise</label>
+        </fieldset>
+        <div class="xvrl-form-group">
+          <label class="xvrl-label" for="f-range">Range</label>
+          <input class="xvrl-input" id="f-range" type="range" min="0" max="100" value="60">
+        </div>
+      </div>
+
+      <p class="demo-label" style="margin-block-start: 1rem;">File &amp; input group</p>
+      <div class="xvrl-row xvrl-row--auto">
+        <div class="xvrl-form-group">
+          <label class="xvrl-label" for="f-file">Upload</label>
+          <input class="xvrl-file" id="f-file" type="file">
+        </div>
+        <div class="xvrl-form-group">
+          <label class="xvrl-label" for="f-amount">Amount</label>
+          <div class="xvrl-input-group">
+            <span class="xvrl-input-group__addon">$</span>
+            <input class="xvrl-input" id="f-amount" type="number" placeholder="0.00">
+            <span class="xvrl-input-group__addon">USD</span>
+          </div>
+        </div>
+        <div class="xvrl-input-group xvrl-input-group--sm">
+          <button class="xvrl-btn xvrl-btn--secondary">Go</button>
+          <input class="xvrl-input" type="search" placeholder="Search…" aria-label="Search">
+        </div>
+      </div>
+
+      <p class="demo-label" style="margin-block-start: 1rem;">Input group sizes</p>
+      <div class="xvrl-input-group xvrl-input-group--lg">
+        <span class="xvrl-input-group__addon">https://</span>
+        <input class="xvrl-input" type="text" placeholder="example.com" aria-label="Domain">
+      </div>
+    </section>
+
+    <!-- ===================== LIST ===================== -->
+    <section class="demo-section" id="list">
+      <h2 class="xvrl-fs-3xl">List</h2>
+      <p class="demo-sub">Stacked items with active/disabled/action variants.</p>
+      <div class="xvrl-row xvrl-row--auto">
+        <ul class="xvrl-list">
+          <li class="xvrl-list__item">First item</li>
+          <li class="xvrl-list__item xvrl-list__item--active">Active item</li>
+          <li class="xvrl-list__item">Third item</li>
+          <li class="xvrl-list__item xvrl-list__item--disabled">Disabled item</li>
+        </ul>
+        <ul class="xvrl-list xvrl-list--action">
+          <li class="xvrl-list__item"><button class="xvrl-dropdown__item" style="width:100%;">Inbox</button></li>
+          <li class="xvrl-list__item"><button class="xvrl-dropdown__item" style="width:100%;">Starred</button></li>
+          <li class="xvrl-list__item"><button class="xvrl-dropdown__item" style="width:100%;">Sent</button></li>
+        </ul>
+        <ul class="xvrl-list xvrl-list--flush">
+          <li class="xvrl-list__item">Flush (no border)</li>
+          <li class="xvrl-list__item">Second</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== MODAL ===================== -->
+    <section class="demo-section" id="modal">
+      <h2 class="xvrl-fs-3xl">Modal</h2>
+      <p class="demo-sub">Native <code>&lt;dialog&gt;</code> with focus trap and restore. Triggered by <code>data-nyxvirali-modal-open</code>.</p>
+      <div class="demo-cluster">
+        <button class="xvrl-btn" data-nyxvirali-modal-open="demo-modal">Open modal</button>
+        <button class="xvrl-btn xvrl-btn--secondary" data-nyxvirali-modal-open="demo-modal-sm">Small modal</button>
+        <button class="xvrl-btn xvrl-btn--secondary" data-nyxvirali-modal-open="demo-modal-lg">Large modal</button>
+      </div>
+
+      <dialog class="xvrl-modal" id="demo-modal" aria-labelledby="demo-modal-title">
+        <header class="xvrl-modal__header">
+          <h3 class="xvrl-modal__title" id="demo-modal-title">Confirm action</h3>
+          <button class="xvrl-modal__close" aria-label="Close modal" data-nyxvirali-modal-close></button>
+        </header>
+        <div class="xvrl-modal__body">
+          <p>Are you sure you want to proceed? This action cannot be undone.</p>
+        </div>
+        <footer class="xvrl-modal__footer">
+          <button class="xvrl-btn xvrl-btn--secondary" data-nyxvirali-modal-close>Cancel</button>
+          <button class="xvrl-btn" data-nyxvirali-modal-close data-return-value="confirm">Confirm</button>
+        </footer>
+      </dialog>
+
+      <dialog class="xvrl-modal xvrl-modal--sm" id="demo-modal-sm" aria-labelledby="demo-modal-sm-title">
+        <header class="xvrl-modal__header"><h3 class="xvrl-modal__title" id="demo-modal-sm-title">Small</h3><button class="xvrl-modal__close" aria-label="Close" data-nyxvirali-modal-close></button></header>
+        <div class="xvrl-modal__body"><p>A compact dialog.</p></div>
+      </dialog>
+
+      <dialog class="xvrl-modal xvrl-modal--lg" id="demo-modal-lg" aria-labelledby="demo-modal-lg-title">
+        <header class="xvrl-modal__header"><h3 class="xvrl-modal__title" id="demo-modal-lg-title">Large</h3><button class="xvrl-modal__close" aria-label="Close" data-nyxvirali-modal-close></button></header>
+        <div class="xvrl-modal__body"><p>A wide dialog for richer content.</p></div>
+        <footer class="xvrl-modal__footer"><button class="xvrl-btn xvrl-btn--secondary" data-nyxvirali-modal-close>Close</button></footer>
+      </dialog>
+    </section>
+
+    <!-- ===================== NAV ===================== -->
+    <section class="demo-section" id="nav">
+      <h2 class="xvrl-fs-3xl">Nav</h2>
+      <p class="demo-sub">Default, pills, underline and vertical variants.</p>
+
+      <p class="demo-label">Default</p>
+      <ul class="xvrl-nav">
+        <li class="xvrl-nav__item"><a class="xvrl-nav__link is-active" href="#" aria-current="page">Active</a></li>
+        <li class="xvrl-nav__item"><a class="xvrl-nav__link" href="#">Link</a></li>
+        <li class="xvrl-nav__item"><a class="xvrl-nav__link" href="#">Link</a></li>
+        <li class="xvrl-nav__item"><a class="xvrl-nav__link" aria-disabled="true">Disabled</a></li>
+      </ul>
+
+      <p class="demo-label">Pills</p>
+      <ul class="xvrl-nav xvrl-nav--pills">
+        <li class="xvrl-nav__item"><a class="xvrl-nav__link is-active" href="#" aria-current="page">Home</a></li>
+        <li class="xvrl-nav__item"><a class="xvrl-nav__link" href="#">About</a></li>
+        <li class="xvrl-nav__item"><a class="xvrl-nav__link" href="#">Contact</a></li>
+      </ul>
+
+      <p class="demo-label">Underline</p>
+      <ul class="xvrl-nav xvrl-nav--underline">
+        <li class="xvrl-nav__item"><a class="xvrl-nav__link is-active" href="#" aria-current="page">Overview</a></li>
+        <li class="xvrl-nav__item"><a class="xvrl-nav__link" href="#">Activity</a></li>
+        <li class="xvrl-nav__item"><a class="xvrl-nav__link" href="#">Settings</a></li>
+      </ul>
+
+      <p class="demo-label">Vertical filled</p>
+      <ul class="xvrl-nav xvrl-nav--vertical xvrl-nav--filled" style="max-width: 12rem;">
+        <li class="xvrl-nav__item"><a class="xvrl-nav__link is-active" href="#" aria-current="page">Inbox</a></li>
+        <li class="xvrl-nav__item"><a class="xvrl-nav__link" href="#">Drafts</a></li>
+        <li class="xvrl-nav__item"><a class="xvrl-nav__link" href="#">Sent</a></li>
+      </ul>
+    </section>
+
+    <!-- ===================== NAVBAR ===================== -->
+    <section class="demo-section" id="navbar">
+      <h2 class="xvrl-fs-3xl">Navbar</h2>
+      <p class="demo-sub">Responsive navbar — the toggle appears below the <code>md</code> breakpoint (resize the window). Auto-bound by the JS runtime.</p>
+      <nav class="xvrl-navbar xvrl-navbar--sticky" aria-label="Primary">
+        <a class="xvrl-navbar__brand" href="#">Nyxvirali</a>
+        <button class="xvrl-navbar__toggle" aria-label="Toggle navigation" aria-controls="nb-menu" aria-expanded="false"></button>
+        <div class="xvrl-navbar__menu" id="nb-menu">
+          <a class="xvrl-navbar__link" href="#" aria-current="page">Home</a>
+          <a class="xvrl-navbar__link" href="#">Docs</a>
+          <a class="xvrl-navbar__link" href="#">Components</a>
+          <a class="xvrl-navbar__link" href="#">Pricing</a>
+          <button class="xvrl-btn xvrl-btn--sm">Sign in</button>
+        </div>
+      </nav>
+    </section>
+
+    <!-- ===================== OFFCANVAS ===================== -->
+    <section class="demo-section" id="offcanvas">
+      <h2 class="xvrl-fs-3xl">Offcanvas</h2>
+      <p class="demo-sub">Slide-in panels: start, end and bottom.</p>
+      <div class="demo-cluster">
+        <button class="xvrl-btn xvrl-btn--secondary" data-nyxvirali-offcanvas-open="oc-start">Start</button>
+        <button class="xvrl-btn xvrl-btn--secondary" data-nyxvirali-offcanvas-open="oc-end">End</button>
+        <button class="xvrl-btn xvrl-btn--secondary" data-nyxvirali-offcanvas-open="oc-bottom">Bottom</button>
+      </div>
+
+      <dialog class="xvrl-offcanvas" id="oc-start" data-nyxvirali-offcanvas aria-labelledby="oc-start-title">
+        <header class="xvrl-offcanvas__header"><h3 class="xvrl-modal__title" id="oc-start-title">Start panel</h3><button class="xvrl-modal__close" aria-label="Close" data-nyxvirali-offcanvas-close></button></header>
+        <div class="xvrl-offcanvas__body"><p>Slides in from the inline-start edge.</p></div>
+      </dialog>
+      <dialog class="xvrl-offcanvas xvrl-offcanvas--end" id="oc-end" data-nyxvirali-offcanvas aria-labelledby="oc-end-title">
+        <header class="xvrl-offcanvas__header"><h3 class="xvrl-modal__title" id="oc-end-title">End panel</h3><button class="xvrl-modal__close" aria-label="Close" data-nyxvirali-offcanvas-close></button></header>
+        <div class="xvrl-offcanvas__body"><p>Slides in from the inline-end edge.</p></div>
+      </dialog>
+      <dialog class="xvrl-offcanvas xvrl-offcanvas--bottom" id="oc-bottom" data-nyxvirali-offcanvas aria-labelledby="oc-bottom-title">
+        <header class="xvrl-offcanvas__header"><h3 class="xvrl-modal__title" id="oc-bottom-title">Bottom sheet</h3><button class="xvrl-modal__close" aria-label="Close" data-nyxvirali-offcanvas-close></button></header>
+        <div class="xvrl-offcanvas__body"><p>A bottom sheet.</p></div>
+      </dialog>
+    </section>
+
+    <!-- ===================== PAGINATION ===================== -->
+    <section class="demo-section" id="pagination">
+      <h2 class="xvrl-fs-3xl">Pagination</h2>
+      <p class="demo-sub">Page navigation with current and disabled states.</p>
+      <nav aria-label="Pagination">
+        <ul class="xvrl-pagination">
+          <li><a class="xvrl-pagination__link" href="#" aria-label="Previous">‹</a></li>
+          <li><a class="xvrl-pagination__link" href="#">1</a></li>
+          <li><a class="xvrl-pagination__link" href="#" aria-current="page">2</a></li>
+          <li><a class="xvrl-pagination__link" href="#">3</a></li>
+          <li><a class="xvrl-pagination__link" href="#">4</a></li>
+          <li><a class="xvrl-pagination__link" href="#" aria-disabled="true">…</a></li>
+          <li><a class="xvrl-pagination__link" href="#" aria-label="Next">›</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <!-- ===================== PLACEHOLDER ===================== -->
+    <section class="demo-section" id="placeholder">
+      <h2 class="xvrl-fs-3xl">Placeholder</h2>
+      <p class="demo-sub">Responsive grid scaffolding with aspect-ratio cards.</p>
+      <div class="xvrl-placeholder-grid">
+        <div class="xvrl-card"><div class="xvrl-placeholder-ratio"></div><div class="xvrl-card__body"><span class="xvrl-skeleton xvrl-skeleton--title"></span><span class="xvrl-skeleton xvrl-skeleton--text"></span></div></div>
+        <div class="xvrl-card"><div class="xvrl-placeholder-ratio"></div><div class="xvrl-card__body"><span class="xvrl-skeleton xvrl-skeleton--title"></span><span class="xvrl-skeleton xvrl-skeleton--text"></span></div></div>
+        <div class="xvrl-card"><div class="xvrl-placeholder-ratio"></div><div class="xvrl-card__body"><span class="xvrl-skeleton xvrl-skeleton--title"></span><span class="xvrl-skeleton xvrl-skeleton--text"></span></div></div>
+      </div>
+    </section>
+
+    <!-- ===================== POPOVER ===================== -->
+    <section class="demo-section" id="popover">
+      <h2 class="xvrl-fs-3xl">Popover</h2>
+      <p class="demo-sub">Native Popover API (<code>popovertarget</code>). No JS needed for show/hide.</p>
+      <div class="demo-cluster">
+        <button class="xvrl-btn xvrl-btn--secondary" popovertarget="demo-popover">Open popover</button>
+        <button class="xvrl-btn xvrl-btn--secondary" popovertarget="demo-popover-2" popovertargetaction="toggle">Toggle popover</button>
+      </div>
+      <div class="xvrl-popover" id="demo-popover" popover>
+        <header class="xvrl-popover__header">Popover title</header>
+        <div class="xvrl-popover__body">A small floating panel anchored to its trigger.</div>
+        <footer class="xvrl-popover__footer"><button class="xvrl-btn xvrl-btn--sm xvrl-btn--secondary" popovertarget="demo-popover" popovertargetaction="hide">Close</button></footer>
+      </div>
+      <div class="xvrl-popover" id="demo-popover-2" popover>
+        <div class="xvrl-popover__body">Another popover, toggled by the second button.</div>
+      </div>
+    </section>
+
+    <!-- ===================== PROGRESS ===================== -->
+    <section class="demo-section" id="progress">
+      <h2 class="xvrl-fs-3xl">Progress &amp; spinner</h2>
+      <p class="demo-sub">Determinate and indeterminate bars, plus spinners in three sizes.</p>
+
+      <p class="demo-label">Progress</p>
+      <div class="xvrl-flow">
+        <div class="xvrl-progress" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"><div style="--xvrl-progress: 25%"></div></div>
+        <div class="xvrl-progress xvrl-progress--success"><div style="--xvrl-progress: 50%"></div></div>
+        <div class="xvrl-progress xvrl-progress--warning"><div style="--xvrl-progress: 75%"></div></div>
+        <div class="xvrl-progress xvrl-progress--danger"><div style="--xvrl-progress: 90%"></div></div>
+        <div class="xvrl-progress xvrl-progress--sm"><div style="--xvrl-progress: 40%"></div></div>
+        <div class="xvrl-progress xvrl-progress--lg"><div style="--xvrl-progress: 60%"></div></div>
+        <div class="xvrl-progress xvrl-progress--indeterminate"><div></div></div>
+      </div>
+
+      <p class="demo-label" style="margin-block-start: 1rem;">Spinners</p>
+      <div class="demo-cluster">
+        <span class="xvrl-spinner xvrl-spinner--sm" role="status" aria-label="Loading"></span>
+        <span class="xvrl-spinner" role="status" aria-label="Loading"></span>
+        <span class="xvrl-spinner xvrl-spinner--lg" role="status" aria-label="Loading"></span>
+      </div>
+    </section>
+
+    <!-- ===================== SKELETON ===================== -->
+    <section class="demo-section" id="skeleton">
+      <h2 class="xvrl-fs-3xl">Skeleton</h2>
+      <p class="demo-sub">Loading placeholders. Honors reduced-motion (the shimmer stops and the bar becomes a flat color).</p>
+      <div class="xvrl-row xvrl-row--auto">
+        <div class="xvrl-card" style="width: 16rem;">
+          <div class="xvrl-card__body">
+            <span class="xvrl-skeleton xvrl-skeleton--title"></span>
+            <span class="xvrl-skeleton xvrl-skeleton--text"></span>
+            <span class="xvrl-skeleton xvrl-skeleton--text"></span>
+          </div>
+        </div>
+        <div class="xvrl-card" style="width: 12rem;">
+          <div class="xvrl-card__body xvrl-cluster" style="gap: .75rem;">
+            <span class="xvrl-skeleton xvrl-skeleton--circle" style="width: 3rem; height: 3rem;"></span>
+            <span class="xvrl-skeleton xvrl-skeleton--text" style="width: 8rem;"></span>
+          </div>
+        </div>
+        <div class="xvrl-cluster" style="align-items: flex-end;">
+          <span class="xvrl-skeleton xvrl-skeleton--sm" style="width: 4rem;"></span>
+          <span class="xvrl-skeleton xvrl-skeleton--md" style="width: 4rem;"></span>
+          <span class="xvrl-skeleton xvrl-skeleton--lg" style="width: 4rem;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TABLE ===================== -->
+    <section class="demo-section" id="table">
+      <h2 class="xvrl-fs-3xl">Table</h2>
+      <p class="demo-sub">Default, striped and compact variants. Sortable headers carry <code>aria-sort</code>.</p>
+      <div class="xvrl-table-wrap">
+        <table class="xvrl-table xvrl-table--striped">
+          <caption>Recent signups</caption>
+          <thead>
+            <tr>
+              <th aria-sort="ascending" scope="col">Name</th>
+              <th aria-sort="none" scope="col">Email</th>
+              <th aria-sort="none" scope="col">Role</th>
+              <th scope="col">Joined</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Ada Lovelace</td><td>ada@example.com</td><td>Admin</td><td>2026-11-01</td></tr>
+            <tr><td>Alan Turing</td><td>alan@example.com</td><td>Editor</td><td>2026-11-14</td></tr>
+            <tr><td>Grace Hopper</td><td>grace@example.com</td><td>Viewer</td><td>2026-12-02</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="demo-label" style="margin-block-start: 1rem;">Compact</p>
+      <div class="xvrl-table-wrap">
+        <table class="xvrl-table xvrl-table--compact">
+          <thead><tr><th scope="col">ID</th><th scope="col">Status</th><th scope="col">Updated</th></tr></thead>
+          <tbody>
+            <tr><td>#1024</td><td><span class="xvrl-badge xvrl-badge--success">Active</span></td><td>2m ago</td></tr>
+            <tr><td>#1023</td><td><span class="xvrl-badge xvrl-badge--warning">Pending</span></td><td>1h ago</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================== TABS ===================== -->
+    <section class="demo-section" id="tabs">
+      <h2 class="xvrl-fs-3xl">Tabs</h2>
+      <p class="demo-sub">Keyboard-operable tablist (Arrow/Home/End). Panels are addressed via <code>aria-controls</code>.</p>
+      <div data-nyxvirali-tabs>
+        <div class="xvrl-tabs" role="tablist">
+          <button class="xvrl-tabs__tab" data-nyxvirali-tab id="tab-1" aria-controls="panel-1" aria-selected="true">Overview</button>
+          <button class="xvrl-tabs__tab" data-nyxvirali-tab id="tab-2" aria-controls="panel-2">Profile</button>
+          <button class="xvrl-tabs__tab" data-nyxvirali-tab id="tab-3" aria-controls="panel-3">Settings</button>
+        </div>
+        <div class="xvrl-tabs__panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1"><p>Overview content: a summary of the account.</p></div>
+        <div class="xvrl-tabs__panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden><p>Profile content: edit your display name and avatar.</p></div>
+        <div class="xvrl-tabs__panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden><p>Settings content: preferences, security and notifications.</p></div>
+      </div>
+
+      <p class="demo-label" style="margin-block-start: 1.5rem;">Pills tabs</p>
+      <div data-nyxvirali-tabs>
+        <div class="xvrl-tabs xvrl-tabs--pills">
+          <button class="xvrl-tabs__tab" data-nyxvirali-tab id="ptab-1" aria-controls="ppanel-1" aria-selected="true">First</button>
+          <button class="xvrl-tabs__tab" data-nyxvirali-tab id="ptab-2" aria-controls="ppanel-2">Second</button>
+          <button class="xvrl-tabs__tab" data-nyxvirali-tab id="ptab-3" aria-controls="ppanel-3">Third</button>
+        </div>
+        <div class="xvrl-tabs__panel" id="ppanel-1" aria-labelledby="ptab-1"><p>First pill panel.</p></div>
+        <div class="xvrl-tabs__panel" id="ppanel-2" aria-labelledby="ptab-2" hidden><p>Second pill panel.</p></div>
+        <div class="xvrl-tabs__panel" id="ppanel-3" aria-labelledby="ptab-3" hidden><p>Third pill panel.</p></div>
+      </div>
+    </section>
+
+    <!-- ===================== TOAST ===================== -->
+    <section class="demo-section" id="toast">
+      <h2 class="xvrl-fs-3xl">Toast</h2>
+      <p class="demo-sub">Imperative notifications via <code>toast()</code>. Renders into the <code>[data-nyxvirali-toast-region]</code> at the top of the page.</p>
+      <div class="demo-cluster">
+        <button class="xvrl-btn xvrl-btn--secondary" id="toast-default">Default toast</button>
+        <button class="xvrl-btn xvrl-btn--success" id="toast-success">Success toast</button>
+        <button class="xvrl-btn xvrl-btn--secondary" id="toast-warning">Warning toast</button>
+        <button class="xvrl-btn xvrl-btn--danger" id="toast-danger">Danger toast</button>
+        <button class="xvrl-btn xvrl-btn--secondary" id="toast-info">Info toast</button>
+      </div>
+    </section>
+
+    <!-- ===================== TOOLTIP ===================== -->
+    <section class="demo-section" id="tooltip">
+      <h2 class="xvrl-fs-3xl">Tooltip</h2>
+      <p class="demo-sub">Pure-CSS tooltip via <code>data-tooltip</code>. Appears on hover and keyboard focus; hidden on touch and forced-colors.</p>
+      <div class="demo-cluster">
+        <button class="xvrl-btn xvrl-btn--secondary" data-tooltip="Save the current document">Save</button>
+        <button class="xvrl-btn xvrl-btn--secondary" data-tooltip="Delete is permanent">Delete</button>
+        <a class="xvrl-btn xvrl-btn--ghost" href="#" data-tooltip="Learn more in the docs">Help</a>
+      </div>
+    </section>
+
+    <!-- ===================== TREE ===================== -->
+    <section class="demo-section" id="tree">
+      <h2 class="xvrl-fs-3xl">Tree</h2>
+      <p class="demo-sub">Keyboard-navigable tree (Arrow keys, Home/End). Expand/collapse via click or ArrowRight/ArrowLeft.</p>
+      <ul class="xvrl-tree" data-nyxvirali-tree role="tree" style="max-width: 24rem;">
+        <li class="xvrl-tree__item" role="none">
+          <button class="xvrl-tree__node" data-nyxvirali-tree-node role="treeitem" aria-expanded="true" aria-current="true">src</button>
+          <ul class="xvrl-tree__children" data-nyxvirali-tree-children role="group">
+            <li class="xvrl-tree__item" role="none"><button class="xvrl-tree__node" data-nyxvirali-tree-node role="treeitem">nyxvirali.scss</button></li>
+            <li class="xvrl-tree__item" role="none">
+              <button class="xvrl-tree__node" data-nyxvirali-tree-node role="treeitem" aria-expanded="false">components</button>
+              <ul class="xvrl-tree__children" data-nyxvirali-tree-children role="group" hidden>
+                <li class="xvrl-tree__item" role="none"><button class="xvrl-tree__node" data-nyxvirali-tree-node role="treeitem">_button.scss</button></li>
+                <li class="xvrl-tree__item" role="none"><button class="xvrl-tree__node" data-nyxvirali-tree-node role="treeitem">_card.scss</button></li>
+              </ul>
+            </li>
+            <li class="xvrl-tree__item" role="none">
+              <button class="xvrl-tree__node" data-nyxvirali-tree-node role="treeitem" aria-expanded="false">abstracts</button>
+              <ul class="xvrl-tree__children" data-nyxvirali-tree-children role="group" hidden>
+                <li class="xvrl-tree__item" role="none"><button class="xvrl-tree__node" data-nyxvirali-tree-node role="treeitem">_variables.scss</button></li>
+                <li class="xvrl-tree__item" role="none"><button class="xvrl-tree__node" data-nyxvirali-tree-node role="treeitem">_mixins.scss</button></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li class="xvrl-tree__item" role="none"><button class="xvrl-tree__node" data-nyxvirali-tree-node role="treeitem">package.json</button></li>
+        <li class="xvrl-tree__item" role="none"><button class="xvrl-tree__node" data-nyxvirali-tree-node role="treeitem">README.md</button></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="xvrl-container" style="padding-block: 3rem; border-block-start: 1px solid var(--xvrl-border);">
+    <div class="xvrl-cluster xvrl-cluster--between" style="flex-direction: column; gap: 1rem; align-items: flex-start;">
+      <div>
+        <p class="xvrl-navbar__brand" style="margin-block-end: .25rem;">Nyxvirali CSS v1.0.2</p>
+        <p class="xvrl-hint">Sass-first · WCAG 2.2 AA · zero runtime dependencies · MIT licensed.</p>
+      </div>
+      <nav aria-label="Compliance">
+        <ul class="xvrl-nav xvrl-nav--vertical xvrl-nav--filled" style="max-width: none;">
+          <li class="xvrl-nav__item"><a class="xvrl-nav__link" href="../README.md">README</a></li>
+          <li class="xvrl-nav__item"><a class="xvrl-nav__link" href="../SECURITY.md">Security</a></li>
+          <li class="xvrl-nav__item"><a class="xvrl-nav__link" href="../THIRD_PARTY_LICENSES.md">Third-party licenses</a></li>
+          <li class="xvrl-nav__item"><a class="xvrl-nav__link" href="../LICENSE">MIT License</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <!--
+    Load the Nyxvirali CSS JS runtime as a classic <script> bundle
+    (js/nyxvirali.bundle.js = _instances.js + position.js + nyxvirali.js concatenated
+    with their ES `import`/`export` statements stripped). This loads from
+    file:// in every browser (Chrome, Firefox, Safari, Edge) — no local
+    server or --allow-file-access-from-files flag needed. The runtime
+    auto-initializes every data-nyxvirali-* component on DOMContentLoaded and
+    exposes the public API on window.Nyxvirali.
+  -->
+  <script src="../js/nyxvirali.bundle.js"></script>
+  <script>
+    // The classic bundle above runs synchronously and auto-inits on
+    // DOMContentLoaded (or immediately, since this script is at the end of
+    // <body>). Grab the demo-only helpers off window.Nyxvirali.
+    const { toast } = window.Nyxvirali;
+
+    // ---- Toast triggers ----
+    const toastButtons = [
+      ["#toast-default", "Saved to your drafts.", "default"],
+      ["#toast-success", "Changes saved successfully.", "success"],
+      ["#toast-warning", "Your trial ends in 3 days.", "warning"],
+      ["#toast-danger", "Could not connect to the server.", "danger"],
+      ["#toast-info", "A new version is available.", "info"]
+    ];
+    for (const [sel, msg, variant] of toastButtons) {
+      const el = document.querySelector(sel);
+      if (el) el.addEventListener("click", () => toast(msg, { variant, duration: 4000 }));
+    }
+
+    // ---- Root font-size demo control (NOT part of the framework) ----
+    const range = document.getElementById("font-size-range");
+    const out = document.getElementById("font-size-out");
+    if (range && out) {
+      range.addEventListener("input", () => {
+        document.documentElement.style.fontSize = range.value + "px";
+        out.value = range.value + "px";
+      });
+    }
+
+    // ---- RTL toggle (demonstrates logical-property reflow) ----
+    const rtlBtn = document.getElementById("rtl-toggle");
+    if (rtlBtn) {
+      rtlBtn.addEventListener("click", () => {
+        const rtl = document.documentElement.dir !== "rtl";
+        document.documentElement.dir = rtl ? "rtl" : "ltr";
+        rtlBtn.setAttribute("aria-pressed", String(rtl));
+        rtlBtn.textContent = rtl ? "Toggle LTR" : "Toggle RTL";
+      });
+    }
+
+    // ---- Reduced-motion simulation toggle ----
+    // Toggles a class on <html> that forces animations off for the demo
+    // (the framework already honors prefers-reduced-motion automatically;
+    // this control lets you preview that behaviour without changing OS settings).
+    const rmBtn = document.getElementById("reduce-motion-toggle");
+    if (rmBtn) {
+      const motionStyle = document.createElement("style");
+      motionStyle.id = "demo-forced-reduce-motion";
+      motionStyle.textContent = "* { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }";
+      rmBtn.addEventListener("click", () => {
+        const on = !document.getElementById("demo-forced-reduce-motion");
+        if (on) document.head.appendChild(motionStyle); else motionStyle.remove();
+        rmBtn.setAttribute("aria-pressed", String(on));
+      });
+    }
+
+    // ---- Modal return-value demo ----
+    document.addEventListener("nyxvirali:modal:close", (event) => {
+      if (event.detail?.returnValue === "confirm") {
+        toast("Confirmed.", { variant: "success", duration: 3000 });
+      }
+    });
+  </script>
+</body>
+</html>

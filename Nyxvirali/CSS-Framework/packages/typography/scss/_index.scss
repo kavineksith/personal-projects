@@ -1,0 +1,98 @@
+@use "nyxvirali-css-framework/scss/abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$xvrl-prefix}prose {
+    max-width: 68ch;
+    color: var(--xvrl-text);
+    font-size: var(--xvrl-fs-base);
+    line-height: 1.75;
+    > * + * {
+      margin-block-start: 1.25em;
+    }
+    :is(h1, h2, h3, h4) {
+      color: var(--xvrl-text);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-block: 1.8em 0.65em;
+    }
+    h1 {
+      font-size: var(--xvrl-fs-4xl);
+    }
+    h2 {
+      font-size: var(--xvrl-fs-3xl);
+    }
+    h3 {
+      font-size: var(--xvrl-fs-2xl);
+    }
+    h4 {
+      font-size: var(--xvrl-fs-xl);
+    }
+    a {
+      color: var(--xvrl-primary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      &:hover {
+        color: var(--xvrl-primary-hover);
+      }
+    }
+    code {
+      padding: 0.1em 0.3em;
+      color: var(--xvrl-text);
+      background: var(--xvrl-surface-sunken);
+      border-radius: var(--xvrl-radius-sm);
+      font-family: var(--xvrl-font-mono);
+      font-size: 0.9em;
+    }
+    pre {
+      padding: 1rem;
+      overflow-x: auto;
+      background: var(--xvrl-surface-sunken);
+      border: 1px solid var(--xvrl-border);
+      border-radius: var(--xvrl-radius-md);
+      code {
+        padding: 0;
+        background: none;
+      }
+    }
+    blockquote {
+      padding-inline-start: 1rem;
+      color: var(--xvrl-text-muted);
+      border-inline-start: 3px solid var(--xvrl-border-strong);
+    }
+    ul,
+    ol {
+      padding-inline-start: 1.5em;
+    }
+    li + li {
+      margin-block-start: 0.5em;
+    }
+    img,
+    video {
+      border-radius: var(--xvrl-radius-md);
+    }
+    hr {
+      border: 0;
+      border-block-start: 1px solid var(--xvrl-border);
+      margin-block: 2.5em;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--xvrl-fs-sm);
+      :is(th, td) {
+        padding: 0.5rem 0.75rem;
+        border-block-end: 1px solid var(--xvrl-border);
+        text-align: start;
+      }
+      th {
+        background: var(--xvrl-surface-sunken);
+      }
+    }
+    &--sm {
+      font-size: var(--xvrl-fs-sm);
+    }
+    &--lg {
+      font-size: var(--xvrl-fs-lg);
+    }
+  }
+}

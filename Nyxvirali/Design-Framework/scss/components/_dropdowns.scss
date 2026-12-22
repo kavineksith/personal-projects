@@ -1,0 +1,119 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  .nyxdf-dropdown {
+    position: relative;
+    display: inline-block;
+
+    // v3.0.8: Bootstrap-parity caret affordance — .nyxdf-dropdown-toggle used to
+    // render with no hint that it opens a menu.
+    .nyxdf-dropdown-toggle::after {
+      content: "";
+      display: inline-block;
+      margin-inline-start: .5em;
+      width: .45em; height: .45em;
+      border-inline-end: 0.0938rem solid currentcolor;
+      border-block-end: 0.0938rem solid currentcolor;
+      rotate: 45deg;
+      translate: 0 -.15em;
+      @include transition(rotate);
+    }
+    .nyxdf-dropdown-toggle[aria-expanded="true"]::after { rotate: 225deg; translate: 0 .05em; }
+
+    .nyxdf-dropdown-menu {
+      position: absolute;
+      inset-block-start: calc(100% + .375rem);
+      inset-inline-start: 0;
+      min-width: 12rem;
+      padding: .375rem;
+      margin: 0;
+      list-style: none;
+      background: var(--nyxdf-surface-overlay);
+      border: 0.0625rem solid var(--nyxdf-border);
+      border-radius: var(--nyxdf-radius-md);
+      box-shadow: var(--nyxdf-shadow-lg);
+      z-index: var(--nyxdf-z-dropdown);
+      opacity: 0%;
+      visibility: hidden;
+      translate: 0 -.25rem;
+      @include transition(opacity, translate, visibility);
+
+      &.show, &:popover-open {
+        opacity: 100%;
+        visibility: visible;
+        translate: 0 0;
+        display: flex;
+        flex-direction: column;
+        // list on the way IN too — for one frame after .show the menu's
+        // computed visibility was still "hidden", so open()'s
+        // firstItem.focus() was a silent no-op. Focus stayed on the toggle,
+        // ArrowDown sailed straight through the menu. Opening flips
+        // visibility instantly (outside the transition); closing still
+        // fades out then hides (the base rule above keeps the visibility
+        // transition for that direction).
+        @include transition(opacity, translate);
+      }
+    }
+
+    .nyxdf-dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .625rem 1rem;
+      font-size: var(--nyxdf-fs-sm);
+      color: var(--nyxdf-text);
+      text-decoration: none;
+      border-radius: var(--nyxdf-radius-xs);
+      cursor: pointer;
+      @include focus-ring($offset: -0.125rem);
+      @include hover { background: var(--nyxdf-surface-sunken); }
+      &.active { background: var(--nyxdf-ink); color: var(--nyxdf-on-primary); }
+      &.disabled, &[aria-disabled="true"] { opacity: 50%; pointer-events: none; }
+      &.nyxdf-dropdown-item-danger {
+        // v3.0.8: text-safe danger step — the raw solid was 3.2:1 on the
+        // overlay surface and failed AA for menu text.
+        color: var(--nyxdf-danger-text);
+        &:hover { background: color-mix(in srgb, var(--nyxdf-danger) 10%, transparent); }
+      }
+    }
+
+    // backgrounds vanish under forced-colors, borders never do.
+    .nyxdf-dropdown-divider {
+      height: 0;
+      margin: .375rem 0;
+      border-block-start: 0.0625rem solid var(--nyxdf-border);
+    }
+
+    .nyxdf-dropdown-header {
+      padding: .5rem .75rem;
+      font-size: var(--nyxdf-fs-2xs);
+      text-transform: uppercase;
+      letter-spacing: var(--nyxdf-track-mono);
+      color: var(--nyxdf-text-subtle);
+    }
+  }
+
+  // Keep menus inside the viewport on narrow screens when the trigger is near the inline end.
+  @media (max-width: 36rem) {
+    .nyxdf-dropdown .nyxdf-dropdown-menu {
+      inset-inline-start: auto;
+      inset-inline-end: 0;
+      max-inline-size: calc(100vw - 2rem);
+    }
+  }
+
+  // v3.1.0: when the positioning engine drives an open menu (JS sets
+  // data-nyxdf-floating + inline physical top/left), the static insets must
+  // be neutralised — in RTL the stylesheet's inset-inline-start resolves to
+  // `right: 0` and over-constrains the box against the engine's `left`,
+  // and direction:rtl would win, throwing the menu across the trigger.
+  // One level above the media rule above so it applies at every width.
+  .nyxdf-dropdown .nyxdf-dropdown-menu[data-nyxdf-floating] {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+  }
+
+  @include motion-reduce { .nyxdf-dropdown .nyxdf-dropdown-menu { transition: none; } }
+}

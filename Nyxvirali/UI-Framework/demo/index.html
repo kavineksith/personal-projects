@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-xvrlui-theme="visual-qr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Nyxvirali UI Framework v1.0.8 — comprehensive live demo of every component: actions, data, feedback, navigation, overlays, surfaces and forms. Accessible, responsive, fluid, RTL-aware.">
+  <meta name="color-scheme" content="light dark">
+  <title>Nyxvirali UI Framework — Component Demo (v1.0.8)</title>
+
+  <!-- Nyxvirali UI Framework compiled stylesheet (relative path; works from file://). -->
+  <link rel="stylesheet" href="../dist/css/nyxui.min.css">
+
+  <!--
+    Demo-only styling for the bits NYXUI does not provide: page gutters, the
+    sticky demo navbar, section spacing, the drawer backdrop, the no-JS notice
+    and the code-ish swatches. All component styling comes from nyxui.min.css.
+  -->
+  <style>
+    /* Demo page chrome */
+    .demo-skip {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+    }
+
+    .demo-skip:focus {
+      position: fixed;
+      top: 0.5rem;
+      left: 0.5rem;
+      z-index: 200;
+      padding: 0.625rem 1rem;
+      background: var(--xvrlui-color-ink, #111);
+      color: var(--xvrlui-color-bone, #f2eee8);
+      border-radius: var(--xvrlui-radius-sm, 0.5rem);
+    }
+
+    /* Inline <code> in prose can contain long unbreakable identifiers (e.g.
+       `document.documentElement.style.fontSize`); allow them to wrap so they
+       never cause horizontal page overflow on narrow viewports. */
+    p code,
+    li code {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .demo-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      padding-block: 0.5rem;
+      padding-inline: clamp(0.75rem, 3vw, 1.5rem);
+      background: color-mix(in srgb, var(--xvrlui-color-chip, #fbfafd) 92%, transparent);
+      backdrop-filter: saturate(140%) blur(8px);
+      border-bottom: 1px solid var(--xvrlui-color-line, #dedbe5);
+    }
+
+    .demo-navbar__brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.375rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .demo-navbar__brand small {
+      color: var(--xvrlui-color-muted, #625e6a);
+      font-weight: 500;
+    }
+
+    .demo-navbar__links {
+      display: none;
+      gap: 0.25rem;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    @media (min-width: 64em) {
+      .demo-navbar__links {
+        display: flex;
+      }
+    }
+
+    .demo-navbar__links a {
+      padding: 0.375rem 0.625rem;
+      border-radius: var(--xvrlui-radius-sm, 0.5rem);
+      color: var(--xvrlui-color-muted, #625e6a);
+      text-decoration: none;
+      font-size: 0.875rem;
+    }
+
+    .demo-navbar__links a:hover,
+    .demo-navbar__links a:focus-visible {
+      background: var(--xvrlui-color-lilac, #e0ddeb);
+      color: var(--xvrlui-color-ink, #111);
+    }
+
+    .demo-navbar__tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-inline-start: auto;
+    }
+
+    .demo-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+      padding: clamp(0.75rem, 3vw, 1.25rem);
+      border: 1px dashed var(--xvrlui-color-line, #dedbe5);
+      border-radius: var(--xvrlui-radius-md, 1rem);
+      background: var(--xvrlui-color-panel, #f6f5f9);
+    }
+
+    .demo-toolbar label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      color: var(--xvrlui-color-muted, #625e6a);
+    }
+
+    .demo-toolbar input[type="range"] {
+      width: 12rem;
+      max-width: 60vw;
+    }
+
+    .demo-hero {
+      padding-block: clamp(2rem, 8vw, 4rem);
+    }
+
+    .demo-hero h1 {
+      font-size: var(--xvrlui-font-size-display);
+      line-height: var(--xvrlui-line-height-tight, 1);
+      letter-spacing: -0.03em;
+      margin: 0 0 0.75rem;
+    }
+
+    .demo-hero p {
+      max-width: 48rem;
+      font-size: var(--xvrlui-font-size-lg);
+      color: var(--xvrlui-color-muted, #625e6a);
+    }
+
+    .demo-section {
+      padding-block: clamp(1.5rem, 5vw, 2.5rem);
+      border-top: 1px solid var(--xvrlui-color-line, #dedbe5);
+    }
+
+    .demo-section:first-of-type {
+      border-top: 0;
+    }
+
+    .demo-section__title {
+      font-size: var(--xvrlui-font-size-3xl);
+      line-height: var(--xvrlui-line-height-heading, 1.2);
+      letter-spacing: -0.02em;
+      margin: 0 0 0.25rem;
+    }
+
+    .demo-section__intro {
+      color: var(--xvrlui-color-muted, #625e6a);
+      max-width: 48rem;
+      margin: 0 0 1.25rem;
+    }
+
+    .demo-sub {
+      font-size: var(--xvrlui-font-size-xl);
+      margin: 1.5rem 0 0.75rem;
+    }
+
+    .demo-block {
+      padding: clamp(1rem, 4vw, 1.5rem);
+      border: 1px solid var(--xvrlui-color-line, #dedbe5);
+      border-radius: var(--xvrlui-radius-md, 1rem);
+      background: var(--xvrlui-color-surface-raised, #fff);
+    }
+
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .demo-row+.demo-row {
+      margin-top: 1rem;
+    }
+
+    .demo-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--xvrlui-color-muted, #625e6a);
+      min-width: 8rem;
+    }
+
+    .demo-footer {
+      padding-block: clamp(1.5rem, 5vw, 2.5rem);
+      border-top: 1px solid var(--xvrlui-color-line, #dedbe5);
+      color: var(--xvrlui-color-muted, #625e6a);
+      font-size: 0.875rem;
+    }
+
+    .demo-footer a {
+      color: var(--xvrlui-color-ink, #111);
+    }
+
+    .demo-swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+      gap: 0.75rem;
+    }
+
+    .demo-swatch {
+      display: grid;
+      gap: 0.25rem;
+      padding: 0.75rem;
+      border: 1px solid var(--xvrlui-color-line, #dedbe5);
+      border-radius: var(--xvrlui-radius-sm, 0.5rem);
+    }
+
+    .demo-swatch i {
+      display: block;
+      height: 2.5rem;
+      border-radius: var(--xvrlui-radius-xs, 0.25rem);
+    }
+
+    /* Offcanvas drawer backdrop for the native <dialog class="xvrlui-drawer"> demo. */
+    dialog.xvrlui-drawer::backdrop {
+      background: rgb(17 17 17 / 0.55);
+    }
+
+    /* No-JS notice (hidden once the runtime boots). */
+    .demo-nojs {
+      display: block;
+      padding: 0.75rem 1rem;
+      border-radius: var(--xvrlui-radius-sm, 0.5rem);
+      background: color-mix(in srgb, var(--xvrlui-color-warn, #7d5200) 12%, var(--xvrlui-color-surface-raised, #fff));
+      color: var(--xvrlui-color-ink, #111);
+      font-size: 0.875rem;
+    }
+
+    .demo-nojs[hidden] {
+      display: none;
+    }
+
+    .demo-toast-trigger {
+      margin-top: 0.75rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .demo-navbar {
+        backdrop-filter: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="demo-skip" href="#main">Skip to main content</a>
+
+  <header class="demo-navbar">
+    <span class="demo-navbar__brand">Nyxvirali UI Framework <small>v1.0.8</small></span>
+    <nav class="demo-navbar__links" aria-label="Demo sections">
+      <a href="#typography">Typography</a>
+      <a href="#actions">Actions</a>
+      <a href="#data">Data</a>
+      <a href="#feedback">Feedback</a>
+      <a href="#navigation">Navigation</a>
+      <a href="#overlays">Overlays</a>
+      <a href="#surfaces">Surfaces</a>
+      <a href="#forms">Forms</a>
+    </nav>
+    <div class="demo-navbar__tools">
+      <div class="xvrlui-dropdown" data-xvrlui-dropdown>
+        <button class="xvrlui-btn xvrlui-btn--sm" type="button" data-xvrlui-dropdown-toggle aria-haspopup="menu"
+          aria-expanded="false" aria-label="More demo sections">
+          Sections <span aria-hidden="true">▾</span>
+        </button>
+        <div class="xvrlui-dropdown__menu" data-xvrlui-dropdown-menu hidden role="menu">
+          <a class="xvrlui-dropdown__item" role="menuitem" href="#typography"
+            data-xvrlui-dropdown-dismiss>Typography</a>
+          <a class="xvrlui-dropdown__item" role="menuitem" href="#actions" data-xvrlui-dropdown-dismiss>Actions</a>
+          <a class="xvrlui-dropdown__item" role="menuitem" href="#data" data-xvrlui-dropdown-dismiss>Data</a>
+          <a class="xvrlui-dropdown__item" role="menuitem" href="#feedback" data-xvrlui-dropdown-dismiss>Feedback</a>
+          <a class="xvrlui-dropdown__item" role="menuitem" href="#navigation"
+            data-xvrlui-dropdown-dismiss>Navigation</a>
+          <a class="xvrlui-dropdown__item" role="menuitem" href="#overlays" data-xvrlui-dropdown-dismiss>Overlays</a>
+          <a class="xvrlui-dropdown__item" role="menuitem" href="#surfaces" data-xvrlui-dropdown-dismiss>Surfaces</a>
+          <a class="xvrlui-dropdown__item" role="menuitem" href="#forms" data-xvrlui-dropdown-dismiss>Forms</a>
+        </div>
+      </div>
+      <button class="xvrlui-icon-btn" type="button" id="rtlToggle" aria-pressed="false"
+        aria-label="Switch to right-to-left layout" title="Toggle RTL / LTR">
+        <span aria-hidden="true">⇄</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="xvrlui-container" style="--xvrlui-container-max: 72rem;">
+    <!-- No-JS notice: hidden once NyxUI.init() runs. Only visible if the
+         classic bundle genuinely failed to load (e.g. the file was moved). -->
+    <p class="demo-nojs" id="nojsNotice" role="note">
+      Nyxvirali UI Framework's interactive components (dialogs, dropdowns, tabs, accordions,
+      toasts, validation) need the JavaScript runtime. If the controls above
+      are not responding, the runtime bundle
+      (<code>../dist/js/nyxui.bundle.js</code>) could not be loaded — check that
+      it is present next to this demo file.
+    </p>
+
+    <!-- HERO -->
+    <section class="demo-hero" aria-labelledby="heroTitle">
+      <p class="demo-label">Nyxvirali UI Framework · v1.0.8 · remediation release</p>
+      <h1 id="heroTitle">A fluid, accessible, RTL-ready UI toolkit.</h1>
+      <p>Every component below is rendered with the real compiled
+        <code>nyxui.min.css</code> and driven by the real
+        <code>src/js/nyxui.js</code> runtime. Typography uses <code>clamp()</code>,
+        breakpoints use <code>em</code>, spacing uses <code>rem</code> — so
+        nothing breaks when you change your browser's default font size.
+      </p>
+      <div class="demo-row">
+        <a class="xvrlui-btn xvrlui-btn--primary" href="#actions">Browse components</a>
+        <a class="xvrlui-btn xvrlui-btn--outline" href="../README.md">Read the docs</a>
+        <a class="xvrlui-btn xvrlui-btn--ghost" href="#forms">Try the forms</a>
+      </div>
+    </section>
+
+    <!-- TYPOGRAPHY + FLUID FONT-SIZE DEMO CONTROL -->
+    <section class="demo-section" id="typography" aria-labelledby="typoTitle">
+      <h2 class="demo-section__title" id="typoTitle">Typography &amp; fluid scaling</h2>
+      <p class="demo-section__intro">NYXUI's font-size tokens are
+        <code>clamp(min, preferred, max)</code> calls. The control below is a
+        <strong>demo-only</strong> probe (not part of the framework): it sets
+        <code>document.documentElement.style.fontSize</code> from 12px to 32px
+        so you can watch every heading, spacer and breakpoint reflow.
+      </p>
+
+      <div class="demo-toolbar" role="group" aria-labelledby="fsLabel">
+        <label for="fsRange"><span id="fsLabel">Root font-size</span>
+          <input type="range" id="fsRange" min="12" max="32" step="1" value="16" aria-valuemin="12" aria-valuemax="32"
+            aria-valuenow="16">
+        </label>
+        <output for="fsRange" id="fsValue" aria-live="polite">16px</output>
+        <button class="xvrlui-btn xvrlui-btn--sm xvrlui-btn--ghost" type="button" id="fsReset">Reset</button>
+      </div>
+
+      <div class="demo-block" style="margin-top: 1rem;">
+        <p class="xvrlui-type-display">Display — fluid headline</p>
+        <p class="xvrlui-type-title">Title — section heading</p>
+        <p class="xvrlui-type-body">Body — running text. The quick brown fox jumps over the lazy dog. 0123456789.</p>
+        <p class="xvrlui-type-ui">UI — labels and controls</p>
+        <p class="xvrlui-type-mono">mono — code and data</p>
+      </div>
+
+      <h3 class="demo-sub">Color swatches (current theme)</h3>
+      <div class="demo-swatches">
+        <div class="demo-swatch"><i style="background: var(--xvrlui-color-ink)"></i>ink</div>
+        <div class="demo-swatch"><i style="background: var(--xvrlui-color-bone)"></i>bone</div>
+        <div class="demo-swatch"><i style="background: var(--xvrlui-color-lilac)"></i>lilac</div>
+        <div class="demo-swatch"><i style="background: var(--xvrlui-color-panel)"></i>panel</div>
+        <div class="demo-swatch"><i style="background: var(--xvrlui-color-field)"></i>field</div>
+        <div class="demo-swatch"><i style="background: var(--xvrlui-color-good)"></i>good</div>
+        <div class="demo-swatch"><i style="background: var(--xvrlui-color-warn)"></i>warn</div>
+        <div class="demo-swatch"><i style="background: var(--xvrlui-color-danger)"></i>danger</div>
+      </div>
+    </section>
+
+    <!-- ACTIONS: buttons, button-group -->
+    <section class="demo-section" id="actions" aria-labelledby="actionsTitle">
+      <h2 class="demo-section__title" id="actionsTitle">Actions — buttons &amp; button group</h2>
+      <p class="demo-section__intro">Buttons in five variants and three sizes.
+        The “button group” is a <code>xvrlui-cluster</code> of buttons with an
+        attached outline style; icon-only buttons carry an
+        <code>aria-label</code>.
+      </p>
+
+      <div class="demo-block">
+        <div class="demo-row">
+          <span class="demo-label">Variants</span>
+          <button class="xvrlui-btn xvrlui-btn--primary" type="button">Primary</button>
+          <button class="xvrlui-btn xvrlui-btn--secondary" type="button">Secondary</button>
+          <button class="xvrlui-btn xvrlui-btn--outline" type="button">Outline</button>
+          <button class="xvrlui-btn xvrlui-btn--ghost" type="button">Ghost</button>
+          <button class="xvrlui-btn xvrlui-btn--danger" type="button">Danger</button>
+        </div>
+        <div class="demo-row">
+          <span class="demo-label">Sizes</span>
+          <button class="xvrlui-btn xvrlui-btn--sm" type="button">Small</button>
+          <button class="xvrlui-btn" type="button">Default</button>
+          <button class="xvrlui-btn xvrlui-btn--lg" type="button">Large</button>
+          <button class="xvrlui-btn xvrlui-btn--block" type="button" style="max-width: 12rem;">Block</button>
+        </div>
+        <div class="demo-row">
+          <span class="demo-label">States</span>
+          <button class="xvrlui-btn" type="button" disabled>Disabled</button>
+          <button class="xvrlui-btn" type="button" aria-disabled="true">aria-disabled</button>
+        </div>
+        <div class="demo-row">
+          <span class="demo-label">Icon buttons</span>
+          <button class="xvrlui-icon-btn" type="button" aria-label="Add item"><span aria-hidden="true">+</span></button>
+          <button class="xvrlui-icon-btn xvrlui-icon-btn--sm" type="button" aria-label="Search"><span
+              aria-hidden="true">⌕</span></button>
+          <button class="xvrlui-icon-btn xvrlui-icon-btn--lg" type="button" aria-label="Settings"><span
+              aria-hidden="true">⚙</span></button>
+        </div>
+        <div class="demo-row">
+          <span class="demo-label">Button group</span>
+          <div class="xvrlui-cluster" role="group" aria-label="View mode">
+            <button class="xvrlui-btn xvrlui-btn--outline xvrlui-btn--sm" type="button"
+              aria-pressed="true">List</button>
+            <button class="xvrlui-btn xvrlui-btn--outline xvrlui-btn--sm" type="button"
+              aria-pressed="false">Grid</button>
+            <button class="xvrlui-btn xvrlui-btn--outline xvrlui-btn--sm" type="button"
+              aria-pressed="false">Table</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATA: table, list, badge, chip, avatar, progress, skeleton, placeholder -->
+    <section class="demo-section" id="data" aria-labelledby="dataTitle">
+      <h2 class="demo-section__title" id="dataTitle">Data — table, list, badges, chips, avatars, progress, skeleton</h2>
+      <p class="demo-section__intro">Dense data display. Skeletons double as
+        loading placeholders.</p>
+
+      <h3 class="demo-sub">Table</h3>
+      <div class="xvrlui-table-wrap xvrlui-scrollbar">
+        <table class="xvrlui-table xvrlui-table--striped xvrlui-table--hover">
+          <caption class="xvrlui-sr-only">Monthly signups by plan</caption>
+          <thead>
+            <tr>
+              <th scope="col">Plan</th>
+              <th scope="col">Signups</th>
+              <th scope="col">MRR</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Free</td>
+              <td>1,204</td>
+              <td>$0</td>
+              <td><span class="xvrlui-badge xvrlui-badge--success">active</span></td>
+            </tr>
+            <tr>
+              <td>Pro</td>
+              <td>318</td>
+              <td>$3,180</td>
+              <td><span class="xvrlui-badge xvrlui-badge--success">active</span></td>
+            </tr>
+            <tr>
+              <td>Team</td>
+              <td>76</td>
+              <td>$1,520</td>
+              <td><span class="xvrlui-badge xvrlui-badge--warning">trial</span></td>
+            </tr>
+            <tr>
+              <td>Enterprise</td>
+              <td>9</td>
+              <td>$4,500</td>
+              <td><span class="xvrlui-badge xvrlui-badge--danger">churned</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="demo-sub">List</h3>
+      <div class="demo-block">
+        <ul class="xvrlui-stack" style="list-style: none; margin: 0; padding: 0; --xvrlui-stack-gap: 0;">
+          <li class="xvrlui-cluster" style="justify-content: space-between; padding-block: 0.625rem;">
+            <span><strong>Design review</strong> — finalize token clamp values</span>
+            <span class="xvrlui-badge">P1</span>
+          </li>
+          <li>
+            <hr class="xvrlui-divider">
+          </li>
+          <li class="xvrlui-cluster" style="justify-content: space-between; padding-block: 0.625rem;">
+            <span><strong>Build</strong> — rebuild dist after settings refactor</span>
+            <span class="xvrlui-badge xvrlui-badge--success">done</span>
+          </li>
+          <li>
+            <hr class="xvrlui-divider">
+          </li>
+          <li class="xvrlui-cluster" style="justify-content: space-between; padding-block: 0.625rem;">
+            <span><strong>Demo</strong> — ship comprehensive index.html</span>
+            <span class="xvrlui-badge xvrlui-badge--warning">in review</span>
+          </li>
+        </ul>
+      </div>
+
+      <h3 class="demo-sub">Badges, chips &amp; avatars</h3>
+      <div class="demo-block">
+        <div class="demo-row">
+          <span class="demo-label">Badges</span>
+          <span class="xvrlui-badge">default</span>
+          <span class="xvrlui-badge xvrlui-badge--success">success</span>
+          <span class="xvrlui-badge xvrlui-badge--warning">warning</span>
+          <span class="xvrlui-badge xvrlui-badge--danger">danger</span>
+        </div>
+        <div class="demo-row">
+          <span class="demo-label">Chips</span>
+          <span class="xvrlui-chip">sass</span>
+          <span class="xvrlui-chip">a11y</span>
+          <button class="xvrlui-chip" type="button" aria-pressed="true">fluid</button>
+          <button class="xvrlui-chip" type="button" aria-pressed="false">rtl</button>
+        </div>
+        <div class="demo-row">
+          <span class="demo-label">Avatars</span>
+          <span class="xvrlui-avatar xvrlui-avatar--sm" aria-label="Ada Lovelace">AL</span>
+          <span class="xvrlui-avatar" aria-label="Grace Hopper">GH</span>
+          <span class="xvrlui-avatar xvrlui-avatar--lg" aria-label="Linus Torvalds">LT</span>
+          <span class="xvrlui-avatar xvrlui-avatar--square" aria-label="Square avatar">KV</span>
+        </div>
+      </div>
+
+      <h3 class="demo-sub">Progress, spinner, skeleton &amp; placeholder</h3>
+      <div class="demo-block">
+        <div class="xvrlui-field" style="gap: 0.5rem;">
+          <label for="prog1">Upload progress · 62%</label>
+          <progress class="xvrlui-progress" id="prog1" value="62" max="100">62%</progress>
+        </div>
+        <div class="xvrlui-field" style="gap: 0.5rem; margin-top: 0.75rem;">
+          <label for="prog2">Success · 100%</label>
+          <progress class="xvrlui-progress xvrlui-progress--success" id="prog2" value="100" max="100">100%</progress>
+        </div>
+        <div class="demo-row" style="margin-top: 0.75rem;">
+          <span class="demo-label">Spinners</span>
+          <span class="xvrlui-spinner" role="status" aria-label="Loading"></span>
+          <span class="xvrlui-spinner xvrlui-spinner--lg" role="status" aria-label="Loading"></span>
+        </div>
+        <div class="demo-row" style="margin-top: 0.75rem; align-items: flex-start;">
+          <span class="demo-label">Skeleton</span>
+          <div class="xvrlui-stack" style="--xvrlui-stack-gap: 0.5rem; flex: 1; min-width: 12rem;">
+            <span class="xvrlui-skeleton xvrlui-skeleton--title"></span>
+            <span class="xvrlui-skeleton xvrlui-skeleton--text"></span>
+            <span class="xvrlui-skeleton xvrlui-skeleton--text" style="width: 60%;"></span>
+            <span class="xvrlui-cluster" style="--xvrlui-cluster-gap: 0.75rem;">
+              <span class="xvrlui-skeleton xvrlui-skeleton--avatar"></span>
+              <span class="xvrlui-skeleton" style="width: 8rem; height: 0.875em;"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEEDBACK: alert, toast, tooltip, popover -->
+    <section class="demo-section" id="feedback" aria-labelledby="feedbackTitle">
+      <h2 class="demo-section__title" id="feedbackTitle">Feedback — alerts, toasts, tooltips, popovers</h2>
+
+      <h3 class="demo-sub">Alerts</h3>
+      <div class="xvrlui-stack" style="--xvrlui-stack-gap: 0.75rem;">
+        <div class="xvrlui-alert" role="note">
+          <div class="xvrlui-alert__content"><strong>Heads up.</strong> The 1.0.8 release is a drop-in replacement
+            for earlier 1.0.x patches.</div>
+        </div>
+        <div class="xvrlui-alert xvrlui-alert--success" role="status">
+          <div class="xvrlui-alert__content"><strong>Success.</strong> Dist rebuilt with zero warnings.</div>
+        </div>
+        <div class="xvrlui-alert xvrlui-alert--warning" role="note">
+          <div class="xvrlui-alert__content"><strong>Warning.</strong> Run the WebKit + screen-reader gates in your
+            target environment.</div>
+        </div>
+        <div class="xvrlui-alert xvrlui-alert--danger" role="alert">
+          <div class="xvrlui-alert__content"><strong>Error.</strong> This is what a danger alert looks like.</div>
+        </div>
+      </div>
+
+      <h3 class="demo-sub">Toasts</h3>
+      <p class="demo-section__intro">Toasts are announced via an
+        <code>aria-live="polite"</code> region and auto-dismiss after 5s
+        (assertive variant uses <code>role="alert"</code>).
+      </p>
+      <div class="demo-row">
+        <button class="xvrlui-btn xvrlui-btn--outline" type="button" data-demo-toast="Saved draft.||default">Toast:
+          default</button>
+        <button class="xvrlui-btn xvrlui-btn--outline" type="button" data-demo-toast="Settings updated.||success">Toast:
+          success</button>
+        <button class="xvrlui-btn xvrlui-btn--outline" type="button"
+          data-demo-toast="Storage almost full.||warning">Toast: warning</button>
+        <button class="xvrlui-btn xvrlui-btn--outline" type="button"
+          data-demo-toast="Upload failed. Retry?||danger||assertive">Toast: danger (assertive)</button>
+      </div>
+
+      <h3 class="demo-sub">Tooltip &amp; popover</h3>
+      <div class="demo-block">
+        <div class="demo-row">
+          <span class="demo-label">Tooltip</span>
+          <button class="xvrlui-btn xvrlui-btn--outline" type="button" data-tooltip="Fluid typography via clamp()">Hover
+            or focus me</button>
+          <span tabindex="0" class="xvrlui-chip" data-tooltip="Chips can be keyboard-focusable">Focusable chip</span>
+        </div>
+        <div class="demo-row">
+          <span class="demo-label">Popover</span>
+          <div class="xvrlui-popover" data-xvrlui-popover>
+            <button class="xvrlui-btn xvrlui-btn--outline" type="button" data-xvrlui-popover-trigger
+              aria-expanded="false" aria-haspopup="dialog">Open popover</button>
+            <div class="xvrlui-popover__panel" data-xvrlui-popover-panel hidden>
+              <p style="margin: 0 0 0.5rem;"><strong>Dismissible popover</strong></p>
+              <p style="margin: 0; color: var(--xvrlui-color-muted, #625e6a); font-size: 0.875rem;">Press <kbd>Esc</kbd>
+                or click outside to close.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVIGATION: nav/navbar (in header), breadcrumb, tabs, pagination, menu -->
+    <section class="demo-section" id="navigation" aria-labelledby="navTitle">
+      <h2 class="demo-section__title" id="navTitle">Navigation — breadcrumb, tabs, pagination, menu</h2>
+      <p class="demo-section__intro">The sticky bar at the top of this page is
+        the <strong>navbar</strong> (built on <code>xvrlui-nav</code>). The
+        “Sections” button in it is the <strong>menu</strong> (a
+        <code>xvrlui-dropdown</code> with <code>role="menu"</code>).
+      </p>
+
+      <h3 class="demo-sub">Breadcrumb</h3>
+      <nav class="xvrlui-breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="#main">Home</a></li>
+          <li><a href="#navigation">Navigation</a></li>
+          <li aria-current="page">Demo</li>
+        </ol>
+      </nav>
+
+      <h3 class="demo-sub">Tabs (interactive)</h3>
+      <div data-xvrlui-tabs>
+        <div class="xvrlui-tabs" role="tablist" aria-label="Account tabs">
+          <button class="xvrlui-tabs__tab" type="button" data-xvrlui-tab="profile" role="tab"
+            aria-selected="true">Profile</button>
+          <button class="xvrlui-tabs__tab" type="button" data-xvrlui-tab="security" role="tab" aria-selected="false"
+            tabindex="-1">Security</button>
+          <button class="xvrlui-tabs__tab" type="button" data-xvrlui-tab="billing" role="tab" aria-selected="false"
+            tabindex="-1">Billing</button>
+        </div>
+        <div class="xvrlui-panel" data-xvrlui-tab-panel="profile" role="tabpanel" tabindex="0"
+          style="margin-top: 0.75rem;">
+          <p style="margin: 0;">Profile settings live here. Use <kbd>←</kbd>/<kbd>→</kbd>, <kbd>Home</kbd> and
+            <kbd>End</kbd> to move between tabs.</p>
+        </div>
+        <div class="xvrlui-panel" data-xvrlui-tab-panel="security" role="tabpanel" tabindex="0" hidden
+          style="margin-top: 0.75rem;">
+          <p style="margin: 0;">Security and password preferences live here.</p>
+        </div>
+        <div class="xvrlui-panel" data-xvrlui-tab-panel="billing" role="tabpanel" tabindex="0" hidden
+          style="margin-top: 0.75rem;">
+          <p style="margin: 0;">Billing and invoices live here.</p>
+        </div>
+      </div>
+
+      <h3 class="demo-sub">Pagination</h3>
+      <nav class="xvrlui-pagination" aria-label="Pagination">
+        <a class="xvrlui-pagination__item" href="#" aria-disabled="true" aria-label="Previous page">‹</a>
+        <a class="xvrlui-pagination__item" href="#" aria-current="page" aria-label="Page 1">1</a>
+        <a class="xvrlui-pagination__item" href="#" aria-label="Page 2">2</a>
+        <a class="xvrlui-pagination__item" href="#" aria-label="Page 3">3</a>
+        <a class="xvrlui-pagination__item" href="#" aria-label="Page 4">4</a>
+        <a class="xvrlui-pagination__item" href="#" aria-label="Next page">›</a>
+      </nav>
+
+      <h3 class="demo-sub">Vertical nav (menu pattern)</h3>
+      <nav class="xvrlui-nav" aria-label="Section menu"
+        style="flex-direction: column; align-items: stretch; width: fit-content;">
+        <a class="xvrlui-nav__link" href="#typography" aria-current="page">Typography</a>
+        <a class="xvrlui-nav__link" href="#actions">Actions</a>
+        <a class="xvrlui-nav__link" href="#data">Data</a>
+        <a class="xvrlui-nav__link" href="#forms">Forms</a>
+      </nav>
+    </section>
+
+    <!-- OVERLAYS: modal/dialog, dropdown, offcanvas, accordion -->
+    <section class="demo-section" id="overlays" aria-labelledby="overlaysTitle">
+      <h2 class="demo-section__title" id="overlaysTitle">Overlays — dialog, dropdown, offcanvas, accordion</h2>
+
+      <h3 class="demo-sub">Modal dialog</h3>
+      <div class="demo-row">
+        <button class="xvrlui-btn xvrlui-btn--primary" type="button" data-xvrlui-dialog-open="#modalDemo">Open
+          modal</button>
+      </div>
+      <dialog class="xvrlui-dialog" id="modalDemo" data-xvrlui-dialog data-xvrlui-close-backdrop
+        aria-labelledby="modalTitle">
+        <header class="xvrlui-dialog__header">
+          <h3 id="modalTitle" style="margin: 0; font-size: var(--xvrlui-font-size-xl);">Delete project?</h3>
+          <button class="xvrlui-icon-btn xvrlui-icon-btn--sm" type="button" data-xvrlui-dialog-close
+            aria-label="Close dialog"><span aria-hidden="true">✕</span></button>
+        </header>
+        <div class="xvrlui-dialog__body">
+          <p style="margin: 0;">This action cannot be undone. The dialog traps focus and restores it to the opener on
+            close. Press <kbd>Esc</kbd> to dismiss.</p>
+        </div>
+        <footer class="xvrlui-dialog__footer">
+          <button class="xvrlui-btn xvrlui-btn--ghost" type="button" data-xvrlui-dialog-close">Cancel</button>
+          <button class="xvrlui-btn xvrlui-btn--danger" type="button" data-xvrlui-dialog-close>Delete</button>
+        </footer>
+      </dialog>
+
+      <h3 class="demo-sub">Dropdown (menu)</h3>
+      <div class="xvrlui-dropdown" data-xvrlui-dropdown>
+        <button class="xvrlui-btn xvrlui-btn--outline" type="button" data-xvrlui-dropdown-toggle aria-haspopup="menu"
+          aria-expanded="false">
+          Actions <span aria-hidden="true">▾</span>
+        </button>
+        <div class="xvrlui-dropdown__menu" data-xvrlui-dropdown-menu hidden role="menu">
+          <button class="xvrlui-dropdown__item" type="button" role="menuitem"
+            data-xvrlui-dropdown-dismiss>Rename</button>
+          <button class="xvrlui-dropdown__item" type="button" role="menuitem"
+            data-xvrlui-dropdown-dismiss>Duplicate</button>
+          <button class="xvrlui-dropdown__item" type="button" role="menuitem" data-xvrlui-dropdown-dismiss>Move
+            to…</button>
+          <button class="xvrlui-dropdown__item" type="button" role="menuitem" data-xvrlui-dropdown-dismiss
+            aria-disabled="true">Archive</button>
+        </div>
+      </div>
+
+      <h3 class="demo-sub">Offcanvas drawer</h3>
+      <div class="demo-row">
+        <button class="xvrlui-btn xvrlui-btn--outline" type="button" data-xvrlui-dialog-open="#drawerDemo">Open
+          offcanvas</button>
+      </div>
+      <dialog class="xvrlui-drawer" id="drawerDemo" data-xvrlui-dialog data-xvrlui-close-backdrop
+        aria-labelledby="drawerTitle">
+        <header class="xvrlui-dialog__header">
+          <h3 id="drawerTitle" style="margin: 0; font-size: var(--xvrlui-font-size-xl);">Filters</h3>
+          <button class="xvrlui-icon-btn xvrlui-icon-btn--sm" type="button" data-xvrlui-dialog-close
+            aria-label="Close drawer"><span aria-hidden="true">✕</span></button>
+        </header>
+        <div class="xvrlui-dialog__body">
+          <p style="margin: 0 0 0.75rem;">The drawer reuses NYXUI's dialog JS for focus trapping and dismissal. It
+            slides in from the inline-end edge.</p>
+          <div class="xvrlui-check-group">
+            <label class="xvrlui-check"><input type="checkbox" checked> Active only</label>
+            <label class="xvrlui-check"><input type="checkbox"> Has errors</label>
+            <label class="xvrlui-check"><input type="checkbox"> Archived</label>
+          </div>
+        </div>
+        <footer class="xvrlui-dialog__footer">
+          <button class="xvrlui-btn xvrlui-btn--ghost" type="button" data-xvrlui-dialog-close">Cancel</button>
+          <button class="xvrlui-btn xvrlui-btn--primary" type="button" data-xvrlui-dialog-close">Apply</button>
+        </footer>
+      </dialog>
+
+      <h3 class="demo-sub">Accordion</h3>
+      <div class="xvrlui-accordion" data-xvrlui-accordion>
+        <h4 style="margin: 0; font-size: inherit;">
+          <button class="xvrlui-accordion__trigger" type="button" data-xvrlui-accordion-trigger aria-expanded="true"
+            aria-controls="accPanel1" id="accTrigger1">
+            What changed in the 1.0.x line? <span aria-hidden="true">+</span>
+          </button>
+        </h4>
+        <div class="xvrlui-accordion__panel" id="accPanel1" role="region" aria-labelledby="accTrigger1">
+          <p style="margin: 0;">Fluid <code>clamp()</code> font-sizes, <code>em</code> breakpoints, <code>rem</code>
+            spacing, auto dark mode, forced-colors support, compliance docs and this demo.</p>
+        </div>
+      </div>
+      <div class="xvrlui-accordion" data-xvrlui-accordion>
+        <h4 style="margin: 0; font-size: inherit;">
+          <button class="xvrlui-accordion__trigger" type="button" data-xvrlui-accordion-trigger aria-expanded="false"
+            aria-controls="accPanel2" id="accTrigger2">
+            Is it a drop-in replacement? <span aria-hidden="true">+</span>
+          </button>
+        </h4>
+        <div class="xvrlui-accordion__panel" id="accPanel2" role="region" aria-labelledby="accTrigger2" hidden>
+          <p style="margin: 0;">Yes — every class name, <code>data-xvrlui-*</code> attribute and token name is
+            unchanged; only the underlying values became fluid.</p>
+        </div>
+      </div>
+      <div class="xvrlui-accordion" data-xvrlui-accordion>
+        <h4 style="margin: 0; font-size: inherit;">
+          <button class="xvrlui-accordion__trigger" type="button" data-xvrlui-accordion-trigger aria-expanded="false"
+            aria-controls="accPanel3" id="accTrigger3">
+            Does it collect any data? <span aria-hidden="true">+</span>
+          </button>
+        </h4>
+        <div class="xvrlui-accordion__panel" id="accPanel3" role="region" aria-labelledby="accTrigger3" hidden>
+          <p style="margin: 0;">No. Zero runtime network requests, zero persistence. See.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SURFACES: card, panel -->
+    <section class="demo-section" id="surfaces" aria-labelledby="surfacesTitle">
+      <h2 class="demo-section__title" id="surfacesTitle">Surfaces — cards &amp; panels</h2>
+      <div class="xvrlui-grid-auto" style="--xvrlui-grid-min: 16rem;">
+        <article class="xvrlui-card">
+          <div class="xvrlui-card__media"
+            style="background: linear-gradient(135deg, var(--xvrlui-color-lilac), var(--xvrlui-color-field)); min-height: 6rem;"
+            aria-hidden="true"></div>
+          <div class="xvrlui-card__header">
+            <h3 style="margin: 0; font-size: var(--xvrlui-font-size-lg);">Fluid tokens</h3><span
+              class="xvrlui-badge xvrlui-badge--success">new</span>
+          </div>
+          <div class="xvrlui-card__body">
+            <p style="margin: 0;">Every font-size is a <code>clamp()</code>. Resizing the root font reflows the whole
+              card.</p>
+          </div>
+          <div class="xvrlui-card__footer"><button class="xvrlui-btn xvrlui-btn--sm xvrlui-btn--outline"
+              type="button">Details</button></div>
+        </article>
+        <article class="xvrlui-card xvrlui-card--interactive">
+          <div class="xvrlui-card__header">
+            <h3 style="margin: 0; font-size: var(--xvrlui-font-size-lg);">Interactive card</h3><span
+              class="xvrlui-avatar xvrlui-avatar--sm" aria-label="Author">GH</span>
+          </div>
+          <div class="xvrlui-card__body">
+            <p style="margin: 0;">Hover lifts the card with a pixel shadow; the transform stays in <code>px</code> by
+              design.</p>
+          </div>
+          <div class="xvrlui-card__footer"><button class="xvrlui-btn xvrlui-btn--sm xvrlui-btn--ghost"
+              type="button">Open</button></div>
+        </article>
+        <section class="xvrlui-panel">
+          <h3 style="margin: 0 0 0.5rem; font-size: var(--xvrlui-font-size-lg);">Panel</h3>
+          <p style="margin: 0;">A flat surface for grouping related controls or copy. Pads fluidly via
+            <code>clamp()</code>.</p>
+          <hr class="xvrlui-divider">
+          <div class="xvrlui-cluster" style="justify-content: flex-end;">
+            <button class="xvrlui-btn xvrlui-btn--sm" type="button">Action</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- FORMS -->
+    <section class="demo-section" id="forms" aria-labelledby="formsTitle">
+      <h2 class="demo-section__title" id="formsTitle">Forms — input, select, checkbox, radio, switch, range,
+        file-upload, validation, password</h2>
+
+      <!-- Color-mode toggle lives inside the form section so its aria-pressed state is visible. -->
+      <div class="demo-block" style="margin-bottom: 1rem;">
+        <span class="demo-label" style="display: block; margin-bottom: 0.5rem;">Color mode</span>
+        <div class="xvrlui-cluster" role="group" aria-label="Color mode">
+          <button class="xvrlui-btn xvrlui-btn--outline xvrlui-btn--sm" type="button" data-theme="visual-qr"
+            aria-pressed="true">Light</button>
+          <button class="xvrlui-btn xvrlui-btn--outline xvrlui-btn--sm" type="button" data-theme="dark"
+            aria-pressed="false">Dark</button>
+          <button class="xvrlui-btn xvrlui-btn--outline xvrlui-btn--sm" type="button" data-theme="ocean"
+            aria-pressed="false">Ocean</button>
+        </div>
+      </div>
+
+      <form class="xvrlui-form" data-xvrlui-validate novalidate>
+        <div class="xvrlui-field">
+          <label class="xvrlui-label" for="fullName">Full name <span class="xvrlui-required"
+              aria-hidden="true">*</span></label>
+          <input class="xvrlui-input" id="fullName" name="fullName" type="text" required minlength="2"
+            autocomplete="name" data-xvrlui-required-message="Please enter your full name." data-xvrlui-touched="false">
+          <p class="xvrlui-help">Used to address you in the demo.</p>
+          <p class="xvrlui-error-message" data-xvrlui-error-message hidden></p>
+        </div>
+
+        <div class="xvrlui-field">
+          <label class="xvrlui-label" for="email">Email <span class="xvrlui-required"
+              aria-hidden="true">*</span></label>
+          <input class="xvrlui-input" id="email" name="email" type="email" required autocomplete="email"
+            data-xvrlui-required-message="Email is required."
+            data-xvrlui-type-message="Please enter a valid email address.">
+          <p class="xvrlui-error-message" data-xvrlui-error-message hidden></p>
+        </div>
+
+        <div class="xvrlui-input-group" style="max-width: 24rem;">
+          <span class="xvrlui-input-addon">@</span>
+          <input class="xvrlui-input" id="handle" name="handle" type="text" placeholder="username"
+            aria-label="Username handle">
+        </div>
+
+        <div class="xvrlui-field">
+          <label class="xvrlui-label" for="plan">Plan</label>
+          <select class="xvrlui-select" id="plan" name="plan">
+            <option>Free</option>
+            <option>Pro</option>
+            <option>Team</option>
+            <option>Enterprise</option>
+          </select>
+        </div>
+
+        <div class="xvrlui-field">
+          <label class="xvrlui-label" for="bio">Bio</label>
+          <textarea class="xvrlui-textarea" id="bio" name="bio" maxlength="160"
+            placeholder="Tell us about yourself (max 160 chars)"></textarea>
+          <p class="xvrlui-help">160 characters maximum.</p>
+        </div>
+
+        <!-- Floating label -->
+        <div class="xvrlui-floating-field">
+          <input class="xvrlui-input" id="company" name="company" type="text" placeholder=" "
+            autocomplete="organization">
+          <label class="xvrlui-floating-label" for="company">Company (optional)</label>
+        </div>
+
+        <!-- Password with toggle -->
+        <div class="xvrlui-field">
+          <label class="xvrlui-label" for="password">Password <span class="xvrlui-required"
+              aria-hidden="true">*</span></label>
+          <div class="xvrlui-input-group">
+            <input class="xvrlui-input" id="password" name="password" type="password" required minlength="8"
+              autocomplete="new-password" data-xvrlui-required-message="Password is required."
+              data-xvrlui-touched="false">
+            <button class="xvrlui-btn xvrlui-btn--outline" type="button" data-xvrlui-password-toggle="password"
+              data-xvrlui-show-label="Show password" data-xvrlui-hide-label="Hide password" aria-pressed="false"
+              aria-label="Show password">Show</button>
+          </div>
+          <p class="xvrlui-help">At least 8 characters. The toggle flips between text and password.</p>
+        </div>
+
+        <!-- Checkboxes & radios -->
+        <fieldset class="xvrlui-fieldset">
+          <legend class="xvrlui-legend">Preferences</legend>
+          <div class="xvrlui-check-group">
+            <label class="xvrlui-check"><input type="checkbox" name="newsletter" checked> Send me release notes</label>
+            <label class="xvrlui-check"><input type="checkbox" name="beta"> Opt into beta builds</label>
+            <label class="xvrlui-check"><input type="checkbox" name="terms" required> I accept the terms <span
+                class="xvrlui-required" aria-hidden="true">*</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="xvrlui-fieldset">
+          <legend class="xvrlui-legend">Default theme</legend>
+          <div class="xvrlui-radio-group xvrlui-radio-group--inline">
+            <label class="xvrlui-radio"><input type="radio" name="preftheme" value="visual-qr" checked> Light</label>
+            <label class="xvrlui-radio"><input type="radio" name="preftheme" value="dark"> Dark</label>
+            <label class="xvrlui-radio"><input type="radio" name="preftheme" value="ocean"> Ocean</label>
+          </div>
+        </fieldset>
+
+        <!-- Switches -->
+        <div class="xvrlui-stack" style="--xvrlui-stack-gap: 0.75rem;">
+          <label class="xvrlui-switch"><input type="checkbox" checked><span class="xvrlui-switch__track"
+              aria-hidden="true"></span>Auto dark mode on load</label>
+          <label class="xvrlui-switch"><input type="checkbox"><span class="xvrlui-switch__track"
+              aria-hidden="true"></span>Reduce motion in demo</label>
+        </div>
+
+        <!-- Range -->
+        <div class="xvrlui-field">
+          <label class="xvrlui-label" for="volume">Volume <span class="xvrlui-range-meta" style="display:inline;">—
+              current: <output for="volume" id="volumeOut">60</output></span></label>
+          <input class="xvrlui-range" id="volume" name="volume" type="range" min="0" max="100" value="60">
+        </div>
+
+        <!-- File upload -->
+        <div class="xvrlui-file">
+          <label class="xvrlui-label" for="avatar">Avatar</label>
+          <input class="xvrlui-file__input" id="avatar" name="avatar" type="file" data-xvrlui-file-input
+            data-xvrlui-dropzone="#avatarDrop" data-xvrlui-file-list="#avatarList" accept="image/*">
+          <label class="xvrlui-file__trigger" for="avatar">Choose file…</label>
+          <div class="xvrlui-file__dropzone" id="avatarDrop" data-xvrlui-file-dropzone>
+            <strong>Drop your avatar here</strong>
+            <span style="color: var(--xvrlui-color-muted, #625e6a); font-size: 0.8125rem;">or click “Choose file…”
+              above</span>
+          </div>
+          <ul class="xvrlui-file__list" id="avatarList" aria-label="Selected files"></ul>
+        </div>
+
+        <div class="xvrlui-form-actions xvrlui-form-actions--end">
+          <button class="xvrlui-btn xvrlui-btn--ghost" type="reset">Reset</button>
+          <button class="xvrlui-btn xvrlui-btn--primary" type="submit">Create account</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Toast region (created automatically by the runtime, but declared here for explicitness). -->
+  <div class="xvrlui-toast-region" data-xvrlui-toast-region aria-label="Notifications" aria-live="polite"
+    aria-relevant="additions"></div>
+
+  <footer class="demo-footer">
+    <div class="xvrlui-container" style="--xvrlui-container-max: 72rem;">
+      <div class="xvrlui-cluster" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <p style="margin: 0 0 0.25rem;"><strong>Nyxvirali UI Framework</strong> v1.0.8 · remediation release ·
+            2026-12-22</p>
+          <p style="margin: 0;">MIT © Nyxvirali UI Framework Contributors. Zero runtime dependencies. Zero data
+            collection. WCAG 2.2 AA target.</p>
+        </div>
+        <nav class="xvrlui-nav" aria-label="Compliance documents">
+          <a class="xvrlui-nav__link" href="../README.md">README</a>
+          <a class="xvrlui-nav__link" href="../SECURITY.md">Security</a>
+          <a class="xvrlui-nav__link" href="../THIRD_PARTY_LICENSES.md">Licenses</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!--
+    Initialize the real Nyxvirali UI Framework runtime and wire up the demo-only controls.
+    dist/js/nyxui.bundle.js is the framework's runtime (core/dom, core/nyxui,
+    core/theme-manager, every component and form module) concatenated in
+    dependency order with their ES `import`/`export` statements stripped, so
+    it loads as a classic <script> from file:// in every browser (Chrome,
+    Firefox, Safari, Edge) — no local server or --allow-file-access-from-files
+    flag needed. The bundle exposes window.NyxUI (with .init/.destroy/.toast
+    /.theme) and window.NyxThemeManager.
+  -->
+  <script src="../dist/js/nyxui.bundle.js"></script>
+  <script>
+    const nojsNotice = document.getElementById('nojsNotice');
+    try {
+      const NyxUI = window.NyxUI;
+      if (!NyxUI) throw new Error('Nyxvirali UI Framework bundle did not load');
+      const api = NyxUI.init(document);
+
+      // Runtime booted — hide the no-JS notice.
+      if (nojsNotice) nojsNotice.hidden = true;
+
+      // --- Color-mode toggle (aria-pressed state) ---
+      const themeButtons = document.querySelectorAll('[data-theme]');
+      const reflectTheme = (name) => {
+        themeButtons.forEach((btn) => {
+          const active = btn.getAttribute('data-theme') === name;
+          btn.setAttribute('aria-pressed', String(active));
+        });
+      };
+      // Pick an initial theme that matches the system preference if no explicit choice.
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const initialTheme = prefersDark ? 'dark' : 'visual-qr';
+      api.theme.setTheme(initialTheme);
+      reflectTheme(initialTheme);
+      themeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const name = btn.getAttribute('data-theme');
+          api.theme.setTheme(name);
+          reflectTheme(name);
+        });
+      });
+
+      // --- Fluid font-size demo control (demo-only; overrides :root inline) ---
+      const root = document.documentElement;
+      const fsRange = document.getElementById('fsRange');
+      const fsValue = document.getElementById('fsValue');
+      const fsReset = document.getElementById('fsReset');
+      const setRootFont = (px) => {
+        root.style.fontSize = px + 'px';
+        fsValue.textContent = px + 'px';
+        fsRange.setAttribute('aria-valuenow', String(px));
+      };
+      fsRange.addEventListener('input', () => setRootFont(Number(fsRange.value)));
+      fsReset.addEventListener('click', () => {
+        root.style.fontSize = '';
+        fsRange.value = 16;
+        fsValue.textContent = '16px (browser default)';
+        fsRange.setAttribute('aria-valuenow', '16');
+      });
+
+      // --- RTL / LTR toggle ---
+      const rtlBtn = document.getElementById('rtlToggle');
+      const syncRtl = () => {
+        const rtl = root.getAttribute('dir') === 'rtl';
+        rtlBtn.setAttribute('aria-pressed', String(rtl));
+        rtlBtn.setAttribute('aria-label', rtl ? 'Switch to left-to-right layout' : 'Switch to right-to-left layout');
+      };
+      rtlBtn.addEventListener('click', () => {
+        root.setAttribute('dir', root.getAttribute('dir') === 'rtl' ? 'ltr' : 'rtl');
+        syncRtl();
+      });
+      syncRtl();
+
+      // --- Toast triggers ---
+      // data-demo-toast="message||variant||assertive?"
+      document.querySelectorAll('[data-demo-toast]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [message, variant, assertive] = btn.getAttribute('data-demo-toast').split('||');
+          api.toast(message || 'Hello from Nyxvirali UI Framework', {
+            variant: variant || undefined,
+            assertive: assertive === 'assertive',
+            duration: variant === 'danger' ? 8000 : 5000,
+            closeLabel: 'Dismiss'
+          });
+        });
+      });
+
+      // --- Range output mirror ---
+      const volume = document.getElementById('volume');
+      const volumeOut = document.getElementById('volumeOut');
+      if (volume && volumeOut) volume.addEventListener('input', () => { volumeOut.textContent = volume.value; });
+
+      // --- Reduce-motion demo switch ---
+      const reduceSwitch = document.querySelector('label.xvrlui-switch input[type="checkbox"]:not(:checked)');
+      if (reduceSwitch) {
+        reduceSwitch.addEventListener('change', () => {
+          root.style.setProperty('--xvrlui-duration-fast', reduceSwitch.checked ? '0.01ms' : '');
+          root.style.setProperty('--xvrlui-duration-base', reduceSwitch.checked ? '0.01ms' : '');
+          root.style.setProperty('--xvrlui-duration-slow', reduceSwitch.checked ? '0.01ms' : '');
+        });
+      }
+
+      console.log('Nyxvirali UI Framework demo initialized — NyxUI.version =', NyxUI.version);
+    } catch (err) {
+      // The classic bundle failed to load or NyxUI.init threw. Leave the
+      // no-JS notice visible so the user knows why the controls are inert.
+      console.warn('Nyxvirali UI Framework runtime could not be initialized. Check that ../dist/js/nyxui.bundle.js is present next to this demo file.', err);
+    }
+  </script>
+</body>
+
+</html>

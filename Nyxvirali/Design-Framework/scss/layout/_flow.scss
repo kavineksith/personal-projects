@@ -1,0 +1,37 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+@layer nyxdf.layout {
+  /// Vertical rhythm with lobotomised owl — no margin bookkeeping.
+  .flow > * + * { margin-block-start: var(--nyxdf-flow, 1em); }
+  .flow--sm > * + * { --nyxdf-flow: #{map.get($spacers, 2)}; }
+  .flow--lg > * + * { --nyxdf-flow: #{map.get($spacers, 5)}; }
+
+  /// Stack: vertical flex.
+  .stack {
+    display: flex; flex-direction: column; gap: var(--nyxdf-stack, 1rem);
+  }
+  .stack--sm { --nyxdf-stack: #{map.get($spacers, 2)}; }
+  .stack--lg { --nyxdf-stack: #{map.get($spacers, 5)}; }
+
+  /// Cluster: horizontal wrapping group.
+  .cluster {
+    display: flex; flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nyxdf-cluster, 1rem);
+  }
+  .cluster--between { justify-content: space-between; }
+  .cluster--center  { justify-content: center; }
+  .cluster--sm { --nyxdf-cluster: #{map.get($spacers, 2)}; }
+
+  /// Sidebar: intrinsically responsive two-pane layout (no media query).
+  .sidebar {
+    display: flex; flex-wrap: wrap; gap: var(--nyxdf-gutter);
+    > :first-child { flex-basis: var(--nyxdf-sidebar-width, 20rem); flex-grow: 1; }
+    > :last-child  { flex-basis: 0; flex-grow: 999; min-inline-size: 55%; }
+  }
+
+  /// Switcher: switches from row to column below a width.
+  .switcher { display: flex; flex-wrap: wrap; gap: var(--nyxdf-gutter); }
+  .switcher > * { flex-grow: 1; flex-basis: calc((var(--nyxdf-switch-at, 30rem) - 100%) * 999); }
+}

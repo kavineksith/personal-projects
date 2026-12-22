@@ -1,0 +1,167 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  // ── Avatar ─────────────────────────────────────────────────────────────
+  .nyxdf-avatar {
+    --_size: 2.5rem;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--_size);
+    height: var(--_size);
+    border-radius: 50%;
+    background: var(--nyxdf-surface-sunken);
+    color: var(--nyxdf-text);
+    font-weight: 600;
+    font-size: calc(var(--_size) * 0.4);
+    overflow: hidden;
+    flex: 0 0 auto;
+
+    > img { width: 100%; height: 100%; object-fit: cover; }
+
+    &.nyxdf-avatar-sm  { --_size: 1.75rem; }
+    &.nyxdf-avatar-lg  { --_size: 3.5rem; }
+    &.nyxdf-avatar-xl  { --_size: 5rem; }
+    &.nyxdf-avatar-square { border-radius: var(--nyxdf-radius-sm); }
+
+    .nyxdf-avatar-status {
+      position: absolute;
+      inset-block-end: 0; inset-inline-end: 0;
+      width: 30%; height: 30%;
+      border-radius: 50%;
+      background: var(--nyxdf-success);
+      border: 0.125rem solid var(--nyxdf-surface);
+    }
+  }
+  .nyxdf-avatar-group { display: inline-flex;
+    .nyxdf-avatar {
+      margin-inline-start: calc(var(--_size) * -0.25);
+      border: 0.125rem solid var(--nyxdf-surface);
+      &:first-child { margin-inline-start: 0; }
+    }
+  }
+
+  // ── Avatar stack (overlapping, RTL-safe) ────────────────────────────
+  // v3.0.8: the class existed in demos but had no styles — avatars sat
+  // side by side. Overlap uses logical offsets so [dir=rtl] mirrors it.
+  // two-letter initials at calc(size * .4) centre width rode the next
+  // circle's border edge (the trailing letter grazed the seam). Stepped
+  // to -0.2: still reads as a stack, initials keep ~2.5px optical clearance.
+  .nyxdf-avatar-stack { display: inline-flex;
+    .nyxdf-avatar {
+      border: 0.125rem solid var(--nyxdf-surface-raised);
+      &:not(:first-child) {
+        margin-inline-start: calc(var(--_size) * -0.2);
+        z-index: 1;
+      }
+      &:hover { z-index: 2; }
+    }
+  }
+
+  // v3.0.8: status colour variants (avatar-primary etc.) — used by demos
+  // and QA pages; fills pair with their on-* tokens for contrast.
+  @each $name, $color in $theme-colors {
+    .nyxdf-avatar-#{$name} {
+      $on-token: var(--nyxdf-on-primary);
+      @if $name == "success" or $name == "warning" or $name == "danger" or $name == "info" { $on-token: var(--nyxdf-on-#{$name}); }
+      background: var(--nyxdf-#{$name});
+      color: #{$on-token};
+    }
+    .nyxdf-avatar-#{$name}-soft {
+      background: color-mix(in srgb, var(--nyxdf-#{$name}) 16%, var(--nyxdf-surface-raised));
+      color: var(--nyxdf-#{$name}-text, var(--nyxdf-#{$name}));
+    }
+  }
+  // avatar-light pairs near-white bg with near-white on-primary — force ink text.
+  .nyxdf-avatar-light { color: var(--nyxdf-text); }
+  .nyxdf-avatar-light-soft { background: var(--nyxdf-surface-sunken); color: var(--nyxdf-text-muted); }
+
+  // ── Chip / Tag ─────────────────────────────────────────────────────────
+  .nyxdf-chip {
+    --_bg: var(--nyxdf-surface-sunken);
+    --_fg: var(--nyxdf-text);
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    padding-block: .25rem;
+    padding-inline: .75rem .5rem;
+    font-size: var(--nyxdf-fs-xs);
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--_fg);
+    background: var(--_bg);
+    border: 0.0625rem solid var(--nyxdf-border);
+    border-radius: var(--nyxdf-radius-pill);
+    // long token. Chips wrap under pressure; short chips never do.
+    white-space: normal;
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+    max-inline-size: 100%;
+
+    .nyxdf-chip-x, .nyxdf-chip-remove {
+      width: 1rem; height: 1rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      background: transparent;
+      color: currentcolor;
+      opacity: 60%;
+      cursor: pointer;
+      @include transition(opacity, background-color, color);
+      @include hover { opacity: 100%; background: color-mix(in srgb, currentcolor 15%, transparent); }
+      @include focus-ring($width: 0.0625rem);
+    }
+
+    @each $name, $color in $theme-colors {
+      &.nyxdf-chip-#{$name} {
+        $on-token: var(--nyxdf-on-primary);
+        @if $name == "success" or $name == "warning" or $name == "danger" or $name == "info" { $on-token: var(--nyxdf-on-#{$name}); }
+
+        --_bg: var(--nyxdf-#{$name});
+        --_fg: #{$on-token};
+        border-color: transparent;
+      }
+    }
+    &.nyxdf-chip-light { --_fg: var(--nyxdf-text); }
+    &.nyxdf-chip-outline { --_bg: transparent; border-color: var(--nyxdf-border-strong); }
+  }
+
+  // ── Tag input ──────────────────────────────────────────────────────────
+  .nyxdf-tag-input {
+    display: flex; flex-wrap: wrap; gap: .375rem; align-items: center;
+    padding: .375rem .5rem;
+    min-height: var(--nyxdf-control-height);
+    // v3.0.8: real border — `border: 0` let the field melt into the page.
+    border: 0.0625rem solid var(--nyxdf-border);
+    border-radius: var(--nyxdf-control-radius);
+    background: var(--nyxdf-field);
+    @include transition(border-color, background-color, box-shadow);
+    @include focus-ring;
+    &:hover { border-color: var(--nyxdf-border-strong); }
+    &:focus-within { background: var(--nyxdf-field-hover); border-color: var(--nyxdf-text); box-shadow: 0 0 0 0.0938rem var(--nyxdf-text); }
+
+    .nyxdf-tag {
+      display: inline-flex; align-items: center; gap: .25rem;
+      padding: .125rem .5rem;
+      font-size: var(--nyxdf-fs-xs);
+      background: var(--nyxdf-ink); color: var(--nyxdf-on-primary);
+      border-radius: var(--nyxdf-radius-pill);
+      // width — unbreakable tokens break mid-word instead of blowing out
+      // the input.
+      min-width: 0;
+      max-inline-size: 100%;
+      overflow-wrap: anywhere;
+      button { color: inherit; opacity: 70%; @include hover { opacity: 100%; } }
+    }
+    input {
+      flex: 1; min-width: 8ch;
+      // v3.2.0: measured 23px tall — one pixel under the 24px WCAG 2.5.8
+      // target-size floor. The container already meets --nyxdf-control-height;
+      // this covers the input itself for direct tab-in + focus cases.
+      min-height: 1.5rem;
+      border: 0; background: transparent; outline: none;
+      font-family: var(--nyxdf-font-mono); font-size: var(--nyxdf-fs-ui);
+      color: var(--nyxdf-text);
+    }
+  }
+}

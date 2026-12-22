@@ -1,0 +1,27 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  // ── Images ─────────────────────────────────────────────────────────────
+  .nyxdf-img-fluid { max-width: 100%; height: auto; }
+  .nyxdf-img-thumbnail {
+    padding: .25rem;
+    background: var(--nyxdf-surface-raised);
+    border: 0.0625rem solid var(--nyxdf-border);
+    border-radius: var(--nyxdf-radius-sm);
+    box-shadow: var(--nyxdf-shadow-xs);
+    max-width: 100%; height: auto;
+  }
+  .nyxdf-img-cover { object-fit: cover; width: 100%; height: 100%; }
+  .nyxdf-img-contain { object-fit: contain; }
+
+  .nyxdf-figure {
+    display: inline-block;
+    margin-block-end: 1rem;
+    .nyxdf-figure-img { margin-block-end: .5rem; }
+    .nyxdf-figure-caption {
+      font-size: var(--nyxdf-fs-xs);
+      color: var(--nyxdf-text-muted);
+      text-align: center;
+    }
+  }
+}

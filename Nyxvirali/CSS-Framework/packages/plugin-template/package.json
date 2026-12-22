@@ -1,0 +1,16 @@
+{
+  "name": "nyxvirali-css-framework-plugin-template",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Starter contract for a Nyxvirali Sass plugin.",
+  "sass": "scss/_index.scss",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kavineksith/personal-projects.git",
+    "directory": "Nyxvirali/CSS-Framework/packages/plugin-template"
+  },
+  "homepage": "https://github.com/kavineksith/personal-projects/tree/main/Nyxvirali/CSS-Framework/packages/plugin-template",
+  "bugs": {
+    "url": "https://github.com/kavineksith/personal-projects/issues"
+  }
+}

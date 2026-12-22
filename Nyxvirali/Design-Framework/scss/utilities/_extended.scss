@@ -1,0 +1,99 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+// ── Raw palette utilities ─────────────────────────────────────────────────
+@mixin generate-palette() {
+  // values — later in the cascade than the theme-aware utility API, the raw
+  // rule silently won, so `.text-muted` / `.bg-card` / `.bg-field` kept their
+  // light-theme colours while the rest of the page went dark (measured:
+  // `.text-muted` #5b5665 = 2.55:1 on the dark surface, while its token
+  // correctly resolved #a39db0). Every palette name maps 1:1 to a theme
+  // token, so the whole family now resolves through the token system and
+  // flips with the theme like everything else.
+  $raw: (
+    "ink":    var(--nyxdf-ink),    "bone":  var(--nyxdf-bone),  "muted": var(--nyxdf-muted),
+    "nyxvirali":  var(--nyxdf-tint),  "panel": var(--nyxdf-panel), "line":  var(--nyxdf-line),
+    "card":   var(--nyxdf-card),   "field": var(--nyxdf-field), "fill":  var(--nyxdf-fill),
+    "chip":   var(--nyxdf-chip),   "good":  var(--nyxdf-good),  "warn":  var(--nyxdf-warn),
+    "danger": var(--nyxdf-danger), "info":  var(--nyxdf-info),
+  );
+  @each $name, $color in $raw {
+    .bg-#{$name}        { background-color: #{$color}#{imp()}; }
+    .text-#{$name}      { color: #{$color}#{imp()}; }
+    .border-#{$name}    { border-color: #{$color}#{imp()}; }
+  }
+}
+
+// ── Space-between children ───────────────────────────────────────────────
+@mixin generate-space() {
+  @each $step, $value in $spacers {
+    @if $value != 0 {
+      .space-y-#{$step} > * + * { margin-block-start: $value; }
+      .space-x-#{$step} > * + * { margin-inline-start: $value; }
+    }
+  }
+  .space-y-reverse > * + * { margin-block-start: 0; margin-block-end: $spacer; }
+  .space-x-reverse > * + * { margin-inline-start: 0; margin-inline-end: $spacer; }
+}
+
+// ── Divider between children ──────────────────────────────────────────────
+@mixin generate-divide() {
+  .divide-y > * + * { border-block-start: 0.0625rem solid var(--nyxdf-border); }
+  .divide-x > * + * { border-inline-start: 0.0625rem solid var(--nyxdf-border); }
+  .divide-y-reverse > * + * { border-block-start: 0; border-block-end: 0.0625rem solid var(--nyxdf-border); }
+  .divide-none > * + *     { border: 0; }
+}
+
+// ── Border sides ──────────────────────────────────────────────────────────
+@mixin generate-border-sides() {
+  .border-t { border-block-start: 0.0625rem solid var(--nyxdf-border); }
+  .border-b { border-block-end:   0.0625rem solid var(--nyxdf-border); }
+  .border-s { border-inline-start: 0.0625rem solid var(--nyxdf-border); }
+  .border-e { border-inline-end:   0.0625rem solid var(--nyxdf-border); }
+  .border-y { border-block-start: 0.0625rem solid var(--nyxdf-border); border-block-end: 0.0625rem solid var(--nyxdf-border); }
+  .border-x { border-inline-start: 0.0625rem solid var(--nyxdf-border); border-inline-end: 0.0625rem solid var(--nyxdf-border); }
+}
+
+// ── Box-shadow ring ───────────────────────────────────────────────────────
+@mixin generate-ring() {
+  .ring     { box-shadow: 0 0 0 0.1875rem color-mix(in srgb, var(--nyxdf-primary) 30%, transparent); }
+  .ring-0   { box-shadow: none; }
+  .ring-1   { box-shadow: 0 0 0 0.0625rem color-mix(in srgb, var(--nyxdf-primary) 30%, transparent); }
+  .ring-2   { box-shadow: 0 0 0 0.125rem color-mix(in srgb, var(--nyxdf-primary) 30%, transparent); }
+  .ring-4   { box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--nyxdf-primary) 30%, transparent); }
+}
+
+// ── Gradients ─────────────────────────────────────────────────────────────
+@mixin generate-gradients() {
+  .bg-gradient-to-r { background-image: linear-gradient(to right, var(--nyxdf-gradient-from, transparent), var(--nyxdf-gradient-to, transparent)); }
+  .bg-gradient-to-l { background-image: linear-gradient(to left,  var(--nyxdf-gradient-from, transparent), var(--nyxdf-gradient-to, transparent)); }
+  .bg-gradient-to-t { background-image: linear-gradient(to top,   var(--nyxdf-gradient-from, transparent), var(--nyxdf-gradient-to, transparent)); }
+  .bg-gradient-to-b { background-image: linear-gradient(to bottom,var(--nyxdf-gradient-from, transparent), var(--nyxdf-gradient-to, transparent)); }
+  .from-primary { --nyxdf-gradient-from: var(--nyxdf-primary); }
+  .from-surface { --nyxdf-gradient-from: var(--nyxdf-surface); }
+  .to-primary   { --nyxdf-gradient-to: var(--nyxdf-primary); }
+  .to-transparent { --nyxdf-gradient-to: transparent; }
+}
+
+// ── Interaction variants ─────────────────────────────────────────────────
+@mixin generate-interaction-variants() {
+  @if $enable-hover-utils {
+    .hover\:bg-surface:hover   { background-color: var(--nyxdf-surface-sunken); }
+    .hover\:bg-primary:hover   { background-color: var(--nyxdf-primary); }
+    .hover\:text-primary:hover { color: var(--nyxdf-primary); }
+    .hover\:underline:hover    { text-decoration: underline; }
+    .hover\:shadow-lg:hover    { box-shadow: var(--nyxdf-shadow-lg); }
+    .hover\:scale-105:hover    { scale: 1.05; }
+    .hover\:opacity-100:hover  { opacity: 100%; }
+
+    .focus-within\:ring:focus-within {
+      box-shadow: 0 0 0 0.1875rem color-mix(in srgb, var(--nyxdf-primary) 25%, transparent);
+    }
+
+    .group:hover .group-hover\:visible { visibility: visible; opacity: 100%; }
+    .group:hover .group-hover\:shadow-lg { box-shadow: var(--nyxdf-shadow-lg); }
+    .group-hover\:visible { visibility: hidden; opacity: 0%; @include transition(opacity); }
+
+    .placeholder\:muted::placeholder { color: var(--nyxdf-text-subtle); }
+  }
+}

@@ -1,0 +1,75 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+@layer nyxvirali.layout {
+  .#{$xvrl-prefix}row {
+    display: grid;
+    grid-template-columns: repeat(
+      var(--xvrl-grid-cols, #{$xvrl-grid-columns}),
+      minmax(0, 1fr)
+    );
+    gap: var(--xvrl-gutter, #{$xvrl-gutter});
+    min-width: 0;
+  }
+  .#{$xvrl-prefix}row--tight {
+    --xvrl-gutter: 0.5rem;
+  }
+  .#{$xvrl-prefix}row--loose {
+    --xvrl-gutter: 2rem;
+  }
+  .#{$xvrl-prefix}row--flush {
+    --xvrl-gutter: 0;
+  }
+  .#{$xvrl-prefix}row--auto {
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  }
+  @for $i from 1 through $xvrl-grid-columns {
+    .#{$xvrl-prefix}col-#{$i} {
+      grid-column: span #{$i} / span #{$i};
+      min-width: 0;
+    }
+  }
+  .#{$xvrl-prefix}col-full {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  .#{$xvrl-prefix}col-auto {
+    grid-column: auto;
+  }
+  @for $i from 1 through ($xvrl-grid-columns - 1) {
+    .#{$xvrl-prefix}offset-#{$i} {
+      grid-column-start: #{$i + 1};
+    }
+  }
+  @each $breakpoint, $width in $xvrl-breakpoints {
+    @include xvrl-media($breakpoint) {
+      // `min-width: 0` on every column variant (base and responsive) defeats
+      // the grid `auto` minimum so long unbreakable content cannot overflow
+      // the track — including columns that only use a responsive class.
+      @for $i from 1 through $xvrl-grid-columns {
+        .#{$xvrl-prefix}col-#{$breakpoint}-#{$i} {
+          grid-column: span #{$i} / span #{$i};
+          min-width: 0;
+        }
+      }
+      .#{$xvrl-prefix}col-#{$breakpoint}-full {
+        grid-column: 1 / -1;
+        min-width: 0;
+      }
+      .#{$xvrl-prefix}col-#{$breakpoint}-auto {
+        grid-column: auto;
+        min-width: 0;
+      }
+      @for $i from 1 through ($xvrl-grid-columns - 1) {
+        .#{$xvrl-prefix}offset-#{$breakpoint}-#{$i} {
+          grid-column-start: #{$i + 1};
+        }
+      }
+      @each $count in (2, 3, 4, 6, 12) {
+        .#{$xvrl-prefix}row--#{$breakpoint}-#{$count} {
+          --xvrl-grid-cols: #{$count};
+        }
+      }
+    }
+  }
+}

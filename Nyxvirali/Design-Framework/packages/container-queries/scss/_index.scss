@@ -1,0 +1,29 @@
+// Compile against the framework abstracts via the Sass load path:
+//   in-repo:      sass --load-path=scss packages/container-queries/scss/_index.scss
+//   standalone:  sass --load-path=node_modules/nyxvirali-design-framework/scss scss/_index.scss
+//     (requires the nyxvirali-design-framework peer dependency)
+@use "abstracts" as *;
+
+@layer nyxdf.utilities {
+  .container-query { container-type: inline-size; }
+  @each $bp, $width in $breakpoints {
+    @if $width != 0 {
+      .container-#{$bp} { container-type: inline-size; container-name: nyxdf-#{$bp}; }
+      @container nyxdf-#{$bp} (min-width: #{$width}) {
+        .\@#{$bp}\:d-none  { display: none !important; }
+        .\@#{$bp}\:d-block { display: block !important; }
+        .\@#{$bp}\:d-flex  { display: flex !important; }
+        .\@#{$bp}\:d-grid  { display: grid !important; }
+        .\@#{$bp}\:flex-col { flex-direction: column !important; }
+        @for $i from 2 through 4 {
+          .\@#{$bp}\:grid-cols-#{$i} { grid-template-columns: repeat(#{$i}, minmax(0,1fr)) !important; }
+        }
+      }
+    }
+  }
+  @container (min-width: 30rem) {
+    .\@container\:flex { display: flex !important; }
+    .\@container\:grid { display: grid !important; }
+    .\@container\:hide { display: none !important; }
+  }
+}

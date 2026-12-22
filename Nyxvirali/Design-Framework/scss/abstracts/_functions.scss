@@ -1,0 +1,99 @@
+@use "sass:map";
+@use "sass:math";
+@use "sass:meta";
+@use "sass:list";
+@use "sass:string";
+@use "sass:color";
+@use "custom" as *;
+@use "variables" as v;
+
+/// Safe map.get with default.
+@function get($map, $key, $default: null) {
+  @if meta.type-of($map) != "map" { @return $default; }
+  @if map.has-key($map, $key) { @return map.get($map, $key); }
+  @return $default;
+}
+
+/// Deep map lookup with error.
+@function deep-get($map, $keys...) {
+  @each $key in $keys {
+    @if meta.type-of($map) != "map" or not map.has-key($map, $key) {
+      @error "deep-get: key `#{$key}` not found in #{meta.inspect($map)}.";
+    }
+    $map: map.get($map, $key);
+  }
+  @return $map;
+}
+
+/// px → rem (16px baseline).
+@function rem($px) { @return math.div($px, 16px) * 1rem; }
+
+/// Strip unit.
+@function strip-unit($n) { @return math.div($n, ($n * 0 + 1)); }
+
+/// Fluid clamp() between two px sizes across a viewport range.
+@function fluid($min, $max, $min-vw: 320px, $max-vw: 1280px) {
+  $mn: math.div($min, 1px);
+  $mx: math.div($max, 1px);
+  $lv: math.div($min-vw, 1px);
+  $hv: math.div($max-vw, 1px);
+  $slope: math.div($mx - $mn, $hv - $lv);
+  $intercept: $mn - $slope * $lv;
+  @return clamp(#{$min}, #{$slope * 100}vw + #{$intercept * 1px}, #{$max});
+}
+
+/// Spacing lookup.
+@function space($key) {
+  @if not map.has-key(v.$spacers, $key) {
+    @error "space: `#{$key}` is not a spacing step. Available: #{map.keys(v.$spacers)}.";
+  }
+  @return map.get(v.$spacers, $key);
+}
+
+/// Font size with automatic fluid scaling.
+/// v1.0.2: reads from `$font-sizes` (every value is already a `clamp()`), so
+/// the helper just returns the value directly. `$font-sizes-fluid` is kept as
+/// a deprecated alias of `$font-sizes` for backwards compatibility.
+@function fs($key) {
+  @if not map.has-key($font-sizes, $key) {
+    @error "fs: `#{$key}` is not a font step. Available: #{map.keys($font-sizes)}.";
+  }
+  @return map.get($font-sizes, $key);
+}
+
+/// Semantic colour token → CSS custom property.
+@function token($name) { @return var(--nyxdf-#{$name}); }
+
+/// `!important` suffix honouring the framework flag.
+@function imp() {
+  @if v.$utility-important { @return " !important"; }
+  @return "";
+}
+
+/// Premultiplied alpha via color-mix.
+@function alpha($color, $percent) {
+  @return color-mix(in srgb, #{$color} #{$percent}, transparent);
+}
+
+/// Tint / shade via color-mix (oklab for perceptual uniformity).
+@function tint($color, $amount)  { @return color-mix(in oklab, #{$color}, #fff $amount); }
+@function shade($color, $amount) { @return color-mix(in oklab, #{$color}, #000 $amount); }
+
+/// Lighten / darken (legacy compat — accepts 0-100 integers).
+@function lighten-c($c, $n) { @return color.adjust($c, $lightness: $n * 1%); }
+@function darken-c($c, $n)  { @return color.adjust($c, $lightness: - $n * 1%); }
+@function alpha-c($c, $a)   { @return color-mix(in srgb, #{$c} #{$a * 100%}, transparent); }
+
+/// WCAG contrast — returns "dark" or "light" (for choosing fg on a bg).
+@function contrast-bw($bg) {
+  @if color.channel($bg, "lightness", $space: hsl) > 55% { @return $ink; }
+  @return $chip;
+}
+
+/// Build a CSS clamp() from min / vw range / max (legacy compat).
+@function clamp-between($min, $vw, $max) {
+  @return string.unquote("clamp(#{$min}, #{$vw}, #{$max})");
+}
+
+/// Escaped Unicode code point for content strings.
+@function char($c) { @return string.unquote("\"\\#{$c}\""); }

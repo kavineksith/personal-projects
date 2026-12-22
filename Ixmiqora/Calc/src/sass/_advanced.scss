@@ -1,0 +1,44 @@
+// src/sass/_advanced.scss
+// Advanced mode: accordion sections + per-section result chips.
+
+.advanced-accordion {
+  width: 100%;
+  display: grid;
+  gap: 0.25rem;
+
+  @media (min-width: 64rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    align-items: start;
+  }
+}
+
+.advanced-item__result {
+  margin-top: 0.5rem;
+  border: 1px solid var(--calc-border);
+  background: var(--calc-surface);
+  border-radius: var(--radius-md);
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--calc-text);
+
+  &-label {
+    opacity: 0.7;
+  }
+
+  &-value {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+}
+
+.advanced-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  color: var(--calc-text);
+}

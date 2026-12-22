@@ -1,0 +1,17 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.utilities {
+  @each $name in (primary, secondary, success, warning, danger, info, muted) {
+    .link-#{$name} {
+      color: var(--nyxdf-#{$name});
+      &:hover { color: color-mix(in srgb, var(--nyxdf-#{$name}) 80%, black); text-decoration: underline; }
+    }
+  }
+
+  .stretched-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+}

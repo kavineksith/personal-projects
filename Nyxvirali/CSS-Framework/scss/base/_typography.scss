@@ -1,0 +1,84 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.base {
+  h1,
+  .#{$xvrl-prefix}h1 {
+    font-size: var(--xvrl-fs-5xl);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  h2,
+  .#{$xvrl-prefix}h2 {
+    font-size: var(--xvrl-fs-4xl);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  h3,
+  .#{$xvrl-prefix}h3 {
+    font-size: var(--xvrl-fs-3xl);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  h4,
+  .#{$xvrl-prefix}h4 {
+    font-size: var(--xvrl-fs-2xl);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  h5,
+  .#{$xvrl-prefix}h5 {
+    font-size: var(--xvrl-fs-xl);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  h6,
+  .#{$xvrl-prefix}h6 {
+    font-size: var(--xvrl-fs-lg);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin-block-end: 0.5em;
+  }
+  p {
+    margin-block-end: 1em;
+  }
+  small,
+  .#{$xvrl-prefix}small {
+    font-size: var(--xvrl-fs-sm);
+  }
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--xvrl-font-mono);
+  }
+  pre {
+    padding: 1rem;
+    overflow: auto;
+    background: var(--xvrl-surface-sunken);
+    border: 0.0625rem solid var(--xvrl-border);
+    border-radius: var(--xvrl-radius-md);
+  }
+  mark {
+    padding-inline: 0.15em;
+    background: var(--xvrl-warning-subtle);
+    color: var(--xvrl-warning);
+  }
+  hr {
+    border: 0;
+    border-block-start: 0.0625rem solid var(--xvrl-border);
+    margin-block: 2rem;
+  }
+  blockquote {
+    border-inline-start: 0.1875rem solid var(--xvrl-primary);
+    padding-inline-start: 1rem;
+    color: var(--xvrl-text-muted);
+    font-style: italic;
+  }
+}

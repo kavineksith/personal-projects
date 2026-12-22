@@ -1,0 +1,138 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  .nyxdf-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .25em;
+    padding: .25rem .625rem;
+    font-family: var(--nyxdf-font-mono);
+    font-size: var(--nyxdf-fs-xs);
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--nyxdf-on-primary);
+    background: var(--nyxdf-ink);
+    border-radius: var(--nyxdf-radius-pill);
+    // 544px badge on a 375px viewport. Short badges still never wrap — they
+    // fit; unbreakable content wraps instead of blowing out the layout.
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-transform: uppercase;
+    letter-spacing: var(--nyxdf-track-mono);
+
+    @each $name, $color in $theme-colors {
+      &.nyxdf-badge-#{$name} {
+        $on-token: var(--nyxdf-on-primary);
+        @if $name == "success" or $name == "warning" or $name == "danger" or $name == "info" { $on-token: var(--nyxdf-on-#{$name}); }
+        background: var(--nyxdf-#{$name});
+        color: #{$on-token};
+      }
+    }
+    &.nyxdf-badge-light { color: var(--nyxdf-text); }
+
+    &.nyxdf-badge-outline {
+      background: transparent;
+      color: var(--nyxdf-text);
+      box-shadow: inset 0 0 0 0.0625rem var(--nyxdf-border-strong);
+    }
+    @each $name, $color in $theme-colors {
+      &.nyxdf-badge-outline-#{$name} { background: transparent; color: var(--nyxdf-#{$name}); box-shadow: inset 0 0 0 0.0625rem var(--nyxdf-#{$name}); }
+    }
+  }
+
+  // ── Alert ───────────────────────────────────────────────────────────────
+  .nyxdf-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    padding: 1rem 1.25rem;
+    border: 0.0625rem solid var(--nyxdf-border);
+    border-radius: var(--nyxdf-radius-md);
+    background: var(--nyxdf-surface-raised);
+    color: var(--nyxdf-text);
+    font-size: var(--nyxdf-fs-sm);
+
+    &__title, .nyxdf-alert-title { font-weight: 600; margin-block-end: .25rem; }
+    &__body, .nyxdf-alert-body   { flex: 1 1 auto; }
+    &__close, .nyxdf-alert-close, .nyxdf-close {
+      flex: 0 0 auto;
+      margin-inline-start: auto;
+      padding: .25rem;
+      color: var(--nyxdf-text-muted);
+      border-radius: var(--nyxdf-radius-xs);
+      @include focus-ring($width: 0.0625rem);
+      @include hover { background: var(--nyxdf-surface-sunken); color: var(--nyxdf-text); }
+    }
+
+    @each $name, $color in $theme-colors {
+      &.nyxdf-alert-#{$name} {
+        // v3.0.8: 12% tint + 45% border for real definition on the nyxvirali
+        // page; titles resolve to the text-safe step (AA on the tint).
+        border-color: color-mix(in srgb, var(--nyxdf-#{$name}) 45%, transparent);
+        background: color-mix(in srgb, var(--nyxdf-#{$name}) 12%, var(--nyxdf-surface-raised));
+        $title: map.get((success: "success-text", warning: "warning-text", danger: "danger-text", info: "info-text"), $name) or $name;
+        .nyxdf-alert-title { color: var(--nyxdf-#{$title}); }
+      }
+      &.nyxdf-alert-filled-#{$name} {
+        $on: var(--nyxdf-on-primary);
+        @if $name == "success" or $name == "warning" or $name == "danger" or $name == "info" { $on: var(--nyxdf-on-#{$name}); }
+        background: var(--nyxdf-#{$name});
+        color: #{$on};
+        border-color: transparent;
+        .nyxdf-alert-title { color: #{$on}; }
+        // Close button inherits the on-variant color for proper contrast
+        .nyxdf-alert-close, .nyxdf-close {
+          color: inherit;
+          @include hover { background: rgb(0 0 0 / .12); color: inherit; }
+        }
+        // v3.0.8: buttons dropped inside a filled alert get an accessible
+        // contrasting treatment automatically (was an inline-style hack).
+        .nyxdf-btn {
+          --_fg: #{$on};
+          background: color-mix(in srgb, #{$on} 14%, transparent);
+          box-shadow: inset 0 0 0 0.0625rem color-mix(in srgb, #{$on} 28%, transparent);
+          @include hover { background: color-mix(in srgb, #{$on} 24%, transparent); }
+          &:focus-visible { outline-color: #{$on}; }
+        }
+      }
+    }
+    &.nyxdf-alert-filled-light {
+      color: var(--nyxdf-text);
+      .nyxdf-alert-title { color: var(--nyxdf-text); }
+      .nyxdf-alert-close, .nyxdf-close {
+        color: inherit;
+        @include hover { background: rgb(0 0 0 / .08); color: inherit; }
+      }
+    }
+    &.nyxdf-alert-light .nyxdf-alert-title { color: var(--nyxdf-text); }
+
+    // Dismissible
+    &[data-dismissable] &__close { display: inline-flex; }
+
+    // Exit animation (JS sets data-leaving then waits for animationend)
+    &[data-leaving] { animation: nyxdf-alert-out var(--nyxdf-duration) var(--nyxdf-ease) forwards; }
+  }
+
+  // ── Callout ─────────────────────────────────────────────────────────────
+  .nyxdf-callout {
+    padding-block: 1rem;
+    padding-inline: 2.5rem 1rem;
+    border-radius: var(--nyxdf-radius-md);
+    background: var(--nyxdf-surface-sunken);
+    border-inline-start: 0.1875rem solid var(--nyxdf-primary);
+    position: relative;
+    font-size: var(--nyxdf-fs-sm);
+    &::before {
+      content: "i" / "";
+      position: absolute;
+      inset-inline-start: .875rem;
+      inset-block-start: 1rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--nyxdf-primary);
+    }
+  }
+}
+
+@keyframes nyxdf-alert-out { to { opacity: 0%; scale: .96; } }

@@ -1,0 +1,205 @@
+@use "sass:map";
+@use "sass:color";
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  .nyxdf-btn {
+    --_fg: var(--nyxdf-text);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: var(--nyxdf-btn-height);
+    padding-inline: 1.5rem;
+    // the box content rode the UA default button padding (measured: 1px in
+    // Blink vs 2px/3px in WebKit — the box stayed 40px via min-height, but
+    // computed normalisation must not leak engine defaults).
+    padding-block: 0;
+    border: 0;
+    border-radius: var(--nyxdf-btn-radius);
+    background: var(--nyxdf-field);
+    color: var(--_fg);
+    cursor: pointer;
+    font-family: var(--nyxdf-font-mono);
+    font-size: var(--nyxdf-fs-mono);
+    letter-spacing: var(--nyxdf-track-mono);
+    text-transform: uppercase;
+    // blow out its container (measured: 64-char token pushed a button to
+    // 572px on a 375px viewport) and pushed 200% text scaling into page
+    // h-scroll. Labels still render on one line whenever they fit; under
+    // pressure they wrap and unbreakable tokens break mid-word instead of
+    // destroying the layout.
+    white-space: normal;
+    overflow-wrap: anywhere;
+    // `user-select` (measured live: the unprefixed declaration computes to
+    // the empty string there while the -webkit- alias applies — Blink and
+    // Gecko accept both forms, so the alias is the safe pair member).
+    -webkit-user-select: none;
+    user-select: none;
+    text-decoration: none;
+    @include transition(background-color, color, box-shadow, scale);
+    @include focus-ring();
+
+    @include hover { background: var(--nyxdf-fill); }
+    &:active { scale: .95; }
+    @include motion-reduce { &:active { scale: 1; } }
+
+    &:disabled, &.disabled, &[aria-disabled="true"] {
+      opacity: 35%;
+      cursor: not-allowed;
+      scale: 1;
+      pointer-events: none;
+    }
+
+    &[aria-busy="true"] {
+      color: transparent;
+      pointer-events: none;
+      &::after {
+        content: "";
+        position: absolute;
+        width: 1rem; height: 1rem;
+        border: 0.125rem solid currentcolor;
+        border-block-start-color: transparent;
+        border-radius: 50%;
+        color: var(--_fg);
+        animation: nyxdf-spin .7s linear infinite;
+      }
+    }
+  }
+
+  // Sizes
+  .nyxdf-btn-xs { @include button-size($btn-height-xs, .75rem, $fs-2xs); }
+  .nyxdf-btn-sm { @include button-size($btn-height-sm, 1rem, $fs-xs); }
+  .nyxdf-btn-lg { @include button-size($btn-height-lg, 2rem, $fs-sm); }
+  .nyxdf-btn-xl { @include button-size(3.5rem, 2.5rem, $fs-md); }
+  .nyxdf-btn-block { width: 100%; }
+  .nyxdf-btn-icon { width: var(--nyxdf-btn-height); padding: 0; border-radius: var(--nyxdf-radius-sm);
+    &.nyxdf-btn-xs { width: $btn-height-xs; } &.nyxdf-btn-sm { width: $btn-height-sm; } &.nyxdf-btn-lg { width: $btn-height-lg; } &.nyxdf-btn-xl { width: 3.5rem; } }
+  .nyxdf-btn-pill { border-radius: var(--nyxdf-radius-pill); }
+  .nyxdf-btn-square { border-radius: 0; }
+
+  // Variants — use CSS custom properties so dark mode is automatic
+  .nyxdf-btn-primary {
+    --_fg: var(--nyxdf-on-primary);
+    background: var(--nyxdf-primary); color: var(--_fg);
+    @include hover { background: var(--nyxdf-ink-hover); }
+  }
+
+  @each $name, $color in ("secondary": $secondary, "success": $success,
+                         "warning": $warning, "danger": $danger, "info": $info) {
+    .nyxdf-btn-#{$name} {
+      $on-token: "primary";
+      @if $name != "secondary" { $on-token: $name; }
+
+      --_fg: var(--nyxdf-on-#{$on-token});
+      background: var(--nyxdf-#{$name}); color: var(--_fg);
+      @include hover { background: color-mix(in srgb, var(--nyxdf-#{$name}) 88%, black); }
+    }
+  }
+
+  .nyxdf-btn-light { --_fg: var(--nyxdf-text); background: var(--nyxdf-chip); color: var(--_fg); @include hover { background: var(--nyxdf-fill); } }
+  .nyxdf-btn-dark  { --_fg: var(--nyxdf-on-primary); background: var(--nyxdf-ink); color: var(--_fg); @include hover { background: var(--nyxdf-ink-hover); } }
+
+  // v3.0.8: outline hovers used near-white panel text on every fill —
+  // green/red/blue hovers failed AA (3.4–4.3:1). Each variant now swaps to
+  // its own on-* pair (ink on green/amber, white on red/blue).
+  @each $name, $color in $theme-colors {
+    $on: var(--nyxdf-on-primary);
+    @if $name == "success" or $name == "warning" or $name == "danger" or $name == "info" { $on: var(--nyxdf-on-#{$name}); }
+    @if $name == "muted" { $on: var(--nyxdf-on-primary); }
+    .nyxdf-btn-outline-#{$name} { @include button-outline-variant(var(--nyxdf-#{$name}), $on); }
+  }
+  // Override: --nyxdf-light is near-white (#fbfafd), invisible on white surfaces.
+  // Use visible border + text so the button shows in its initial state.
+  .nyxdf-btn-outline-light {
+    --_fg: var(--nyxdf-text);
+    box-shadow: inset 0 0 0 0.0938rem var(--nyxdf-border-strong);
+    color: var(--nyxdf-text);
+    background: transparent;
+    @include hover { background: var(--nyxdf-chip); color: var(--nyxdf-text); }
+  }
+  @each $name, $color in $theme-colors {
+    .nyxdf-btn-ghost-#{$name} { @include button-ghost-variant(var(--nyxdf-#{$name})); }
+  }
+  .nyxdf-btn-ghost-light { color: var(--nyxdf-text); }
+
+  .nyxdf-btn-link {
+    background: none; color: var(--nyxdf-text);
+    text-decoration: underline; text-underline-offset: 0.1875rem;
+    // v3.2.0: min-height 0 measured 21px tall — below the 24px WCAG 2.5.8
+    // target-size minimum. Still reads as a text link; the box just makes
+    // it a legal pointer target now.
+    padding: 0 .25rem; min-height: 1.5rem; text-transform: none;
+    font-family: var(--nyxdf-font-sans); font-size: var(--nyxdf-fs-ui); letter-spacing: var(--nyxdf-track-body);
+    @include hover { background: none; color: var(--nyxdf-text-muted); }
+  }
+  .nyxdf-btn-ghost {
+    background: transparent; color: var(--nyxdf-text);
+    @include hover { background: color-mix(in srgb, var(--nyxdf-ink) 6%, transparent); }
+  }
+
+  // Loading
+  .nyxdf-btn-loading {
+    pointer-events: none;
+    color: transparent !important;
+    &::after {
+      content: ""; position: absolute;
+      width: 1rem; height: 1rem;
+      border: 0.125rem solid currentcolor;
+      border-block-start-color: transparent;
+      border-radius: 50%;
+      color: var(--_fg);
+      animation: nyxdf-spin .7s linear infinite;
+    }
+  }
+
+  // Ripple
+  .nyxdf-btn-ripple {
+    position: relative; overflow: hidden;
+    &::after {
+      content: ""; position: absolute;
+      width: 0.3125rem; height: 0.3125rem;
+      background: currentcolor;
+      opacity: 0%; border-radius: 100%;
+    }
+    &:focus:not(:active)::after { animation: ripple 0.6s ease-out; }
+  }
+
+  // Checked button
+  .nyxdf-btn-check {
+    position: absolute; opacity: 0%; pointer-events: none;
+    + .nyxdf-btn { background: var(--nyxdf-field); color: var(--nyxdf-text); }
+    &:checked + .nyxdf-btn { background: var(--nyxdf-ink); color: var(--nyxdf-on-primary); }
+    &:focus-visible + .nyxdf-btn { outline: 0.125rem solid var(--nyxdf-text); outline-offset: 0.125rem; }
+  }
+
+  .nyxdf-btn .nyxdf-btn-label { display: block; height: 1.5em; overflow: hidden; }
+
+  .nyxdf-btn-icon-text { padding-inline-start: .75rem; > svg, > i { margin-inline-end: -0.125rem; } }
+
+  @include motion-reduce {
+    .nyxdf-btn[aria-busy="true"]::after, .nyxdf-btn-loading::after { animation-duration: 2s !important; animation-iteration-count: infinite !important; }
+    .nyxdf-btn-ripple::after { animation: none; }
+  }
+
+  // Touch targets: meet 44px minimum on coarse pointers (WCAG 2.5.8)
+  @media (pointer: coarse) {
+    .nyxdf-btn:not(.nyxdf-btn-link) { min-height: 2.75rem; }
+    .nyxdf-btn-icon:not(.nyxdf-btn-link) { min-width: 2.75rem; }
+  }
+
+  // of this file), so the :where() safety net in _a11y.scss (zero
+  // specificity, and the base layer loses every tie to this layer) can
+  // never apply: with backgrounds forced transparent, a filled
+  // .nyxdf-btn-primary rendered as borderless floating text. Same specificity,
+  // later in this file — wins under forced-colors.
+  @media (forced-colors: active) {
+    .nyxdf-btn { border: 0.0625rem solid ButtonText; }
+  }
+}
+
+@keyframes ripple {
+  0%   { scale: 0; opacity: 40%; }
+  100% { scale: 80; opacity: 0%; }
+}

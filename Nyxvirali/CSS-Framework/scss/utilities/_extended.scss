@@ -1,0 +1,233 @@
+@use "sass:list";
+@use "../abstracts" as *;
+@use "../abstracts/utilities-extended" as ext;
+@use "api";
+
+@mixin xvrl-generate-extended($utilities: ext.$xvrl-utilities-extended) {
+  @include api.xvrl-generate-utilities($utilities);
+}
+
+@mixin xvrl-generate-palette {
+  @each $family, $shades in $xvrl-palette {
+    @each $shade, $color in $shades {
+      @include api.xvrl-emit-class(
+        "#{$xvrl-prefix}text-#{$family}-#{$shade}",
+        color,
+        $color
+      );
+      @include api.xvrl-emit-class(
+        "#{$xvrl-prefix}bg-#{$family}-#{$shade}",
+        background-color,
+        $color
+      );
+      @include api.xvrl-emit-class(
+        "#{$xvrl-prefix}border-#{$family}-#{$shade}",
+        border-color,
+        $color
+      );
+    }
+  }
+}
+
+@mixin xvrl-generate-divide {
+  @if not
+    api.$xvrl-jit-enabled or
+    list.index(api.$xvrl-jit-keep, "#{$xvrl-prefix}divide-x")
+  {
+    .#{$xvrl-prefix}divide-x > :not([hidden]) ~ :not([hidden]) {
+      border-inline-start: 0.0625rem solid var(--xvrl-border);
+    }
+  }
+  @if not
+    api.$xvrl-jit-enabled or
+    list.index(api.$xvrl-jit-keep, "#{$xvrl-prefix}divide-y")
+  {
+    .#{$xvrl-prefix}divide-y > :not([hidden]) ~ :not([hidden]) {
+      border-block-start: 0.0625rem solid var(--xvrl-border);
+    }
+  }
+  @if not
+    api.$xvrl-jit-enabled or
+    list.index(api.$xvrl-jit-keep, "#{$xvrl-prefix}divide-x-0")
+  {
+    .#{$xvrl-prefix}divide-x-0 > :not([hidden]) ~ :not([hidden]) {
+      border-inline-start: 0;
+    }
+  }
+  @if not
+    api.$xvrl-jit-enabled or
+    list.index(api.$xvrl-jit-keep, "#{$xvrl-prefix}divide-y-0")
+  {
+    .#{$xvrl-prefix}divide-y-0 > :not([hidden]) ~ :not([hidden]) {
+      border-block-start: 0;
+    }
+  }
+}
+
+@mixin xvrl-generate-border-sides {
+  @each $suffix,
+    $logical in (t: block-start, b: block-end, s: inline-start, e: inline-end)
+  {
+    $property: border-#{$logical};
+    @include api.xvrl-emit-class(
+      "#{$xvrl-prefix}border-#{$suffix}",
+      $property,
+      0.0625rem solid var(--xvrl-border)
+    );
+  }
+  @if not
+    api.$xvrl-jit-enabled or
+    list.index(api.$xvrl-jit-keep, "#{$xvrl-prefix}border-x")
+  {
+    .#{$xvrl-prefix}border-x {
+      border-inline: 0.0625rem solid var(--xvrl-border);
+    }
+  }
+  @if not
+    api.$xvrl-jit-enabled or
+    list.index(api.$xvrl-jit-keep, "#{$xvrl-prefix}border-y")
+  {
+    .#{$xvrl-prefix}border-y {
+      border-block: 0.0625rem solid var(--xvrl-border);
+    }
+  }
+}
+
+@mixin xvrl-generate-ring {
+  @include api.xvrl-emit-class(
+    "#{$xvrl-prefix}ring",
+    box-shadow,
+    0 0 0 0.125rem var(--xvrl-focus)
+  );
+  @include api.xvrl-emit-class("#{$xvrl-prefix}ring-0", box-shadow, none);
+  @include api.xvrl-emit-class(
+    "#{$xvrl-prefix}ring-1",
+    box-shadow,
+    0 0 0 0.0625rem var(--xvrl-focus)
+  );
+  @include api.xvrl-emit-class(
+    "#{$xvrl-prefix}ring-2",
+    box-shadow,
+    0 0 0 0.125rem var(--xvrl-focus)
+  );
+  @if not
+    api.$xvrl-jit-enabled or
+    list.index(api.$xvrl-jit-keep, "#{$xvrl-prefix}ring-offset-2")
+  {
+    .#{$xvrl-prefix}ring-offset-2 {
+      outline: 0.125rem solid transparent;
+      outline-offset: 0.125rem;
+    }
+  }
+}
+
+@mixin xvrl-generate-gradients {
+  @each $suffix, $direction in (to-r: to right, to-l: to left, to-b: to bottom)
+  {
+    @include api.xvrl-emit-class(
+      "#{$xvrl-prefix}bg-gradient-#{$suffix}",
+      background-image,
+      linear-gradient(
+        $direction,
+        var(--xvrl-gradient-from),
+        var(--xvrl-gradient-to)
+      )
+    );
+  }
+  @include api.xvrl-emit-class(
+    "#{$xvrl-prefix}from-primary",
+    "--xvrl-gradient-from",
+    var(--xvrl-primary)
+  );
+  @include api.xvrl-emit-class(
+    "#{$xvrl-prefix}to-info",
+    "--xvrl-gradient-to",
+    var(--xvrl-info)
+  );
+  @include api.xvrl-emit-class(
+    "#{$xvrl-prefix}to-success",
+    "--xvrl-gradient-to",
+    var(--xvrl-success)
+  );
+}
+
+@mixin xvrl-generate-interaction-variants {
+  @if not
+    api.$xvrl-jit-enabled or
+    list.index(api.$xvrl-jit-keep, "hover:xvrl-underline")
+  {
+    .hover\:xvrl-underline:hover {
+      text-decoration: underline;
+    }
+  }
+  @if not
+    api.$xvrl-jit-enabled or
+    list.index(api.$xvrl-jit-keep, "hover:xvrl-no-underline")
+  {
+    .hover\:xvrl-no-underline:hover {
+      text-decoration: none;
+    }
+  }
+  @if not
+    api.$xvrl-jit-enabled or
+    list.index(api.$xvrl-jit-keep, "hover:xvrl-opacity-80")
+  {
+    .hover\:xvrl-opacity-80:hover {
+      opacity: 0.8;
+    }
+  }
+  @if not
+    api.$xvrl-jit-enabled or
+    list.index(api.$xvrl-jit-keep, "focus:xvrl-ring")
+  {
+    .focus\:xvrl-ring:focus-visible {
+      outline: 0.125rem solid var(--xvrl-focus);
+      outline-offset: 0.125rem;
+    }
+  }
+  @if not
+    api.$xvrl-jit-enabled or
+    list.index(api.$xvrl-jit-keep, "active:xvrl-scale-95")
+  {
+    .active\:xvrl-scale-95:active {
+      scale: 0.95;
+    }
+  }
+  @if not
+    api.$xvrl-jit-enabled or
+    list.index(api.$xvrl-jit-keep, "rtl:xvrl-rotate-180")
+  {
+    [dir="rtl"] .rtl\:xvrl-rotate-180 {
+      rotate: 180deg;
+    }
+  }
+  @if not
+    api.$xvrl-jit-enabled or
+    list.index(api.$xvrl-jit-keep, "ltr:xvrl-rotate-180")
+  {
+    [dir="ltr"] .ltr\:xvrl-rotate-180 {
+      rotate: 180deg;
+    }
+  }
+  @if not
+    api.$xvrl-jit-enabled or
+    list.index(api.$xvrl-jit-keep, "motion-reduce:xvrl-no-transition")
+  {
+    @media (prefers-reduced-motion: reduce) {
+      .motion-reduce\:xvrl-no-transition {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  }
+  @if not
+    api.$xvrl-jit-enabled or
+    list.index(api.$xvrl-jit-keep, "print:xvrl-hidden")
+  {
+    @media print {
+      .print\:xvrl-hidden {
+        display: none !important;
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$xvrl-prefix}btn-group {
+    display: inline-flex;
+    vertical-align: middle;
+    isolation: isolate;
+  }
+  .#{$xvrl-prefix}btn-group > .#{$xvrl-prefix}btn {
+    position: relative;
+    border-radius: 0;
+    margin-inline-start: -0.0625rem;
+  }
+  .#{$xvrl-prefix}btn-group > .#{$xvrl-prefix}btn:first-child {
+    margin-inline-start: 0;
+    border-start-start-radius: var(--xvrl-control-radius);
+    border-end-start-radius: var(--xvrl-control-radius);
+  }
+  .#{$xvrl-prefix}btn-group > .#{$xvrl-prefix}btn:last-child {
+    border-start-end-radius: var(--xvrl-control-radius);
+    border-end-end-radius: var(--xvrl-control-radius);
+  }
+  .#{$xvrl-prefix}btn-group > .#{$xvrl-prefix}btn:focus-visible,
+  .#{$xvrl-prefix}btn-group > .#{$xvrl-prefix}btn:hover,
+  .#{$xvrl-prefix}btn-group > .#{$xvrl-prefix}btn:active {
+    z-index: 1;
+  }
+  .#{$xvrl-prefix}btn-group--vertical {
+    flex-direction: column;
+  }
+  .#{$xvrl-prefix}btn-group--vertical > .#{$xvrl-prefix}btn {
+    width: 100%;
+    margin-block-start: -0.0625rem;
+    margin-inline-start: 0;
+  }
+  .#{$xvrl-prefix}btn-group--vertical > .#{$xvrl-prefix}btn:first-child {
+    margin-block-start: 0;
+    border-radius: var(--xvrl-control-radius) var(--xvrl-control-radius) 0 0;
+  }
+  .#{$xvrl-prefix}btn-group--vertical > .#{$xvrl-prefix}btn:last-child {
+    border-radius: 0 0 var(--xvrl-control-radius) var(--xvrl-control-radius);
+  }
+  .#{$xvrl-prefix}btn-group--sm > .#{$xvrl-prefix}btn {
+    min-height: 2rem;
+    padding-inline: 0.5rem;
+    font-size: var(--xvrl-fs-xs);
+  }
+  .#{$xvrl-prefix}btn-group--lg > .#{$xvrl-prefix}btn {
+    min-height: 3rem;
+    padding-inline: 1.25rem;
+    font-size: var(--xvrl-fs-base);
+  }
+}

@@ -1,0 +1,61 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.base {
+  h1, .h1 { font-size: var(--nyxdf-fs-4xl); font-weight: 700; line-height: var(--nyxdf-lh-heading); letter-spacing: var(--nyxdf-track-title); }
+  h2, .h2 { font-size: var(--nyxdf-fs-3xl); font-weight: 700; line-height: var(--nyxdf-lh-heading); letter-spacing: var(--nyxdf-track-title); }
+  h3, .h3 { font-size: var(--nyxdf-fs-2xl); font-weight: 600; line-height: var(--nyxdf-lh-heading); }
+  h4, .h4 { font-size: var(--nyxdf-fs-xl);  font-weight: 600; line-height: var(--nyxdf-lh-tight); }
+  h5, .h5 { font-size: var(--nyxdf-fs-lg);  font-weight: 600; line-height: var(--nyxdf-lh-tight); }
+  h6, .h6 { font-size: var(--nyxdf-fs-md); font-weight: 600; line-height: var(--nyxdf-lh-tight); }
+
+  h1, h2, h3, h4, h5, h6 { margin-block-end: .5em; font-family: var(--nyxdf-font-sans); }
+  p { margin-block-end: 1em; }
+
+  .display { font-size: var(--nyxdf-fs-display); font-weight: 700; line-height: var(--nyxdf-lh-display); letter-spacing: var(--nyxdf-track-display); }
+
+  small, .text-sm { font-size: var(--nyxdf-fs-sm); }
+  .text-xs { font-size: var(--nyxdf-fs-xs); }
+  .text-mono { font-family: var(--nyxdf-font-mono); font-size: var(--nyxdf-fs-mono); letter-spacing: var(--nyxdf-track-mono); }
+
+  code, kbd, samp, pre { font-family: var(--nyxdf-font-mono); font-size: .9em; }
+
+  pre {
+    padding: 1rem; overflow: auto;
+    background: var(--nyxdf-surface-sunken);
+    border: 0.0625rem solid var(--nyxdf-border);
+    border-radius: var(--nyxdf-radius-md);
+  }
+
+  // v3.0.9: real border on the inline code chip — the sunken fill alone was
+  // ~1.9:1 against the dark page and the chip edge vanished.
+  code {
+    background: var(--nyxdf-surface-sunken);
+    border: 0.0625rem solid var(--nyxdf-border);
+    padding: .125em .375em;
+    border-radius: var(--nyxdf-radius-xs);
+  }
+  pre code { background: none; padding: 0; border-radius: 0; font-size: inherit; }
+  kbd {
+    background: var(--nyxdf-surface-sunken);
+    border: 0.0625rem solid var(--nyxdf-border);
+    border-radius: var(--nyxdf-radius-xs);
+    padding: .125em .375em;
+    box-shadow: var(--nyxdf-shadow-inset);
+  }
+
+  mark { background: color-mix(in srgb, var(--nyxdf-warn) 30%, transparent); color: var(--nyxdf-text); padding: 0 .15em; }
+
+  hr { border: 0; border-block-start: 0.0625rem solid var(--nyxdf-border); margin-block: 2rem; }
+
+  blockquote {
+    border-inline-start: 0.1875rem solid var(--nyxdf-primary);
+    padding-inline-start: 1rem;
+    color: var(--nyxdf-text-muted);
+    font-style: italic;
+  }
+
+  ul, ol { padding-inline-start: 1.25rem; }
+  li + li { margin-block-start: .25em; }
+
+  a:not([class]) { text-decoration: underline; text-underline-offset: 0.1875rem; }
+}

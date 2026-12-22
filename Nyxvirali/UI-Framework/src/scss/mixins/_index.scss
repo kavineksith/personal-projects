@@ -1,0 +1,71 @@
+@use "sass:map";
+@use "../config/settings" as settings;
+
+@mixin up($breakpoint) {
+  @if not map.has-key(settings.$breakpoints, $breakpoint) {
+    @error 'Unknown NYXUI breakpoint: #{$breakpoint}.';
+  }
+  @media (min-width: map.get(settings.$breakpoints, $breakpoint)) {
+    @content;
+  }
+}
+
+@mixin down($breakpoint) {
+  @if not map.has-key(settings.$breakpoints, $breakpoint) {
+    @error 'Unknown NYXUI breakpoint: #{$breakpoint}.';
+  }
+  // Subtract a hairline in em so the value stays in the breakpoint's own unit
+  // (em) and excludes the exact boundary pixel. em matches the em-based
+  // breakpoint map and avoids an em/rem unit-mismatch error in Sass.
+  @media (max-width: (map.get(settings.$breakpoints, $breakpoint) - 0.02em)) {
+    @content;
+  }
+}
+
+@mixin between($min, $max) {
+  @if not
+    map.has-key(settings.$breakpoints, $min) or not
+    map.has-key(settings.$breakpoints, $max)
+  {
+    @error 'Unknown NYXUI breakpoint in between().';
+  }
+  @media (min-width: map.get(settings.$breakpoints, $min)) and (max-width: (map.get(settings.$breakpoints, $max) - 0.02em)) {
+    @content;
+  }
+}
+
+@mixin container($name: null, $type: inline-size) {
+  @if $name {
+    container: #{$name} / #{$type};
+  } @else {
+    container-type: $type;
+  }
+}
+
+@mixin focus-ring(
+  $color: var(--xvrlui-color-focus, currentColor),
+  $offset: 0.2rem
+) {
+  &:focus-visible {
+    outline: 0.125rem solid $color;
+    outline-offset: $offset;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 0.0625rem !important;
+  height: 0.0625rem !important;
+  padding: 0 !important;
+  margin: -0.0625rem !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}

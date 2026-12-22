@@ -1,0 +1,56 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  // ── Skeleton / Placeholder ─────────────────────────────────────────────
+  .nyxdf-skeleton, .nyxdf-placeholder {
+    display: inline-block;
+    // v3.0.8: fill<->raised sweep - the old sunken<->border gradient was
+    // ~1.1:1 against the nyxvirali page and read as blank space.
+    background: linear-gradient(90deg,
+      var(--nyxdf-fill) 0%,
+      var(--nyxdf-surface-raised) 50%,
+      var(--nyxdf-fill) 100%);
+    background-size: 200% 100%;
+    border-radius: var(--nyxdf-radius-sm);
+    animation: nyxdf-skeleton 1.4s ease-in-out infinite;
+    color: transparent !important;
+    pointer-events: none;
+    // no-selection promise in WebKit, which never shipped the unprefixed
+    // form (Blink and Gecko accept both).
+    -webkit-user-select: none;
+    user-select: none;
+
+    &.nyxdf-skeleton-text   { height: 1em; width: 100%; }
+    &.nyxdf-skeleton-title  { height: 1.5em; width: 60%; }
+    &.nyxdf-skeleton-circle { border-radius: 50%; }
+    &.nyxdf-skeleton-sm     { height: 1rem; }
+    &.nyxdf-skeleton-md     { height: 3rem; }
+    &.nyxdf-skeleton-lg     { height: 6rem; }
+  }
+
+  .nyxdf-skeleton-pulse {
+    background: var(--nyxdf-fill);
+    animation: nyxdf-skeleton-pulse 1.6s ease-in-out infinite;
+  }
+
+  // Placeholder grid
+  .nyxdf-placeholder-grid {
+    display: grid;
+    gap: var(--nyxdf-gutter);
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  }
+
+  @include motion-reduce {
+    .nyxdf-skeleton, .nyxdf-placeholder { animation: none; background: var(--nyxdf-fill); }
+    .nyxdf-skeleton-pulse { animation: none; }
+  }
+}
+
+@keyframes nyxdf-skeleton {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes nyxdf-skeleton-pulse {
+  0%, 100% { opacity: 100%; }
+  50% { opacity: 50%; }
+}

@@ -1,0 +1,18 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+@layer nyxvirali.layout {
+  .#{$xvrl-prefix}container,
+  .#{$xvrl-prefix}container-fluid {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: var(--xvrl-container-padding);
+  }
+  @each $breakpoint, $max-width in $xvrl-container-max {
+    .#{$xvrl-prefix}container {
+      @include xvrl-media($breakpoint) {
+        max-width: $max-width;
+      }
+    }
+  }
+}

@@ -1,0 +1,521 @@
+@use "sass:map";
+@use "../config/settings" as settings;
+
+$display-values: (
+  "block": block,
+  "inline": inline,
+  "inline-block": inline-block,
+  "flex": flex,
+  "inline-flex": inline-flex,
+  "grid": grid,
+  "inline-grid": inline-grid,
+  "contents": contents,
+  "none": none,
+) !default;
+$position-values: (
+  "static": static,
+  "relative": relative,
+  "absolute": absolute,
+  "fixed": fixed,
+  "sticky": sticky,
+) !default;
+$overflow-values: (
+  "auto": auto,
+  "hidden": hidden,
+  "clip": clip,
+  "visible": visible,
+  "scroll": scroll,
+) !default;
+$flex-direction-values: (
+  "row": row,
+  "row-reverse": row-reverse,
+  "column": column,
+  "column-reverse": column-reverse,
+) !default;
+$flex-wrap-values: (
+  "wrap": wrap,
+  "nowrap": nowrap,
+  "wrap-reverse": wrap-reverse,
+) !default;
+$justify-values: (
+  "start": flex-start,
+  "end": flex-end,
+  "center": center,
+  "between": space-between,
+  "around": space-around,
+  "evenly": space-evenly,
+) !default;
+$align-values: (
+  "start": flex-start,
+  "end": flex-end,
+  "center": center,
+  "baseline": baseline,
+  "stretch": stretch,
+) !default;
+$object-fit-values: (
+  "contain": contain,
+  "cover": cover,
+  "fill": fill,
+  "none": none,
+  "scale-down": scale-down,
+) !default;
+$size-values: (
+  "0": 0,
+  "auto": auto,
+  "full": 100%,
+  "screen": 100vw,
+  "min": min-content,
+  "max": max-content,
+  "fit": fit-content,
+) !default;
+$z-index-values: (
+  "0": 0,
+  "10": 10,
+  "20": 20,
+  "30": 30,
+  "40": 40,
+  "50": 50,
+  "auto": auto,
+) !default;
+
+// Display and positioning
+@each $name, $value in $display-values {
+  .xvrlui-d-#{$name} {
+    display: $value !important;
+  }
+}
+@each $name, $value in $position-values {
+  .xvrlui-position-#{$name} {
+    position: $value !important;
+  }
+}
+@each $name, $value in $overflow-values {
+  .xvrlui-overflow-#{$name} {
+    overflow: $value !important;
+  }
+  .xvrlui-overflow-x-#{$name} {
+    overflow-x: $value !important;
+  }
+  .xvrlui-overflow-y-#{$name} {
+    overflow-y: $value !important;
+  }
+}
+
+// Flexbox
+@each $name, $value in $flex-direction-values {
+  .xvrlui-flex-#{$name} {
+    flex-direction: $value !important;
+  }
+}
+@each $name, $value in $flex-wrap-values {
+  .xvrlui-flex-#{$name} {
+    flex-wrap: $value !important;
+  }
+}
+@each $name, $value in $justify-values {
+  .xvrlui-justify-#{$name} {
+    justify-content: $value !important;
+  }
+}
+@each $name, $value in $align-values {
+  .xvrlui-items-#{$name} {
+    align-items: $value !important;
+  }
+  .xvrlui-content-#{$name} {
+    align-content: $value !important;
+  }
+  .xvrlui-self-#{$name} {
+    align-self: $value !important;
+  }
+}
+.xvrlui-flex-1 {
+  flex: 1 1 0% !important;
+}
+.xvrlui-flex-auto {
+  flex: 1 1 auto !important;
+}
+.xvrlui-flex-initial {
+  flex: 0 1 auto !important;
+}
+.xvrlui-flex-none {
+  flex: none !important;
+}
+.xvrlui-grow {
+  flex-grow: 1 !important;
+}
+.xvrlui-grow-0 {
+  flex-grow: 0 !important;
+}
+.xvrlui-shrink {
+  flex-shrink: 1 !important;
+}
+.xvrlui-shrink-0 {
+  flex-shrink: 0 !important;
+}
+
+// Grid
+@for $i from 1 through 12 {
+  .xvrlui-grid-cols-#{$i} {
+    grid-template-columns: repeat(#{$i}, minmax(0, 1fr)) !important;
+  }
+  .xvrlui-col-span-#{$i} {
+    grid-column: span #{$i} / span #{$i} !important;
+  }
+  .xvrlui-row-span-#{$i} {
+    grid-row: span #{$i} / span #{$i} !important;
+  }
+}
+.xvrlui-grid-cols-none {
+  grid-template-columns: none !important;
+}
+.xvrlui-col-auto {
+  grid-column: auto !important;
+}
+.xvrlui-row-auto {
+  grid-row: auto !important;
+}
+
+// Gap and spacing use CSS custom properties emitted by the core token layer.
+@each $name, $value in settings.$spacing {
+  .xvrlui-gap-#{$name} {
+    gap: var(--xvrlui-space-#{$name}, #{$value}) !important;
+  }
+  .xvrlui-gap-x-#{$name} {
+    column-gap: var(--xvrlui-space-#{$name}, #{$value}) !important;
+  }
+  .xvrlui-gap-y-#{$name} {
+    row-gap: var(--xvrlui-space-#{$name}, #{$value}) !important;
+  }
+  .xvrlui-m-#{$name} {
+    margin: var(--xvrlui-space-#{$name}, #{$value}) !important;
+  }
+  .xvrlui-mx-#{$name} {
+    margin-inline: var(--xvrlui-space-#{$name}, #{$value}) !important;
+  }
+  .xvrlui-my-#{$name} {
+    margin-block: var(--xvrlui-space-#{$name}, #{$value}) !important;
+  }
+  .xvrlui-mt-#{$name} {
+    margin-top: var(--xvrlui-space-#{$name}, #{$value}) !important;
+  }
+  .xvrlui-mr-#{$name} {
+    margin-right: var(--xvrlui-space-#{$name}, #{$value}) !important;
+  }
+  .xvrlui-mb-#{$name} {
+    margin-bottom: var(--xvrlui-space-#{$name}, #{$value}) !important;
+  }
+  .xvrlui-ml-#{$name} {
+    margin-left: var(--xvrlui-space-#{$name}, #{$value}) !important;
+  }
+  .xvrlui-p-#{$name} {
+    padding: var(--xvrlui-space-#{$name}, #{$value}) !important;
+  }
+  .xvrlui-px-#{$name} {
+    padding-inline: var(--xvrlui-space-#{$name}, #{$value}) !important;
+  }
+  .xvrlui-py-#{$name} {
+    padding-block: var(--xvrlui-space-#{$name}, #{$value}) !important;
+  }
+  .xvrlui-pt-#{$name} {
+    padding-top: var(--xvrlui-space-#{$name}, #{$value}) !important;
+  }
+  .xvrlui-pr-#{$name} {
+    padding-right: var(--xvrlui-space-#{$name}, #{$value}) !important;
+  }
+  .xvrlui-pb-#{$name} {
+    padding-bottom: var(--xvrlui-space-#{$name}, #{$value}) !important;
+  }
+  .xvrlui-pl-#{$name} {
+    padding-left: var(--xvrlui-space-#{$name}, #{$value}) !important;
+  }
+}
+.xvrlui-m-auto {
+  margin: auto !important;
+}
+.xvrlui-mx-auto {
+  margin-inline: auto !important;
+}
+.xvrlui-my-auto {
+  margin-block: auto !important;
+}
+
+// Sizing
+@each $name, $value in $size-values {
+  .xvrlui-w-#{$name} {
+    width: $value !important;
+  }
+  .xvrlui-min-w-#{$name} {
+    min-width: $value !important;
+  }
+  .xvrlui-max-w-#{$name} {
+    max-width: $value !important;
+  }
+}
+// 'screen' is a viewport-width keyword (100vw); heights use viewport-height units instead.
+@each $name, $value in map.remove($size-values, "screen") {
+  .xvrlui-h-#{$name} {
+    height: $value !important;
+  }
+  .xvrlui-min-h-#{$name} {
+    min-height: $value !important;
+  }
+  .xvrlui-max-h-#{$name} {
+    max-height: $value !important;
+  }
+}
+.xvrlui-w-1\/2 {
+  width: 50% !important;
+}
+.xvrlui-w-1\/3 {
+  width: 33.333333% !important;
+}
+.xvrlui-w-2\/3 {
+  width: 66.666667% !important;
+}
+.xvrlui-w-1\/4 {
+  width: 25% !important;
+}
+.xvrlui-w-3\/4 {
+  width: 75% !important;
+}
+.xvrlui-h-screen {
+  height: 100vh !important;
+  height: 100dvh !important;
+}
+.xvrlui-min-h-screen {
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+}
+.xvrlui-max-h-screen {
+  max-height: 100vh !important;
+  max-height: 100dvh !important;
+}
+
+// Position and stacking
+@each $name, $value in $z-index-values {
+  .xvrlui-z-#{$name} {
+    z-index: $value !important;
+  }
+}
+.xvrlui-inset-0 {
+  inset: 0 !important;
+}
+.xvrlui-inset-x-0 {
+  inset-inline: 0 !important;
+}
+.xvrlui-inset-y-0 {
+  inset-block: 0 !important;
+}
+.xvrlui-top-0 {
+  top: 0 !important;
+}
+.xvrlui-right-0 {
+  right: 0 !important;
+}
+.xvrlui-bottom-0 {
+  bottom: 0 !important;
+}
+.xvrlui-left-0 {
+  left: 0 !important;
+}
+
+// Visual primitives
+@each $name, $value in $object-fit-values {
+  .xvrlui-object-#{$name} {
+    object-fit: $value !important;
+  }
+}
+.xvrlui-object-center {
+  object-position: center !important;
+}
+.xvrlui-aspect-auto {
+  aspect-ratio: auto !important;
+}
+.xvrlui-aspect-square {
+  aspect-ratio: 1 / 1 !important;
+}
+.xvrlui-aspect-video {
+  aspect-ratio: 16 / 9 !important;
+}
+.xvrlui-aspect-portrait {
+  aspect-ratio: 3 / 4 !important;
+}
+.xvrlui-aspect-wide {
+  aspect-ratio: 21 / 9 !important;
+}
+.xvrlui-rounded-none {
+  border-radius: 0 !important;
+}
+.xvrlui-rounded-xs {
+  border-radius: var(--xvrlui-radius-xs, 0.25rem) !important;
+}
+.xvrlui-rounded-sm {
+  border-radius: var(--xvrlui-radius-sm, 0.5rem) !important;
+}
+.xvrlui-rounded-md {
+  border-radius: var(--xvrlui-radius-md, 1rem) !important;
+}
+.xvrlui-rounded-lg {
+  border-radius: var(--xvrlui-radius-lg, 1.5rem) !important;
+}
+.xvrlui-rounded-full {
+  border-radius: 62.5rem !important;
+}
+.xvrlui-shadow-none {
+  box-shadow: none !important;
+}
+.xvrlui-shadow-sm {
+  box-shadow: var(--xvrlui-shadow-sm) !important;
+}
+.xvrlui-shadow-md {
+  box-shadow: var(--xvrlui-shadow-md) !important;
+}
+.xvrlui-shadow-lg {
+  box-shadow: var(--xvrlui-shadow-lg) !important;
+}
+.xvrlui-border {
+  border: 0.0625rem solid var(--xvrlui-color-line, currentColor) !important;
+}
+.xvrlui-border-0 {
+  border: 0 !important;
+}
+.xvrlui-border-top {
+  border-top: 0.0625rem solid var(--xvrlui-color-line, currentColor) !important;
+}
+.xvrlui-border-bottom {
+  border-bottom: 0.0625rem solid var(--xvrlui-color-line, currentColor) !important;
+}
+.xvrlui-bg-ink {
+  background-color: var(--xvrlui-color-ink) !important;
+}
+.xvrlui-bg-bone {
+  background-color: var(--xvrlui-color-bone) !important;
+}
+.xvrlui-bg-panel {
+  background-color: var(--xvrlui-color-panel) !important;
+}
+.xvrlui-bg-card {
+  background-color: var(--xvrlui-color-card) !important;
+}
+.xvrlui-bg-field {
+  background-color: var(--xvrlui-color-field) !important;
+}
+.xvrlui-bg-lilac {
+  background-color: var(--xvrlui-color-lilac) !important;
+}
+.xvrlui-text-ink {
+  color: var(--xvrlui-color-ink) !important;
+}
+.xvrlui-text-muted {
+  color: var(--xvrlui-color-muted) !important;
+}
+.xvrlui-text-good {
+  color: var(--xvrlui-color-good) !important;
+}
+.xvrlui-text-warn {
+  color: var(--xvrlui-color-warn) !important;
+}
+.xvrlui-text-danger {
+  color: var(--xvrlui-color-danger) !important;
+}
+.xvrlui-text-left {
+  text-align: left !important;
+}
+.xvrlui-text-center {
+  text-align: center !important;
+}
+.xvrlui-text-right {
+  text-align: right !important;
+}
+.xvrlui-text-start {
+  text-align: start !important;
+}
+.xvrlui-text-end {
+  text-align: end !important;
+}
+.xvrlui-font-normal {
+  font-weight: 400 !important;
+}
+.xvrlui-font-medium {
+  font-weight: 500 !important;
+}
+.xvrlui-font-semibold {
+  font-weight: 600 !important;
+}
+.xvrlui-font-bold {
+  font-weight: 700 !important;
+}
+.xvrlui-uppercase {
+  text-transform: uppercase !important;
+}
+.xvrlui-lowercase {
+  text-transform: lowercase !important;
+}
+.xvrlui-capitalize {
+  text-transform: capitalize !important;
+}
+.xvrlui-nowrap {
+  white-space: nowrap !important;
+}
+.xvrlui-break-words {
+  overflow-wrap: break-word !important;
+}
+.xvrlui-truncate {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+.xvrlui-cursor-pointer {
+  cursor: pointer !important;
+}
+.xvrlui-cursor-not-allowed {
+  cursor: not-allowed !important;
+}
+.xvrlui-select-none {
+  user-select: none !important;
+}
+.xvrlui-pointer-events-none {
+  pointer-events: none !important;
+}
+.xvrlui-pointer-events-auto {
+  pointer-events: auto !important;
+}
+.xvrlui-visible {
+  visibility: visible !important;
+}
+.xvrlui-invisible {
+  visibility: hidden !important;
+}
+.xvrlui-opacity-0 {
+  opacity: 0 !important;
+}
+.xvrlui-opacity-50 {
+  opacity: 0.5 !important;
+}
+.xvrlui-opacity-75 {
+  opacity: 0.75 !important;
+}
+.xvrlui-opacity-100 {
+  opacity: 1 !important;
+}
+.xvrlui-sr-only {
+  position: absolute !important;
+  width: 0.0625rem !important;
+  height: 0.0625rem !important;
+  padding: 0 !important;
+  margin: -0.0625rem !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.xvrlui-not-sr-only {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  clip: auto !important;
+  white-space: normal !important;
+}

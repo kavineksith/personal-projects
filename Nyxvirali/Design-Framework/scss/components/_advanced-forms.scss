@@ -1,0 +1,187 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  // ── Color picker input ─────────────────────────────────────────────────
+  .nyxdf-form-control-color {
+    height: var(--nyxdf-control-height);
+    padding: .25rem;
+    cursor: pointer;
+    &::-webkit-color-swatch-wrapper { padding: 0; }
+    &::-webkit-color-swatch { border: 0.0625rem solid var(--nyxdf-border); border-radius: var(--nyxdf-radius-xs); }
+    &::-moz-color-swatch { border: 0.0625rem solid var(--nyxdf-border); border-radius: var(--nyxdf-radius-xs); }
+  }
+
+  // ── Password field ─────────────────────────────────────────────────────
+  // v3.1.0: the toggle now rides the input's own grid cell. The old
+  // `inset-block-start: 50%` anchor measured the WHOLE field (label + input
+  // + meter), so the eye/monkey glyph sat roughly 0.85rem above the input's
+  // optical centre — and jumped again the moment the strength meter
+  // appeared, because the field grew. Sharing the input's grid row keeps
+  // the glyph vertically centred on the input at any label height, in RTL,
+  // and while the meter toggles — with the existing markup unchanged.
+  .nyxdf-password-field {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .5rem; // .nyxdf-field rhythm — also correct when used standalone
+
+    // Every direct child gets an explicit row AND column: items with a
+    // definite row but an auto column get pushed into an IMPLICIT second
+    // column when the toggle already occupies (2,1) — measured live as a
+    // two-track grid (input beside, not under, the glyph).
+    > .nyxdf-form-label, > .nyxdf-field-label { grid-row: 1; grid-column: 1; }
+    > .nyxdf-form-control { grid-row: 2; grid-column: 1; }
+    > .nyxdf-password-strength { grid-row: 3; grid-column: 1; }
+
+    // No visible label (aria-label / sr-only only): rows shift up so no
+    // phantom empty row pads the top of the field.
+    &:not(:has(> .nyxdf-form-label:not(.sr-only), > .nyxdf-field-label:not(.sr-only))) {
+      > .nyxdf-form-control { grid-row: 1; }
+      > .nyxdf-password-toggle { grid-row: 1; }
+      > .nyxdf-password-strength { grid-row: 2; }
+    }
+
+    .nyxdf-password-toggle {
+      // Shares the input's own grid cell (row 2, column 1) → overlays the
+      // input's inline-end edge, vertically centred against the input
+      // itself. Both axes must be explicit: a definite row with an auto
+      // column auto-places into an implicit second column, pushing the
+      // toggle outside the input box.
+      grid-row: 2;
+      grid-column: 1;
+      justify-self: end;
+      align-self: center;
+      z-index: 1;
+      margin-inline-end: .5rem;
+      width: 2rem; height: 2rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: var(--nyxdf-radius-xs);
+      background: transparent; border: 0; cursor: pointer;
+      // v3.0.9: readable glyph size — the inherited 12px mono UI size made
+      // the eye read as a faint speck at the field's edge.
+      font-size: 1rem;
+      color: var(--nyxdf-text-muted);
+      @include hover { color: var(--nyxdf-text); }
+      @include focus-ring($width: 0.0625rem);
+    }
+    .nyxdf-form-control { padding-inline-end: 2.5rem; }
+
+    .nyxdf-password-strength {
+      // v3.0.8: the meter only renders once typing starts — a permanent
+      // empty track under an untouched field read as a stray divider.
+      display: none;
+      .bar {
+        height: .1875rem; border-radius: var(--nyxdf-radius-pill);
+        background: var(--nyxdf-fill); @include transition(background-color);
+        &.weak   { background: var(--nyxdf-danger); }
+        &.medium { background: var(--nyxdf-warning); }
+        &.strong { background: var(--nyxdf-success); }
+      }
+    }
+    &:has(.nyxdf-form-control:not(:placeholder-shown)) .nyxdf-password-strength { display: block; }
+  }
+
+  // ── Autocomplete ───────────────────────────────────────────────────────
+  .nyxdf-autocomplete {
+    position: relative;
+    .nyxdf-autocomplete-menu {
+      position: absolute;
+      inset-block-start: calc(100% + .25rem);
+      inset-inline: 0;
+      max-height: 16rem;
+      overflow-y: auto;
+      padding: .25rem;
+      margin: 0;
+      list-style: none;
+      background: var(--nyxdf-surface-overlay);
+      border: 0.0625rem solid var(--nyxdf-border);
+      border-radius: var(--nyxdf-radius-sm);
+      box-shadow: var(--nyxdf-shadow-lg);
+      z-index: var(--nyxdf-z-dropdown);
+      font-size: var(--nyxdf-fs-sm);
+      display: none;
+      &.show { display: block; animation: nyxdf-accordion-in var(--nyxdf-duration) var(--nyxdf-ease); }
+      .option {
+        padding: .5rem .75rem;
+        border-radius: var(--nyxdf-radius-xs);
+        cursor: pointer;
+        @include hover { background: var(--nyxdf-surface-sunken); }
+        &[aria-selected="true"] { background: var(--nyxdf-surface-sunken); }
+        &[aria-disabled="true"] { opacity: 50%; pointer-events: none; }
+      }
+      .no-results { padding: .5rem .75rem; color: var(--nyxdf-text-subtle); font-style: italic; }
+    }
+  }
+
+  // ── Combobox (progressive enhancement over <datalist>) ─────────────────
+  .nyxdf-combobox {
+    position: relative;
+    .nyxdf-combobox-list {
+      position: absolute;
+      inset-block-start: calc(100% + .25rem);
+      inset-inline: 0;
+      max-height: 16rem;
+      overflow-y: auto;
+      padding: .25rem;
+      margin: 0;
+      list-style: none;
+      background: var(--nyxdf-surface-overlay);
+      border: 0.0625rem solid var(--nyxdf-border);
+      border-radius: var(--nyxdf-radius-sm);
+      box-shadow: var(--nyxdf-shadow-lg);
+      z-index: var(--nyxdf-z-dropdown);
+      font-size: var(--nyxdf-fs-sm);
+      display: none;
+      &[hidden] { display: none; }
+      &.show { display: block; }
+    }
+    .nyxdf-combobox-option {
+      padding: .5rem .75rem;
+      border-radius: var(--nyxdf-radius-xs);
+      cursor: pointer;
+      &[aria-selected="true"], &:hover { background: var(--nyxdf-surface-sunken); }
+      &[aria-disabled="true"] { opacity: 50%; pointer-events: none; }
+    }
+    .nyxdf-combobox-empty {
+      padding: .5rem .75rem;
+      color: var(--nyxdf-text-subtle);
+      font-style: italic;
+    }
+  }
+
+  // ── Tree view ──────────────────────────────────────────────────────────
+  .nyxdf-tree {
+    padding: 0; margin: 0;
+    list-style: none;
+    font-size: var(--nyxdf-fs-sm);
+
+    .nyxdf-tree-item {
+      & > .nyxdf-tree { padding-inline-start: 1.25rem; }
+    }
+    .nyxdf-tree-node {
+      display: flex; align-items: center; gap: .5rem;
+      padding: .375rem .5rem;
+      border-radius: var(--nyxdf-radius-xs);
+      cursor: pointer;
+      color: var(--nyxdf-text);
+      @include transition(background-color);
+      @include focus-ring($width: 0.0625rem);
+      @include hover { background: var(--nyxdf-surface-sunken); }
+
+      &[aria-expanded] {
+        &::before {
+          content: "";
+          flex: 0 0 auto;
+          width: .5rem; height: .5rem;
+          border-inline-end: 0.125rem solid currentcolor;
+          border-block-end: 0.125rem solid currentcolor;
+          rotate: 45deg; @include transition(rotate);
+        }
+        &[aria-expanded="true"]::before { rotate: -135deg; }
+      }
+      &[aria-current="true"] { background: var(--nyxdf-surface-sunken); color: var(--nyxdf-primary); font-weight: 600; }
+    }
+    .nyxdf-tree-item:has(> .nyxdf-tree-node[aria-expanded="false"]) > .nyxdf-tree { display: none; }
+  }
+}

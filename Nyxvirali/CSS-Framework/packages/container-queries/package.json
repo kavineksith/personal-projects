@@ -1,0 +1,25 @@
+{
+  "name": "nyxvirali-css-framework-container-queries",
+  "version": "1.0.1",
+  "description": "Container-query utilities for Nyxvirali CSS.",
+  "license": "MIT",
+  "sass": "scss/_index.scss",
+  "exports": {
+    ".": {
+      "sass": "./scss/_index.scss"
+    }
+  },
+  "peerDependencies": {
+    "nyxvirali-css-framework": "^1.0.0"
+  },
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kavineksith/personal-projects.git",
+    "directory": "Nyxvirali/CSS-Framework/packages/container-queries"
+  },
+  "homepage": "https://github.com/kavineksith/personal-projects/tree/main/Nyxvirali/CSS-Framework/packages/container-queries",
+  "bugs": {
+    "url": "https://github.com/kavineksith/personal-projects/issues"
+  }
+}

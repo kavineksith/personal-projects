@@ -1,0 +1,35 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  .nyxdf-close {
+    --_size: 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--_size);
+    height: var(--_size);
+    padding: 0;
+    border: 0;
+    border-radius: var(--nyxdf-radius-xs);
+    background: transparent;
+    color: var(--nyxdf-text-muted);
+    cursor: pointer;
+    @include transition(background-color, color);
+    @include focus-ring();
+
+    @include hover { background: var(--nyxdf-surface-sunken); color: var(--nyxdf-text); }
+
+    &::before {
+      content: "";
+      width: calc(var(--_size) * .45);
+      height: calc(var(--_size) * .45);
+      background: currentcolor;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 2l12 12M14 2L2 14' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 2l12 12M14 2L2 14' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    &.nyxdf-close--sm { --_size: 1.5rem; }
+    &.nyxdf-close--lg { --_size: 3rem; }
+    &.nyxdf-close--white { color: #fff; @include hover { background: rgb(255 255 255 / .1); color: #fff; } }
+  }
+}

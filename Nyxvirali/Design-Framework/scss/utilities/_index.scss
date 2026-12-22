@@ -1,0 +1,72 @@
+@use "sass:map";
+@use "../abstracts" as *;
+@use "api";
+@use "extended";
+
+@layer nyxdf.utilities {
+  // ── Border base + width utilities (single source, no API duplication) ──
+  .border { border: 0.0625rem solid var(--nyxdf-border); }
+  @each $name, $value in $border-widths {
+    .border-#{$name} {
+      @if $name != 0 { border-style: solid; }
+      border-width: #{$value};
+    }
+  }
+
+  // ── Screen-size utilities with a 100vh → 100dvh cascade ─────────────
+  // The hand-written 100vh line is the fallback for engines without dvh
+  // (older iOS Safari / pre-2020 browsers); the API map intentionally does
+  // NOT emit `screen` for h/min-h/max-h so this cascade always wins.
+  .h-screen { height: 100vh; height: 100dvh; }
+  .min-h-screen { min-height: 100vh; min-height: 100dvh; }
+  .max-h-screen { max-height: 100vh; max-height: 100dvh; }
+
+  @include api.generate-utilities();
+  @include api.generate-spacing();
+  @include api.generate-helpers();
+
+  @include extended.generate-palette();
+  @include extended.generate-space();
+  @include extended.generate-divide();
+  @include extended.generate-border-sides();
+  @include extended.generate-ring();
+  @include extended.generate-gradients();
+  @include extended.generate-interaction-variants();
+
+  // ── Colored links (inlined from _links.scss) ───────────────────────────
+  // Status links resolve to the text-safe token steps (WCAG AA on light
+  // surfaces); hover darkens via oklab mix so the relationship stays visible.
+  $status-text: (success: "success-text", warning: "warning-text", danger: "danger-text", info: "info-text");
+  @each $name in (primary, secondary, success, warning, danger, info, muted) {
+    .link-#{$name} {
+      $token: map.get($status-text, $name) or $name;
+      color: var(--nyxdf-#{$token});
+      &:hover { color: color-mix(in oklab, var(--nyxdf-#{$token}) 85%, black); text-decoration: underline; }
+    }
+  }
+  .stretched-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  // ── Aspect ratio (inlined from _ratio.scss) ────────────────────────────
+  .ratio {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    > * {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+  @each $name, $value in $aspect-ratios {
+    @if $name != "auto" {
+      .ratio-#{$name} { aspect-ratio: #{$value}; }
+    }
+  }
+}

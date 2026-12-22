@@ -1,0 +1,75 @@
+@use "abstracts" as *;
+
+@layer nyxdf.utilities {
+  [dir="rtl"] {
+    .nyxdf-accordion .nyxdf-accordion-button::after,
+    summary.nyxdf-accordion-button::after { rotate: 135deg; }
+    .nyxdf-accordion .nyxdf-accordion-item[open] > .nyxdf-accordion-button::after,
+    details[open] > .nyxdf-accordion-button::after { rotate: 45deg; }
+    .nyxdf-menu .nyxdf-menu-toggle::after { rotate: 225deg; }
+    .nyxdf-menu .nyxdf-menu-toggle[aria-expanded="true"]::after { rotate: 135deg; }
+    .nyxdf-tree .nyxdf-tree-node[aria-expanded]::before { rotate: 135deg; }
+    .nyxdf-tree .nyxdf-tree-node[aria-expanded="true"]::before { rotate: 45deg; }
+
+    .nyxdf-carousel .nyxdf-carousel-control.nyxdf-carousel-control-prev { scale: -1 1; }
+    .nyxdf-carousel .nyxdf-carousel-control.nyxdf-carousel-control-next { scale: -1 1; }
+
+    // Offcanvas hides toward the start edge — start flips to the RIGHT in
+    // nyxdf.components in the cascade — its hide-state `translate: 100%`
+    // therefore ALSO beat the component layer's `[open] { translate: 0 0 }`
+    // (an open drawer stayed 100% off-screen, rect 1280→1632px). The RTL
+    // block now restates the FULL geometry matrix — open resets for every
+    // placement, and the vertical variants that the blanket rule would
+    // otherwise clobber horizontally.
+    .nyxdf-offcanvas {
+      translate: 100% 0;
+      &[open], &:popover-open { translate: 0 0; }
+      @starting-style { &[open] { translate: 100% 0; } &[popover]:popover-open { translate: 100% 0; } }
+      &.nyxdf-offcanvas-end {
+        translate: -100% 0;
+        &[open], &:popover-open { translate: 0 0; }
+        @starting-style { &[open] { translate: -100% 0; } &[popover]:popover-open { translate: -100% 0; } }
+      }
+      &.nyxdf-offcanvas-top {
+        translate: 0 -100%;
+        @starting-style { &[open] { translate: 0 -100%; } &[popover]:popover-open { translate: 0 -100%; } }
+      }
+      &.nyxdf-offcanvas-bottom {
+        translate: 0 100%;
+        @starting-style { &[open] { translate: 0 100%; } &[popover]:popover-open { translate: 0 100%; } }
+      }
+    }
+
+    // Form-select: only flip the arrow position — padding is already logical
+    // (padding-inline-end: 2.25rem becomes the left side in RTL automatically).
+    .nyxdf-form-select {
+      background-position: left .75rem center;
+    }
+
+    // Switch thumb flips left when checked in RTL
+    .nyxdf-switch input:checked + i::after,
+    .nyxdf-switch input:checked + .nyxdf-switch-track::after,
+    .nyxdf-form-switch input:checked + i::after,
+    .nyxdf-form-switch input:checked + .nyxdf-switch-track::after {
+      translate: calc(0 - (#{$switch-w} - #{$switch-h})) 0;
+    }
+
+    input[type="range"] { direction: ltr; }
+
+    input[type="email"], input[type="url"], input[type="tel"],
+    input[type="date"], input[type="datetime-local"], input[type="month"],
+    input[type="number"], input[type="time"], input[type="search"] {
+      direction: ltr;
+      text-align: end;
+    }
+
+    .nyxdf-btn-segmented::before,
+    .nyxdf-tabs::before,
+    .segmented::before {
+      transform: translateX(calc(var(--index, 0) * (100% + var(--gap, 0.25rem)) * -1));
+    }
+  }
+
+  [dir="rtl"] .rtl\:hidden { display: none; }
+  [dir="ltr"] .ltr\:hidden { display: none; }
+}

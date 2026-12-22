@@ -1,0 +1,286 @@
+// =============================================================================
+// Nyxvirali CSS — Customization Config  (edit me, then rebuild)
+// =============================================================================
+// Single source of truth for Nyxvirali's RAW design-token names. Every value is
+// `!default` and every map entry is a literal the developer edits in place.
+// `scss/abstracts/_variables.scss` does `@use "custom" as *;` so the raw names
+// are in scope for any derived logic (e.g. `$xvrl-spacers` derives from
+// `$xvrl-spacer`); it no longer re-declares any of these — under Sass `@use` a
+// var/map may live in EXACTLY ONE module, so the raw definitions stay here.
+// `scss/abstracts/_index.scss` `@forward "custom";` as its first line so the
+// raw names also re-export through the `abstracts` namespace for downstream
+// `@use "../abstracts" as *;` consumers.
+//
+// Naming: these ARE the framework's own `$xvrl-*` token names (`$xvrl-spacer`,
+// `$xvrl-radius`, `$xvrl-tokens-light`, …) — there is no longer a separate
+// `$xvrl-base-*` / `$xvrl-color-*` config layer. To override a value, edit the
+// entry below OR set it before this file loads via
+// `@use "nyxvirali-css-framework/scss" with ($xvrl-spacer: 0.875rem);`.
+//
+// ── 60-30-10 COLOR RULE ──────────────────────────────────────────────────
+//   60% DOMINANT   — page background (largest area, lowest contrast)
+//   30% SECONDARY  — surfaces, cards, borders, body text (structure)
+//   10% ACCENT     — CTAs, links, focus rings, highlights (highest contrast)
+// Nyxvirali maps these onto the `$xvrl-tokens-light` / `$xvrl-tokens-dark` token
+// maps: dominant→`surface`, secondary→`surface-sunken`, accent→`primary`/
+// `focus`. Maintain WCAG 2.2 AA (≥4.5:1 text, ≥3:1 UI) when choosing values.
+// =============================================================================
+$xvrl-prefix: "xvrl-" !default;
+
+// ── COLOR — TONAL PALETTE ─────────────────────────────────────────────────
+// Tonal palettes follow the standard 50–950 scale (50 lightest, 950 darkest),
+// aligned across families so every semantic color offers the same step count
+// as `neutral`. The 500 step is the pure hue; 50–400 are tints (hue + white),
+// 600–950 are shades (hue + black). This is the *only* place a tonal scale
+// read from it, so editing a ramp cascades to every component.
+$xvrl-palette: (
+  "neutral": (
+    0: #fff,
+    50: #f8fafc,
+    100: #f1f5f9,
+    200: #e2e8f0,
+    300: #cbd5e1,
+    400: #94a3b8,
+    500: #64748b,
+    600: #475569,
+    700: #334155,
+    800: #1e293b,
+    900: #0f172a,
+    950: #020617,
+  ),
+  "brand": (
+    50: #eff6ff,
+    100: #dbeafe,
+    200: #bfdbfe,
+    300: #93c5fd,
+    400: #60a5fa,
+    500: #3b82f6,
+    600: #2563eb,
+    700: #1d4ed8,
+    800: #1e40af,
+    900: #1e3a8a,
+    950: #172554,
+  ),
+  "success": (
+    50: #f0fdf4,
+    100: #dcfce7,
+    200: #bbf7d0,
+    300: #86efac,
+    400: #4ade80,
+    500: #22c55e,
+    600: #16a34a,
+    700: #15803d,
+    800: #166534,
+    900: #14532d,
+    950: #052e16,
+  ),
+  "warning": (
+    50: #fffbeb,
+    100: #fef3c7,
+    200: #fde68a,
+    300: #fcd34d,
+    400: #fbbf24,
+    500: #f59e0b,
+    600: #d97706,
+    700: #b45309,
+    800: #92400e,
+    900: #78350f,
+    950: #451a03,
+  ),
+  "danger": (
+    50: #fef2f2,
+    100: #fee2e2,
+    200: #fecaca,
+    300: #fca5a5,
+    400: #f87171,
+    500: #ef4444,
+    600: #dc2626,
+    700: #b91c1c,
+    800: #991b1b,
+    900: #7f1d1d,
+    950: #450a0a,
+  ),
+  "info": (
+    50: #ecfeff,
+    100: #cffafe,
+    200: #a5f3fc,
+    300: #67e8f9,
+    400: #22d3ee,
+    500: #06b6d4,
+    600: #0891b2,
+    700: #0e7490,
+    800: #155e75,
+    900: #164e63,
+    950: #083344,
+  ),
+) !default;
+
+// ── COLOR — LIGHT TOKEN MAP (literal hex; edit entries directly) ──────────
+// Emits the `--xvrl-*` custom properties for light mode via `light-dark()` in
+// `scss/base/_root.scss`. Each value is a LITERAL — there is no `$xvrl-color-*`
+// indirection layer to chase. The 60-30-10 roles are annotated inline above
+// the keys they govern so a re-brand targets the right role at a glance.
+$xvrl-tokens-light: (
+  // 60% DOMINANT — page background (largest area, lowest contrast)
+  "surface": #ffffff,
+  // 30% SECONDARY — surfaces / cards / sunken wells (structural layer)
+  "surface-sunken": #f8fafc,
+  // 60% DOMINANT — raised cards share the page background tone by default
+  "surface-raised": #ffffff,
+  // 60% DOMINANT — overlays (modals/popovers) match the page background
+  "surface-overlay": #ffffff,
+  "border": #e2e8f0,
+  "border-strong": #cbd5e1,
+  "text": #0f172a,
+  "text-muted": #475569,
+  "text-subtle": #64748b,
+  "text-inverted": #fff,
+  // 10% ACCENT — CTAs / links / focus rings (highest-contrast layer)
+  "primary": #2563eb,
+  "primary-hover": #1d4ed8,
+  "primary-subtle": #eff6ff,
+  "primary-contrast": #fff,
+  // Semantic status (light-mode text-safe steps; the 700 tonal step of each family)
+  "success": #15803d,
+  "success-subtle": #f0fdf4,
+  "warning": #b45309,
+  "warning-subtle": #fffbeb,
+  "danger": #b91c1c,
+  "danger-subtle": #fef2f2,
+  "info": #0e7490,
+  "info-subtle": #ecfeff,
+  // 10% ACCENT — focus ring reuses the primary accent
+  "focus": #2563eb,
+  "shadow-color": rgb(15 23 42 / 0.12)
+) !default;
+
+// ── COLOR — DARK TOKEN MAP (literal hex; edit entries directly) ───────────
+// Mirrors `$xvrl-tokens-light` key-for-key; `light-dark()` in
+// `scss/base/_root.scss` swaps the two automatically per `prefers-color-scheme`
+// (or `[data-theme]`). Dark semantic steps are the bright (400-step) tones
+// needed for contrast on dark surfaces — they are literals here, NOT derived
+// from the accent, so a re-brand of `primary` does not silently break status
+// contrast. Annotate the 60-30-10 roles identically to the light map.
+$xvrl-tokens-dark: (
+  // 60% DOMINANT — dark page background (slate-900)
+  "surface": #0f172a,
+  // 30% SECONDARY — dark surfaces / cards (slate-950)
+  "surface-sunken": #020617,
+  "surface-raised": #1e293b,
+  "surface-overlay": #1e293b,
+  "border": #334155,
+  "border-strong": #475569,
+  "text": #f1f5f9,
+  "text-muted": #cbd5e1,
+  "text-subtle": #94a3b8,
+  "text-inverted": #0f172a,
+  // 10% ACCENT — dark CTAs / links (brighter 400-step for contrast on dark)
+  "primary": #60a5fa,
+  "primary-hover": #93c5fd,
+  "primary-subtle": #172554,
+  "primary-contrast": #0f172a,
+  "success": #4ade80,
+  "success-subtle": #14532d,
+  "warning": #fbbf24,
+  "warning-subtle": #451a03,
+  "danger": #f87171,
+  "danger-subtle": #450a0a,
+  "info": #22d3ee,
+  "info-subtle": #083344,
+  // 10% ACCENT — dark focus ring reuses the dark primary-hover tone
+  "focus": #93c5fd,
+  "shadow-color": rgb(0 0 0 / 0.55)
+) !default;
+
+// ── TYPOGRAPHY ───────────────────────────────────────────────────────────
+// Font stacks default to the user agent's native UI fonts so Nyxvirali renders
+// instantly with zero network font load. Swap `$xvrl-font-family-sans` for a
+// brand face (e.g. `"General Sans", system-ui, sans-serif`) and load the
+// webfont in your HTML `<head>`; the stack falls back gracefully while the
+// webfont streams in, so there is no invisible-text flash.
+$xvrl-font-family-sans:
+  system-ui,
+  -apple-system,
+  "Segoe UI",
+  Roboto,
+  "Helvetica Neue",
+  Arial,
+  sans-serif !default;
+$xvrl-font-family-mono:
+  ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !default;
+// Fluid type scale: every value is `clamp(min, preferred, max)` with the
+// preferred term interpolating in `vw` so headings scale smoothly between the
+// min and max viewport widths. Body steps (xs/sm/base) pin all three terms
+// equal so they stay fixed — body copy should not scale, only headings.
+// `scss/abstracts/_functions.scss` `xvrl-fs()` looks up a key and returns the
+// clamp verbatim; `scss/base/_root.scss` emits each as a `--xvrl-fs-*` custom
+// property consumed by every component.
+$xvrl-font-sizes: (
+  "xs": clamp(0.75rem, 0.75rem, 0.75rem),
+  "sm": clamp(0.875rem, 0.875rem, 0.875rem),
+  "base": clamp(1rem, 1rem, 1rem),
+  "lg": clamp(1.0625rem, 1.024rem + 0.1923vw, 1.125rem),
+  "xl": clamp(1.1875rem, 1.1346rem + 0.2644vw, 1.25rem),
+  "2xl": clamp(1.375rem, 1.2981rem + 0.3846vw, 1.5rem),
+  "3xl": clamp(1.625rem, 1.476rem + 0.7212vw, 1.875rem),
+  "4xl": clamp(2rem, 1.7596rem + 1.2019vw, 2.375rem),
+  "5xl": clamp(2.375rem, 1.9952rem + 1.9231vw, 3rem),
+  "6xl": clamp(2.875rem, 2.3269rem + 2.8846vw, 3.75rem),
+  "7xl": clamp(3.5rem, 2.7596rem + 3.8462vw, 4.5rem),
+) !default;
+
+// ── SPACING ──────────────────────────────────────────────────────────────
+// `$xvrl-spacer` is the unit the `$xvrl-spacers` scale multiplies (0.25 → 5×).
+// Keep it in `rem` so the whole scale grows with the user's root font-size.
+// `$xvrl-gutter` feeds the grid column gap; `$xvrl-container-padding` is the
+// container side padding. `scss/abstracts/_variables.scss` derives the
+// 11-step `$xvrl-spacers` map from `$xvrl-spacer` — edit the unit here, not the
+// derived scale.
+$xvrl-spacer: 1rem !default;
+$xvrl-gutter: 1.5rem !default;
+$xvrl-container-padding: 1rem !default;
+
+// ── RADII ────────────────────────────────────────────────────────────────
+// Radii map. The `full` key uses a large pill value kept as `624.9375rem`
+// (the fluid-units pass converted `9999px` → `(9999/16)rem` so it scales
+// with the root font). `scss/base/_root.scss` emits each as `--xvrl-radius-*`.
+$xvrl-radius: (
+  "none": 0,
+  "sm": 0.25rem,
+  "md": 0.5rem,
+  "lg": 0.75rem,
+  "xl": 1rem,
+  "2xl": 1.5rem,
+  "full": 624.9375rem,
+) !default;
+
+// ── MOTION ───────────────────────────────────────────────────────────────
+// Default transition duration + easing. `scss/base/_root.scss` emits them as
+// `--xvrl-duration` / `--xvrl-ease`; the `xvrl-transition()` mixin in
+// `scss/abstracts/_mixins.scss` reads the CSS custom properties (not these
+// Sass vars) so a theme can override at runtime.
+$xvrl-duration: 160ms !default;
+$xvrl-ease: cubic-bezier(0.2, 0.8, 0.2, 1) !default;
+
+// ── LAYOUT ───────────────────────────────────────────────────────────────
+// Breakpoints in `em` (relative to the user root) so a 24px-root user hits the
+// mobile layout at the same window pixel-width as a 16px user — the single
+// most important accessibility property of the grid. 1em = 16px at the
+// browser default.
+//   sm  480px → 30em   md  768px → 48em   lg  1024px → 64em
+//   xl 1280px → 80em   2xl 1536px → 96em
+$xvrl-breakpoints: (
+  "sm": 30em,
+  "md": 48em,
+  "lg": 64em,
+  "xl": 80em,
+  "2xl": 96em,
+) !default;
+// Container max-widths in `rem` so a raised root font grows the cap too.
+$xvrl-container-max: (
+  "sm": 33.75rem,
+  "md": 45rem,
+  "lg": 60rem,
+  "xl": 71.25rem,
+  "2xl": 82.5rem,
+) !default;

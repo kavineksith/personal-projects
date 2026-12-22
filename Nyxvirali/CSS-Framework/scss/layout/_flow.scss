@@ -1,0 +1,60 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.layout {
+  .#{$xvrl-prefix}flow > * + * {
+    margin-block-start: var(--xvrl-flow, 1em);
+  }
+  .#{$xvrl-prefix}flow--sm {
+    --xvrl-flow: 0.5rem;
+  }
+  .#{$xvrl-prefix}flow--lg {
+    --xvrl-flow: 1.5rem;
+  }
+  .#{$xvrl-prefix}stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--xvrl-stack, 1rem);
+  }
+  .#{$xvrl-prefix}stack--sm {
+    --xvrl-stack: 0.5rem;
+  }
+  .#{$xvrl-prefix}stack--lg {
+    --xvrl-stack: 1.5rem;
+  }
+  .#{$xvrl-prefix}cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--xvrl-cluster, 1rem);
+  }
+  .#{$xvrl-prefix}cluster--between {
+    justify-content: space-between;
+  }
+  .#{$xvrl-prefix}cluster--center {
+    justify-content: center;
+  }
+  .#{$xvrl-prefix}cluster--sm {
+    --xvrl-cluster: 0.5rem;
+  }
+  .#{$xvrl-prefix}sidebar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--xvrl-gutter);
+  }
+  .#{$xvrl-prefix}sidebar > :first-child {
+    flex: 1 1 var(--xvrl-sidebar-width, 18rem);
+  }
+  .#{$xvrl-prefix}sidebar > :last-child {
+    flex: 999 1 55%;
+    min-inline-size: min(100%, 20rem);
+  }
+  .#{$xvrl-prefix}switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--xvrl-gutter);
+  }
+  .#{$xvrl-prefix}switcher > * {
+    flex: 1 1 calc((var(--xvrl-switch-at, 30rem) - 100%) * 999);
+    min-width: 0;
+  }
+}

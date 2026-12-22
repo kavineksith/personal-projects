@@ -1,0 +1,165 @@
+// src/sass/_history.scss
+// History sheet contents: search row, filters, entries, pagination.
+
+.history-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+
+  &__toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  &__search-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__search {
+    position: relative;
+    flex: 1;
+    display: flex;
+
+    .bi-search {
+      position: absolute;
+      left: 0.5rem;
+      top: 50%;
+      translate: 0 -50%;
+      font-size: 1rem;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .calc-input {
+      padding-left: 2rem;
+    }
+  }
+
+  &__filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  &__list {
+    flex: 1;
+    overflow-y: auto;
+    max-height: 60vh;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__empty {
+    text-align: center;
+    font-size: 0.875rem;
+    opacity: 0.6;
+    padding: 2rem 0;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border-top: 1px solid var(--border);
+    padding: 0.5rem;
+    font-size: 0.75rem;
+
+    &__actions {
+      display: flex;
+      gap: 0.25rem;
+    }
+  }
+}
+
+.history-item {
+  border: 1px solid var(--calc-border);
+  background: var(--calc-surface);
+  color: var(--calc-text);
+  border-radius: var(--radius-md);
+  padding: 0.5rem;
+  font-size: 0.875rem;
+
+  &__row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  &__main {
+    flex: 1;
+    text-align: left;
+    min-width: 0;
+    border-radius: var(--radius-sm);
+    color: inherit;
+    padding: 0.125rem;
+
+    &:hover {
+      background: var(--calc-btn);
+    }
+  }
+
+  &__expr {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    opacity: 0.7;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__result {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  &__meta {
+    margin-top: 0.125rem;
+    font-size: 0.625rem;
+    opacity: 0.5;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex-shrink: 0;
+  }
+
+  &__action {
+    display: inline-flex;
+    border-radius: var(--radius-sm);
+    padding: 0.25rem;
+    color: inherit;
+
+    &:hover {
+      background: var(--calc-btn);
+    }
+  }
+
+  &__action--star {
+    color: #6b7280;
+
+    &.is-starred {
+      color: #f59e0b; // amber-500
+    }
+  }
+
+  &__action--delete {
+    color: #f43f5e;
+
+    &:hover {
+      background: color-mix(in srgb, #f43f5e 12%, transparent);
+    }
+  }
+}

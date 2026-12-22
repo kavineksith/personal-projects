@@ -1,0 +1,24 @@
+// Compile against the framework abstracts via the Sass load path:
+//   in-repo:      sass --load-path=scss packages/typography/scss/_index.scss
+//   standalone:  sass --load-path=node_modules/nyxvirali-design-framework/scss scss/_index.scss
+//     (requires the nyxvirali-design-framework peer dependency)
+@use "abstracts" as *;
+
+@layer nyxdf.components {
+  .prose {
+    max-width: 68ch; font-size: var(--nyxdf-fs-md); line-height: 1.7; color: var(--nyxdf-text);
+    > * + * { margin-block-start: 1.25em; }
+    :is(h1,h2,h3,h4) { font-weight: 700; line-height: 1.2; margin-block-start: 2em; margin-block-end: .75em; }
+    h1 { font-size: var(--nyxdf-fs-4xl); } h2 { font-size: var(--nyxdf-fs-3xl); }
+    h3 { font-size: var(--nyxdf-fs-2xl); } h4 { font-size: var(--nyxdf-fs-xl); }
+    a { color: var(--nyxdf-primary); text-decoration: underline; text-underline-offset: 2px; &:hover { color: var(--nyxdf-ink-hover); } }
+    code { font-family: var(--nyxdf-font-mono); font-size: .9em; padding: .125em .375em; background: var(--nyxdf-surface-sunken); border-radius: var(--nyxdf-radius-xs); }
+    pre { padding: 1rem; overflow-x: auto; background: var(--nyxdf-surface-sunken); border: 1px solid var(--nyxdf-border); border-radius: var(--nyxdf-radius-sm); code { padding: 0; background: none; } }
+    blockquote { border-inline-start: 3px solid var(--nyxdf-border-strong); padding-inline-start: 1rem; color: var(--nyxdf-text-muted); font-style: italic; }
+    ul, ol { padding-inline-start: 1.5em; } li + li { margin-block-start: .5em; }
+    img, video { border-radius: var(--nyxdf-radius-sm); }
+    hr { border: 0; border-block-start: 1px solid var(--nyxdf-border); margin-block: 2.5em; }
+    table { width: 100%; border-collapse: collapse; font-size: var(--nyxdf-fs-sm); :is(th,td) { padding: .5rem .75rem; border-block-end: 1px solid var(--nyxdf-border); } th { font-weight: 600; background: var(--nyxdf-surface-sunken); } }
+    &--sm { font-size: var(--nyxdf-fs-sm); } &--lg { font-size: var(--nyxdf-fs-lg); }
+  }
+}

@@ -1,0 +1,37 @@
+// Plugin contract: use the framework token/mixin API, prefix selectors, and
+// emit component styles only in nyxvirali.components or utility styles in nyxvirali.utilities.
+@use "nyxvirali-css-framework/scss/abstracts" as *;
+@use "nyxvirali-css-framework/scss/utilities/api" as api;
+
+$custom-utilities: (
+  "cursor-extra": (
+    property: cursor,
+    class: cursor,
+    values: (
+      zoom-in,
+      zoom-out,
+      help,
+    ),
+  ),
+  "text-shadow": (
+    property: text-shadow,
+    class: text-shadow,
+    values: (
+      sm: "0 1px 2px rgb(0 0 0 / .1)",
+      md: "0 2px 4px rgb(0 0 0 / .15)",
+    ),
+  ),
+);
+
+@layer nyxvirali.utilities {
+  @include api.xvrl-generate-utilities($custom-utilities);
+}
+@layer nyxvirali.components {
+  .#{$xvrl-prefix}plugin-example {
+    padding: 1rem;
+    color: var(--xvrl-text);
+    background: var(--xvrl-surface-raised);
+    border: 1px solid var(--xvrl-border);
+    border-radius: var(--xvrl-radius-md);
+  }
+}

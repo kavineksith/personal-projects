@@ -1,0 +1,94 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  // Pure CSS tooltip via [data-tooltip] attribute.
+  // Only fires for native (no data-placement) tooltips — JS handles positioned ones.
+  [data-tooltip]:not([data-placement], [data-placement="native"]) {
+    position: relative;
+
+    &::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      inset-block-end: calc(100% + .5rem);
+      inset-inline-start: 50%;
+      translate: -50% 0;
+      z-index: var(--nyxdf-z-tooltip);
+      padding: .375rem .625rem;
+      max-width: 16rem;
+      width: max-content;
+      white-space: normal;
+      font-family: var(--nyxdf-font-mono);
+      font-size: var(--nyxdf-fs-xs);
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--nyxdf-bone);
+      background: var(--nyxdf-ink);
+      border-radius: var(--nyxdf-radius-xs);
+      box-shadow: var(--nyxdf-shadow-md);
+      pointer-events: none;
+      // (opacity: 0 only), and its centered absolute geometry counted in the
+      // page's scrollable overflow — at 200% text a long tooltip measured a
+      // 433px page on a 375px viewport, a phantom horizontal scrollbar even
+      // at rest. `display: none` + allow-discrete (same pattern as the
+      // offcanvas drawer) removes the hidden box from layout entirely while
+      // keeping the fade in/out.
+      display: none;
+      opacity: 0%;
+      scale: .96;
+      transition: opacity var(--nyxdf-duration) var(--nyxdf-ease),
+                  scale var(--nyxdf-duration) var(--nyxdf-ease),
+                  display var(--nyxdf-duration) allow-discrete;
+      @starting-style { opacity: 0%; scale: .96; }
+    }
+
+    @include hover { &::after { display: block; opacity: 100%; scale: 1; } }
+    &:focus-visible::after { display: block; opacity: 100%; scale: 1; }
+    @include motion-reduce { &::after { transition-delay: 0ms; } }
+  }
+
+  // A logical inline-start anchor is on the right in RTL, so its centering
+  // translation must move in the opposite physical direction.
+  [dir="rtl"] [data-tooltip]:not([data-placement], [data-placement="native"])::after {
+    translate: 50% 0;
+  }
+
+  // JS-positioned tooltip (for data-placement variants)
+  .nyxdf-tooltip {
+    position: fixed;
+    z-index: var(--nyxdf-z-tooltip);
+    padding: .375rem .625rem;
+    max-width: 16rem;
+    white-space: normal;
+    font-family: var(--nyxdf-font-mono);
+    font-size: var(--nyxdf-fs-xs);
+    color: var(--nyxdf-bone);
+    background: var(--nyxdf-ink);
+    border-radius: var(--nyxdf-radius-xs);
+    box-shadow: var(--nyxdf-shadow-md);
+    opacity: 0%;
+    scale: .96;
+    pointer-events: none;
+    @include transition(opacity, scale);
+
+    &.show, &[data-show] { opacity: 100%; scale: 1; }
+
+    // Arrow — positioned via data-placement attribute set by JS (position.js)
+    &::before {
+      content: "";
+      position: absolute;
+      width: 0.5rem; height: 0.5rem;
+      background: var(--nyxdf-ink);
+      rotate: 45deg;
+      z-index: -1;
+    }
+    &[data-placement="top"]::before    { inset-block-end: -0.25rem; inset-inline-start: 50%; margin-inline-start: -0.25rem; }
+    &[data-placement="bottom"]::before { inset-block-start: -0.25rem; inset-inline-start: 50%; margin-inline-start: -0.25rem; }
+    &[data-placement="left"]::before   { right: -0.25rem; top: 50%; margin-top: -0.25rem; }
+    &[data-placement="right"]::before  { left: -0.25rem; top: 50%; margin-top: -0.25rem; }
+  }
+
+  @media (forced-colors: active), (hover: none) {
+    [data-tooltip]::after { display: none; }
+  }
+}

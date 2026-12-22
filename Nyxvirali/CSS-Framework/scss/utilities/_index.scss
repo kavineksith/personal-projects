@@ -1,0 +1,20 @@
+@use "../abstracts" as *;
+@use "api";
+@use "extended";
+@use "links";
+@use "ratio";
+
+@layer nyxvirali.utilities {
+  // Helper aliases come first so generated utilities (e.g. `.xvrl-border-2`,
+  // `.xvrl-rounded-lg`, `.xvrl-w-full`) win the cascade at equal specificity.
+  @include api.xvrl-generate-helpers();
+  @include api.xvrl-generate-utilities();
+  @include extended.xvrl-generate-extended();
+  @include api.xvrl-generate-spacing();
+  @include extended.xvrl-generate-palette();
+  @include extended.xvrl-generate-divide();
+  @include extended.xvrl-generate-border-sides();
+  @include extended.xvrl-generate-ring();
+  @include extended.xvrl-generate-gradients();
+  @include extended.xvrl-generate-interaction-variants();
+}

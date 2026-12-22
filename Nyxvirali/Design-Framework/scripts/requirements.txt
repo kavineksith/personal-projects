@@ -1,0 +1,7 @@
+# Python dependencies for the QA probe scripts in this directory
+# (probe_csp_sanity.py, probe_crossengine.py, probe_webkit.py,
+#  enumerate_rejects2.py, verify_autoplay_visibility.py).
+#
+# Install with:  pip install -r scripts/requirements.txt
+# Browsers with: python3 -m playwright install chromium   # (+ firefox / webkit for the engine probes)
+playwright>=1.40

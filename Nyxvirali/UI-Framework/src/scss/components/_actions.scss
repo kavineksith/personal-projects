@@ -1,0 +1,182 @@
+@use "../mixins" as mixins;
+
+.xvrlui-btn {
+  --xvrlui-btn-bg: var(--xvrlui-color-ink, #111);
+  --xvrlui-btn-color: var(--xvrlui-color-bone, #f2eee8);
+  --xvrlui-btn-border: transparent;
+  --xvrlui-btn-hover-bg: var(--xvrlui-color-ink-hover, #2a2a2a);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 2.75rem;
+  padding: 0.625rem 1rem;
+  border: 0.0625rem solid var(--xvrlui-btn-border);
+  border-radius: var(--xvrlui-radius-sm, 0.5rem);
+  background: var(--xvrlui-btn-bg);
+  color: var(--xvrlui-btn-color);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--xvrlui-duration-fast, 120ms) ease,
+    color var(--xvrlui-duration-fast, 120ms) ease,
+    border-color var(--xvrlui-duration-fast, 120ms) ease,
+    transform var(--xvrlui-duration-fast, 120ms) ease;
+  @include mixins.focus-ring();
+  &:hover:not(:disabled, [aria-disabled="true"]) {
+    background: var(--xvrlui-btn-hover-bg);
+  }
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    transform: translateY(0.0625rem);
+  }
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+.xvrlui-btn--primary {
+  --xvrlui-btn-bg: var(--xvrlui-color-ink, #111);
+  --xvrlui-btn-color: var(--xvrlui-color-bone, #f2eee8);
+}
+.xvrlui-btn--secondary {
+  --xvrlui-btn-bg: var(--xvrlui-color-lilac, #e0ddeb);
+  --xvrlui-btn-color: var(--xvrlui-color-ink, #111);
+  --xvrlui-btn-hover-bg: var(--xvrlui-color-field-hover, #d9d5e1);
+}
+.xvrlui-btn--outline {
+  --xvrlui-btn-bg: transparent;
+  --xvrlui-btn-color: var(--xvrlui-color-ink, #111);
+  --xvrlui-btn-border: var(--xvrlui-color-line, #dedbe5);
+  --xvrlui-btn-hover-bg: var(--xvrlui-color-panel, #f6f5f9);
+}
+.xvrlui-btn--ghost {
+  --xvrlui-btn-bg: transparent;
+  --xvrlui-btn-color: var(--xvrlui-color-ink, #111);
+  --xvrlui-btn-hover-bg: var(--xvrlui-color-panel, #f6f5f9);
+}
+.xvrlui-btn--danger {
+  --xvrlui-btn-bg: var(--xvrlui-color-danger, #b82c38);
+  --xvrlui-btn-color: var(--xvrlui-color-on-danger, #fff);
+  --xvrlui-btn-hover-bg: color-mix(
+    in srgb,
+    var(--xvrlui-color-danger, #b82c38) 85%,
+    var(--xvrlui-color-ink, #111)
+  );
+}
+.xvrlui-btn--sm {
+  min-height: 2.125rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+}
+.xvrlui-btn--lg {
+  min-height: 3.25rem;
+  padding: 0.875rem 1.25rem;
+}
+.xvrlui-btn--block {
+  display: flex;
+  width: 100%;
+}
+.xvrlui-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0.0625rem solid var(--xvrlui-color-line, #dedbe5);
+  border-radius: var(--xvrlui-radius-sm, 0.5rem);
+  background: var(--xvrlui-color-chip, #fbfafd);
+  color: var(--xvrlui-color-ink, #111);
+  cursor: pointer;
+  @include mixins.focus-ring();
+  &:hover:not(:disabled) {
+    background: var(--xvrlui-color-panel, #f6f5f9);
+  }
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+.xvrlui-icon-btn--sm {
+  width: 2.125rem;
+}
+.xvrlui-icon-btn--lg {
+  width: 3.25rem;
+}
+.xvrlui-badge,
+.xvrlui-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375em;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 62.4375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.xvrlui-badge {
+  padding: 0.25rem 0.5rem;
+  background: var(--xvrlui-color-lilac, #e0ddeb);
+  color: var(--xvrlui-color-ink, #111);
+}
+.xvrlui-badge--success {
+  background: color-mix(
+    in srgb,
+    var(--xvrlui-color-good, #1f7a45) 16%,
+    var(--xvrlui-color-surface-raised, #fff)
+  );
+  color: color-mix(
+    in srgb,
+    var(--xvrlui-color-good, #1f7a45) 75%,
+    var(--xvrlui-color-ink, #111)
+  );
+}
+.xvrlui-badge--warning {
+  background: color-mix(
+    in srgb,
+    var(--xvrlui-color-warn, #7d5200) 18%,
+    var(--xvrlui-color-surface-raised, #fff)
+  );
+  color: color-mix(
+    in srgb,
+    var(--xvrlui-color-warn, #7d5200) 75%,
+    var(--xvrlui-color-ink, #111)
+  );
+}
+.xvrlui-badge--danger {
+  background: color-mix(
+    in srgb,
+    var(--xvrlui-color-danger, #b82c38) 14%,
+    var(--xvrlui-color-surface-raised, #fff)
+  );
+  color: color-mix(
+    in srgb,
+    var(--xvrlui-color-danger, #b82c38) 75%,
+    var(--xvrlui-color-ink, #111)
+  );
+}
+.xvrlui-chip {
+  padding: 0.5rem 0.75rem;
+  border: 0.0625rem solid var(--xvrlui-color-line, #dedbe5);
+  background: var(--xvrlui-color-chip, #fbfafd);
+  color: var(--xvrlui-color-ink, #111);
+}
+// A chip may be a toggle button (aria-pressed) rather than a span; normalize native button chrome
+// so it inherits the page font and shows the NYXUI focus ring when operated by keyboard.
+.xvrlui-chip:where(button) {
+  font: inherit;
+  appearance: none;
+  cursor: pointer;
+  @include mixins.focus-ring();
+}
+.xvrlui-chip[aria-pressed="true"],
+.xvrlui-chip.is-active {
+  border-color: var(--xvrlui-color-ink, #111);
+  background: var(--xvrlui-color-lilac, #e0ddeb);
+}

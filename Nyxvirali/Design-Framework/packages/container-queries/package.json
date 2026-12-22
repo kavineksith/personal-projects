@@ -1,0 +1,25 @@
+{
+  "name": "nyxvirali-design-framework-container-queries",
+  "version": "1.0.8",
+  "description": "First-class @container utilities",
+  "license": "MIT",
+  "sass": "scss/_index.scss",
+  "exports": {
+    ".": {
+      "sass": "./scss/_index.scss"
+    }
+  },
+  "peerDependencies": {
+    "nyxvirali-design-framework": "^1.0.0"
+  },
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kavineksith/personal-projects.git",
+    "directory": "Nyxvirali/Design-Framework/packages/container-queries"
+  },
+  "homepage": "https://github.com/kavineksith/personal-projects/tree/main/Nyxvirali/Design-Framework/packages/container-queries",
+  "bugs": {
+    "url": "https://github.com/kavineksith/personal-projects/issues"
+  }
+}

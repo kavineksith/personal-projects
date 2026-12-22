@@ -1,0 +1,34 @@
+// src/sass/main.scss
+// Ixmiqora v2.3.5 — the entire custom SASS design system.
+//
+// This replaces Tailwind CSS 4 + shadcn/ui with hand-written SASS while
+// reproducing the SAME visual system: same token values, same spacing scale
+// (0.25rem base), same radii, same component anatomy.
+//
+// Scaling architecture (the em/rem/vh/vw system):
+//   - html gets a fluid root font-size (see _scaling) — every rem/em in this
+//     system inherits that scale, so the WHOLE app scales with any screen;
+//   - heights that must follow the device viewport use vh/dvh;
+//   - widths use rem/ch/percent — never a fixed pixel column;
+//   - touch targets keep a hard 44px minimum (WCAG 2.5.5) via max(2.75rem, 44px).
+
+@use "tokens";
+@use "scaling";
+@use "base";
+@use "layout";
+@use "header";
+@use "card";
+@use "display";
+@use "keypads";
+@use "advanced";
+@use "forms";
+@use "components"; // buttons, switch, slider, select, accordion, tabs…
+@use "dialog";
+@use "history";
+@use "settings";
+@use "consent";
+@use "toast";
+@use "tooltip";
+@use "dropdown";
+@use "a11y";
+@use "responsive";

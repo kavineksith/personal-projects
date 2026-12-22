@@ -1,0 +1,23 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  // empty rules are silently dropped by compressed output, so the Bootstrap
+  // class had styles in the expanded build but NONE in nyxvirali-design.min.css /
+  // must share the real selector list to survive compression.
+  .nyxdf-spinner,
+  .nyxdf-spinner-border {
+    display: inline-block;
+    width: 1.5rem; height: 1.5rem;
+    border: 0.125rem solid color-mix(in srgb, currentcolor 25%, transparent);
+    border-block-start-color: currentcolor;
+    border-radius: 50%;
+    animation: nyxdf-spin .7s linear infinite;
+
+    &.nyxdf-spinner-sm { width: 1rem;   height: 1rem;   border-width: 0.125rem; }
+    &.nyxdf-spinner-lg { width: 2.5rem; height: 2.5rem; border-width: 0.1875rem; }
+  }
+
+  @include motion-reduce {
+    .nyxdf-spinner, .nyxdf-spinner-border { animation-duration: 2s; }
+  }
+}

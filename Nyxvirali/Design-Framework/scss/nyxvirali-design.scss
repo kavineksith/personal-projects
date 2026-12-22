@@ -1,0 +1,30 @@
+// 1. Cascade layers MUST be declared first.
+@use "layers";
+
+// 2. Abstracts emit no CSS.
+@use "abstracts" as *;
+
+// 3. Base
+@use "base/reset";
+@use "base/root";
+@use "base/typography";
+@use "base/a11y";
+
+// 4. Layout
+@use "layout/container";
+@use "layout/grid";
+@use "layout/flow";
+
+// 5. Forms
+@use "forms/validation";
+@use "forms/file";
+@use "forms/groups";
+
+// 6. Components
+@use "components";
+
+// 7. Utilities (last layer = highest precedence)
+@use "utilities/index";
+
+// 8. RTL — directional overrides (inert in LTR)
+@use "rtl";

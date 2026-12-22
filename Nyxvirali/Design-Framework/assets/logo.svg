@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" role="img" aria-labelledby="title desc">
+<title id="title">Nyxvirali Design Framework logo</title><desc id="desc">Elegant. Minimal. Fast.</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+<rect width="640" height="180" rx="28" fill="#0b1020"/>
+<path d="M55 42h84l-39 48 39 48H55l-39-48z" fill="url(#g)" opacity=".0"/>
+<circle cx="100" cy="90" r="56" fill="url(#g)"/>
+<text x="100" y="111" text-anchor="middle" font-family="Arial,sans-serif" font-size="64" font-weight="800" fill="#fff">N</text>
+<text x="184" y="91" font-family="Arial,sans-serif" font-size="40" font-weight="800" fill="#fff">NYXVIRALI DESIGN</text>
+<text x="187" y="125" font-family="Arial,sans-serif" font-size="17" letter-spacing="2" fill="#b9c2d8">Elegant. Minimal. Fast.</text>
+</svg>

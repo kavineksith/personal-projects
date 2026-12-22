@@ -1,0 +1,62 @@
+@use "../abstracts" as *;
+
+@layer nyxdf.components {
+  // ── Reveal-on-scroll ───────────────────────────────────────────────────
+  // Triple [data-animate] bumps specificity so reduced-motion / scripting:none
+  // resets (also triple) can override the base without !important.
+  [data-animate] {
+    opacity: 0%;
+    translate: 0 1rem;
+    @include transition(opacity, translate);
+    &.reveal-in { opacity: 100%; translate: 0 0; }
+    &[data-animate="fade"] { translate: 0 0; }
+    &[data-animate="slide-left"]  { translate: -1rem 0; }
+    &[data-animate="slide-right"] { translate: 1rem 0; }
+    &[data-animate="zoom"] { scale: .95; @include transition(opacity, translate, scale); &.reveal-in { scale: 1; } }
+  }
+  // No-JS fallback: show content if JS never adds .reveal-in
+  @media (scripting: none) {
+    [data-animate][data-animate][data-animate] {
+      opacity: 100%;
+      translate: 0 0;
+      scale: 1;
+    }
+  }
+  @include motion-reduce { [data-animate][data-animate][data-animate] { opacity: 100%; translate: 0 0; scale: 1; transition: none; } }
+
+  .animate-fade-in     { animation: nyxdf-fade-in var(--nyxdf-duration) var(--nyxdf-ease); }
+  .animate-fade-out    { animation: nyxdf-fade-out var(--nyxdf-duration) var(--nyxdf-ease); }
+  .animate-slide-up    { animation: nyxdf-slide-up var(--nyxdf-duration) var(--nyxdf-ease); }
+  .animate-slide-down  { animation: nyxdf-slide-down var(--nyxdf-duration) var(--nyxdf-ease); }
+  .animate-slide-left  { animation: nyxdf-slide-left var(--nyxdf-duration) var(--nyxdf-ease); }
+  .animate-slide-right { animation: nyxdf-slide-right var(--nyxdf-duration) var(--nyxdf-ease); }
+  .animate-zoom-in     { animation: nyxdf-zoom-in var(--nyxdf-duration) var(--nyxdf-ease); }
+  .animate-zoom-out    { animation: nyxdf-zoom-out var(--nyxdf-duration) var(--nyxdf-ease); }
+  .animate-bounce      { animation: nyxdf-bounce .6s var(--nyxdf-spring); }
+  .animate-pulse       { animation: nyxdf-pulse 2s ease-in-out infinite; }
+  .animate-shake       { animation: nyxdf-shake .5s ease-in-out; }
+  .animate-spin        { animation: nyxdf-spin .7s linear infinite; }
+  .animate-flip        { animation: nyxdf-flip 0.6s var(--nyxdf-ease) both; }
+
+  // Reduced motion: kill decorative animations but keep spinners (functional)
+  @include motion-reduce {
+    :is([class^="animate-"], [class*=" animate-"]):not(.animate-spin) { animation: none !important; }
+    .animate-spin { animation-duration: 2s !important; animation-iteration-count: infinite !important; }
+  }
+}
+
+// ── Keyframe library (outside @layer — global) ───────────────────────────
+@keyframes nyxdf-fade-in      { from { opacity: 0%; } to { opacity: 100%; } }
+@keyframes nyxdf-fade-out     { from { opacity: 100%; } to { opacity: 0%; } }
+@keyframes nyxdf-slide-up     { from { opacity: 0%; translate: 0 1rem; } to { opacity: 100%; translate: 0 0; } }
+@keyframes nyxdf-slide-down   { from { opacity: 0%; translate: 0 -1rem; } to { opacity: 100%; translate: 0 0; } }
+@keyframes nyxdf-slide-left   { from { opacity: 0%; translate: 1rem 0; } to { opacity: 100%; translate: 0 0; } }
+@keyframes nyxdf-slide-right  { from { opacity: 0%; translate: -1rem 0; } to { opacity: 100%; translate: 0 0; } }
+@keyframes nyxdf-zoom-in      { from { opacity: 0%; scale: .9; } to { opacity: 100%; scale: 1; } }
+@keyframes nyxdf-zoom-out     { from { opacity: 0%; scale: 1.1; } to { opacity: 100%; scale: 1; } }
+@keyframes nyxdf-bounce       { 0% { translate: 0 0; } 50% { translate: 0 -1rem; } 100% { translate: 0 0; } }
+@keyframes nyxdf-pulse        { 0%, 100% { opacity: 100%; } 50% { opacity: 50%; } }
+@keyframes nyxdf-shake        { 0%, 100% { translate: 0 0; } 25% { translate: -0.5rem 0; } 75% { translate: 0.5rem 0; } }
+@keyframes nyxdf-flip         { from { rotate: y 0deg; } to { rotate: y 180deg; } }
+// Hoist nyxdf-spin here so spinners work even if _buttons.scss is excluded
+@keyframes nyxdf-spin         { to { rotate: 360deg; } }

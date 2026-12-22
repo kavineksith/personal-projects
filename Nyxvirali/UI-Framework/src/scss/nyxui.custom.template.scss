@@ -1,0 +1,31 @@
+// Copy this file into your application and adjust the palette/tokens.
+// Configure the framework BEFORE loading the main NYXUI entry point.
+//
+// Under the single-source config, every design-token map ($themes, $spacing,
+// $font-sizes, $radii, …) lives in `config/_custom.scss` and is forwarded by
+// both `config/_settings.scss` and `config/_themes.scss`. `$default-theme` is
+// the only knob that still lives in `_settings.scss`. Because Sass configures a
+// module only once, route ALL overrides through a single `@use ... with (...)`
+// — here, `@use 'config/settings' with (...)`, which configures both
+// `$default-theme` (settings' own var) and every forwarded `$themes` / `$spacing`
+// / `$font-sizes` / `$radii` member of `_custom.scss` in one pass.
+@use 'config/settings' with (
+  $default-theme: 'brand',
+  $themes: (
+    'brand': (
+      'ink': #172033, 'bone': #f5f7fb, 'muted': #65718a, 'lilac': #dce5ff,
+      'panel': #f0f4fb, 'line': #d8e0ee, 'ink-hover': #263653, 'card': #e8eef8,
+      'field': #e2eaf5, 'field-hover': #d5e1f0, 'fill': #c6d5ec, 'fill-hover': #b5c9e6,
+      'chip': #ffffff, 'good': #18794e, 'warn': #9a6500, 'danger': #c13d4b,
+      'surface': #f0f4fb, 'surface-raised': #ffffff, 'text': #172033,
+      'text-muted': #65718a, 'border': #d8e0ee, 'focus': #315fbd,
+      'on-accent': #ffffff, 'accent': #315fbd, 'on-danger': #ffffff,
+      'control-border': #6b7a99
+    )
+  ),
+  $spacing: ('0': 0, '1': 0.25rem, '2': 0.5rem, '3': 0.75rem, '4': 1rem, '6': 1.5rem, '8': 2rem),
+  $font-sizes: ('sm': 0.875rem, 'base': 1rem, 'lg': 1.125rem, 'xl': 1.25rem, '2xl': 1.5rem),
+  $radii: ('none': 0, 'sm': 0.375rem, 'md': 0.75rem, 'lg': 1.25rem, 'full': 62.5rem)
+);
+
+@use 'nyxui';

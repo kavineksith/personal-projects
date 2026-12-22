@@ -1,0 +1,51 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$xvrl-prefix}skeleton {
+    display: inline-block;
+    color: transparent !important;
+    background: linear-gradient(
+      90deg,
+      var(--xvrl-surface-sunken) 0%,
+      var(--xvrl-border) 50%,
+      var(--xvrl-surface-sunken) 100%
+    );
+    background-size: 200% 100%;
+    border-radius: var(--xvrl-radius-md);
+    animation: xvrl-skeleton 1.4s ease-in-out infinite;
+    pointer-events: none;
+    user-select: none;
+  }
+  .#{$xvrl-prefix}skeleton--text {
+    width: 100%;
+    height: 1em;
+    border-radius: var(--xvrl-radius-sm);
+  }
+  .#{$xvrl-prefix}skeleton--title {
+    width: 60%;
+    height: 1.5em;
+  }
+  .#{$xvrl-prefix}skeleton--circle {
+    border-radius: 50%;
+  }
+  .#{$xvrl-prefix}skeleton--sm {
+    height: 1rem;
+  }
+  .#{$xvrl-prefix}skeleton--md {
+    height: 3rem;
+  }
+  .#{$xvrl-prefix}skeleton--lg {
+    height: 6rem;
+  }
+  @keyframes xvrl-skeleton {
+    to {
+      background-position: -200% 0;
+    }
+  }
+  @include xvrl-motion-reduce {
+    .#{$xvrl-prefix}skeleton {
+      animation: none;
+      background: var(--xvrl-surface-sunken);
+    }
+  }
+}

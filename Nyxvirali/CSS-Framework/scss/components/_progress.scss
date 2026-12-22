@@ -1,0 +1,80 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$xvrl-prefix}progress {
+    width: 100%;
+    height: 0.5rem;
+    overflow: hidden;
+    background: var(--xvrl-surface-sunken);
+    border-radius: var(--xvrl-radius-full);
+  }
+  .#{$xvrl-prefix}progress > * {
+    display: block;
+    width: var(--xvrl-progress, 0%);
+    height: 100%;
+    background: var(--xvrl-primary);
+    border-radius: inherit;
+    @include xvrl-transition(width);
+  }
+  .#{$xvrl-prefix}progress--success > * {
+    background: var(--xvrl-success);
+  }
+  .#{$xvrl-prefix}progress--warning > * {
+    background: var(--xvrl-warning);
+  }
+  .#{$xvrl-prefix}progress--danger > * {
+    background: var(--xvrl-danger);
+  }
+  .#{$xvrl-prefix}progress--sm {
+    height: 0.25rem;
+  }
+  .#{$xvrl-prefix}progress--lg {
+    height: 0.75rem;
+  }
+  .#{$xvrl-prefix}progress--indeterminate > * {
+    width: 40%;
+    animation: xvrl-progress-slide 1.2s var(--xvrl-ease) infinite;
+  }
+  @keyframes xvrl-progress-slide {
+    from {
+      transform: translateX(-120%);
+    }
+    to {
+      transform: translateX(280%);
+    }
+  }
+  .#{$xvrl-prefix}spinner {
+    display: inline-block;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0.125rem solid color-mix(in srgb, currentColor 25%, transparent);
+    border-block-start-color: currentColor;
+    border-radius: 50%;
+    animation: xvrl-spin 0.7s linear infinite;
+  }
+  .#{$xvrl-prefix}spinner--sm {
+    width: 1rem;
+    height: 1rem;
+  }
+  .#{$xvrl-prefix}spinner--lg {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-width: 0.1875rem;
+  }
+  @keyframes xvrl-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @include xvrl-motion-reduce {
+    .#{$xvrl-prefix}spinner {
+      animation: none;
+      border-block-start-color: var(--xvrl-text-subtle);
+    }
+    .#{$xvrl-prefix}progress--indeterminate > * {
+      animation: none;
+      width: 100%;
+      opacity: 0.4;
+    }
+  }
+}

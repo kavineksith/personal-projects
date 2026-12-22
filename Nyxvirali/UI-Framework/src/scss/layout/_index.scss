@@ -1,0 +1,100 @@
+// Nyxvirali UI Framework — layout primitives. These classes are intentionally low-level.
+.xvrlui-container {
+  width: min(
+    calc(100% - var(--xvrlui-gutter, 1rem) - var(--xvrlui-gutter, 1rem)),
+    var(--xvrlui-container-max, 80rem)
+  );
+  margin-inline: auto;
+}
+
+.xvrlui-container-fluid {
+  width: 100%;
+  padding-inline: var(--xvrlui-gutter, 1rem);
+}
+
+.xvrlui-container-narrow {
+  --xvrlui-container-max: 48rem;
+}
+.xvrlui-container-wide {
+  --xvrlui-container-max: 90rem;
+}
+
+.xvrlui-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--xvrlui-stack-gap, var(--xvrlui-space-4, 1rem));
+  min-width: 0;
+}
+
+.xvrlui-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--xvrlui-cluster-gap, var(--xvrlui-space-3, 0.75rem));
+  min-width: 0;
+}
+
+.xvrlui-center {
+  display: grid;
+  place-items: center;
+}
+
+.xvrlui-sidebar-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--xvrlui-layout-gap, var(--xvrlui-space-6, 1.5rem));
+  min-width: 0;
+  > :first-child {
+    flex-basis: var(--xvrlui-sidebar-width, 18rem);
+    flex-grow: 1;
+  }
+  > :last-child {
+    flex-basis: 0;
+    flex-grow: 999;
+    min-width: min(100%, var(--xvrlui-content-min, 50%));
+  }
+}
+
+.xvrlui-switcher {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--xvrlui-switcher-breakpoint, 40rem)), 1fr)
+  );
+  gap: var(--xvrlui-layout-gap, var(--xvrlui-space-4, 1rem));
+  min-width: 0;
+}
+
+.xvrlui-grid-auto {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--xvrlui-grid-min, 15rem)), 1fr)
+  );
+  gap: var(--xvrlui-grid-gap, var(--xvrlui-space-4, 1rem));
+}
+
+.xvrlui-grid-auto-fill {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, var(--xvrlui-grid-min, 15rem)), 1fr)
+  );
+  gap: var(--xvrlui-grid-gap, var(--xvrlui-space-4, 1rem));
+}
+
+.xvrlui-flow-root {
+  display: flow-root;
+}
+.xvrlui-isolation {
+  isolation: isolate;
+}
+
+// Named container utility: add this to a parent, then use container query CSS
+// in application code or a component stylesheet.
+.xvrlui-container-query {
+  container-type: inline-size;
+}
+.xvrlui-container-query-named {
+  container: nyxui / inline-size;
+}

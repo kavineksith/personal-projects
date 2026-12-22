@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+coverage/
+*.log
+.DartSass/
+tests/fixtures/shots/
+tests/fixtures/.matrix/

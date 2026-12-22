@@ -1,0 +1,90 @@
+.xvrlui-card,
+.xvrlui-panel {
+  min-width: 0;
+  border: 0.0625rem solid var(--xvrlui-color-line, #dedbe5);
+  border-radius: var(--xvrlui-radius-md, 1rem);
+  background: var(--xvrlui-color-card, #eceaf1);
+  color: var(--xvrlui-color-ink, #111);
+}
+.xvrlui-card {
+  overflow: clip;
+}
+.xvrlui-card__media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.xvrlui-card__body {
+  padding: clamp(1rem, 0.8rem + 0.5vw, 1.5rem);
+}
+.xvrlui-card__header,
+.xvrlui-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 0.8rem + 0.5vw, 1.5rem);
+}
+.xvrlui-card__header {
+  border-bottom: 0.0625rem solid var(--xvrlui-color-line, #dedbe5);
+}
+.xvrlui-card__footer {
+  border-top: 0.0625rem solid var(--xvrlui-color-line, #dedbe5);
+}
+.xvrlui-card--interactive {
+  transition:
+    transform var(--xvrlui-duration-base, 220ms) ease,
+    box-shadow var(--xvrlui-duration-base, 220ms) ease;
+  &:hover {
+    transform: translateY(-0.125rem);
+    box-shadow: var(--xvrlui-shadow-md, 0 0.5rem 1.5rem rgb(17 17 17 / 0.08));
+  }
+}
+.xvrlui-panel {
+  padding: clamp(1rem, 0.8rem + 0.5vw, 1.5rem);
+  background: var(--xvrlui-color-panel, #f6f5f9);
+}
+.xvrlui-panel--flat {
+  border-radius: var(--xvrlui-radius-sm, 0.5rem);
+}
+.xvrlui-divider {
+  width: 100%;
+  height: 0.0625rem;
+  border: 0;
+  margin-block: 1rem;
+  background: var(--xvrlui-color-line, #dedbe5);
+}
+.xvrlui-divider--vertical {
+  width: 0.0625rem;
+  height: auto;
+  align-self: stretch;
+  margin-inline: 1rem;
+}
+.xvrlui-avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--xvrlui-avatar-size, 2.5rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--xvrlui-color-lilac, #e0ddeb);
+  color: var(--xvrlui-color-ink, #111);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.xvrlui-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.xvrlui-avatar--sm {
+  --xvrlui-avatar-size: 2rem;
+}
+.xvrlui-avatar--lg {
+  --xvrlui-avatar-size: 3.5rem;
+}
+.xvrlui-avatar--square {
+  border-radius: var(--xvrlui-radius-sm, 0.5rem);
+}
